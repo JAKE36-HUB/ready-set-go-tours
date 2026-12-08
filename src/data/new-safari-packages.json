@@ -1,0 +1,864 @@
+[
+  {
+    "name": "9 Days Mt Kenya Hiking, Massage & Bush Safari",
+    "slug": "mt-kenya-hiking-massage-bush-safari-9-days",
+    "type": "luxury",
+    "image": "/images/local/pin_12e40e23d242acb64f74c7aebec11fc2.jpg",
+    "price": 3950,
+    "duration": "9 Days / 8 Nights",
+    "accommodation": "Mountain lodge and huts, Best Western Meridian, Lake Naivasha Resort, Egret Savannah Camp, Mara Serena Safari Lodge",
+    "meals": "Full board on safari; bed & breakfast in Nairobi",
+    "transport": "4x4 safari Land Cruiser with open hatch roof; mountain transfers",
+    "activities": [
+      "Group Mount Kenya trek",
+      "Swedish massage",
+      "Hell's Gate National Park",
+      "Lake Nakuru game drive",
+      "Maasai Mara game drives"
+    ],
+    "description": "A nine-day journey that pairs a guided Mount Kenya trek with a private luxury bush safari. Climb through forest and moorland, recover with a Swedish massage in Nairobi, then explore Lake Naivasha, Lake Nakuru and the Maasai Mara in your own 4x4.",
+    "highlights": [
+      "Guided Mount Kenya summit trek",
+      "Swedish massage and a night at Best Western Meridian",
+      "Hell's Gate, Lake Naivasha and Lake Nakuru",
+      "Full day of game drives in the Maasai Mara"
+    ],
+    "included": [
+      "Airport or hotel pickup and drop-off as per the itinerary",
+      "Transport throughout the safari in a 4x4 safari Land Cruiser with an open hatch roof",
+      "Services of a professional English-speaking driver-guide",
+      "Accommodation as specified in the itinerary",
+      "Meals as indicated in the daily programme",
+      "All park entrance fees and applicable conservation charges",
+      "All scheduled game drives",
+      "Drinking water during the safari",
+      "Government taxes and statutory charges",
+      "1 night accommodation at Best Western Meridian on bed and breakfast",
+      "Swedish massage",
+      "Group safari on the Mount Kenya hike and private safari for the bush safari"
+    ],
+    "excluded": [
+      "International flights",
+      "Visa fees and travel documentation",
+      "Personal and travel insurance",
+      "Personal expenses and items of a personal nature",
+      "Alcoholic beverages, soft drinks and other beverages",
+      "Optional boat ride at Lake Naivasha",
+      "Optional Crescent Island visit",
+      "Hot air balloon safari in the Maasai Mara (USD 500 per person)",
+      "Bicycle hire at Hell's Gate National Park",
+      "Tips and gratuities for the driver-guide and camp staff"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Nairobi to Mount Kenya: trek begins",
+        "description": "Met at Jomo Kenyatta International Airport or your Nairobi hotel and driven north to the Mount Kenya trailhead. Meet your mountain crew, complete the gear check, then begin the group trek through montane forest to your first camp. The afternoon is walked at an easy acclimatisation pace.",
+        "meals": "Lunch & Dinner",
+        "accommodation": "Mountain hut or camp on the trekking route",
+        "activities": [
+          "Airport or hotel pickup in Nairobi",
+          "Scenic drive to the Mount Kenya trailhead",
+          "Meet the mountain guide and porters",
+          "Trek through montane forest to camp"
+        ],
+        "highlights": ["Gateway to Mount Kenya", "First afternoon on the trail"]
+      },
+      {
+        "day": "Day 2",
+        "title": "Mount Kenya trek: forest to moorland",
+        "description": "Begin the group trek through montane forest and giant heather, climbing steadily into the moorland zone. Your guide sets an easy acclimatisation pace, with lunch on the trail and an afternoon arrival at camp.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Mountain hut or camp on the trekking route",
+        "activities": [
+          "Trek through montane forest",
+          "Acclimatisation-paced ascent",
+          "Packed lunch on the trail",
+          "Sunset views over the highlands"
+        ],
+        "highlights": ["Montane forest and wildlife", "First views of the peaks"]
+      },
+      {
+        "day": "Day 3",
+        "title": "Mount Kenya trek: acclimatisation and summit approach",
+        "description": "A full day on the mountain with an acclimatisation hike and an early afternoon at camp to rest before the summit attempt. Your guide checks the weather and prepares the group for a pre-dawn start.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "High camp on the trekking route",
+        "activities": [
+          "Acclimatisation hike",
+          "Rest and hydration at high camp",
+          "Guide briefing for summit day",
+          "Early dinner and early night"
+        ],
+        "highlights": ["High-altitude camp", "Summit preparation"]
+      },
+      {
+        "day": "Day 4",
+        "title": "Summit day, descent, massage and Nairobi",
+        "description": "Start before dawn for the summit attempt, climbing to the peaks for sunrise before descending to the trailhead. Transfer back to Nairobi, check in at Best Western Meridian and unwind with a Swedish massage. Overnight on bed and breakfast.",
+        "meals": "Breakfast & Lunch",
+        "accommodation": "Best Western Meridian, Nairobi (bed & breakfast)",
+        "activities": [
+          "Pre-dawn summit attempt",
+          "Sunrise from the summit",
+          "Descent to the trailhead",
+          "Transfer to Nairobi",
+          "Swedish massage at the hotel"
+        ],
+        "highlights": ["Mount Kenya summit sunrise", "Swedish massage recovery"]
+      },
+      {
+        "day": "Day 5",
+        "title": "Nairobi to Lake Naivasha and Hell's Gate",
+        "description": "After breakfast, your private safari begins with a drive down the Great Rift Valley to Lake Naivasha. Explore Hell's Gate National Park by vehicle or on a hired bicycle, then enjoy an optional boat ride and guided walk on Crescent Island before dinner at your resort.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Lake Naivasha Resort",
+        "activities": [
+          "Pickup from Best Western Meridian",
+          "Scenic drive through the Great Rift Valley",
+          "Hell's Gate National Park visit",
+          "Optional Crescent Island walking safari",
+          "Optional boat ride on Lake Naivasha"
+        ],
+        "highlights": ["Rift Valley escarpment views", "Hell's Gate's dramatic cliffs"]
+      },
+      {
+        "day": "Day 6",
+        "title": "Lake Naivasha to Lake Nakuru",
+        "description": "Depart Naivasha for Lake Nakuru National Park, arriving in time for lunch. Spend the afternoon on a game drive among the park's rhinos, Rothschild's giraffes and flamingo-lined shores, then settle into Egret Savannah Camp for the night.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Egret Savannah Camp, Lake Nakuru",
+        "activities": [
+          "Morning departure from Naivasha",
+          "Afternoon game drive in Lake Nakuru National Park",
+          "Rhino and Rothschild's giraffe tracking",
+          "Birdwatching along the lake shore"
+        ],
+        "highlights": ["Black and white rhino", "Flamingos and pelicans"]
+      },
+      {
+        "day": "Day 7",
+        "title": "Lake Nakuru to the Maasai Mara",
+        "description": "An early morning game drive in Nakuru, then travel west to the Maasai Mara. Arrive in the afternoon and head straight out for an evening game drive as the light softens across the plains. Dinner and overnight at Mara Serena Safari Lodge.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Mara Serena Safari Lodge",
+        "activities": [
+          "Early morning game drive at Lake Nakuru",
+          "Drive to the Maasai Mara",
+          "Evening game drive on arrival",
+          "Dinner overlooking the Mara"
+        ],
+        "highlights": ["First Mara game drive", "Sunset over the plains"]
+      },
+      {
+        "day": "Day 8",
+        "title": "Full day in the Maasai Mara",
+        "description": "A full day of game drives in the Maasai Mara with a picnic lunch on the plains. Track the Big Five, visit the Mara River if the migration is running, and return to the lodge for dinner.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Mara Serena Safari Lodge",
+        "activities": [
+          "Sunrise game drive",
+          "Picnic lunch in the reserve",
+          "Afternoon game drive",
+          "Optional hot air balloon safari (extra cost)",
+          "Optional Maasai village visit (extra cost)"
+        ],
+        "highlights": ["Big Five", "Great Migration (July to October)"]
+      },
+      {
+        "day": "Day 9",
+        "title": "Maasai Mara to Nairobi Airport",
+        "description": "After breakfast, enjoy a final morning game drive or relax at the lodge before the drive back to Nairobi. Drop-off at Jomo Kenyatta International Airport or your Nairobi hotel.",
+        "meals": "Breakfast & Lunch",
+        "accommodation": "-",
+        "activities": [
+          "Breakfast at the lodge",
+          "Optional final game drive",
+          "Drive to Nairobi",
+          "Airport or hotel drop-off"
+        ],
+        "highlights": ["Farewell to the Mara"]
+      }
+    ],
+    "optionalActivities": [
+      { "name": "Hot air balloon safari in the Maasai Mara", "price": 500, "price_text": "USD 500 per person" },
+      { "name": "Maasai village visit", "price": null, "price_text": "On request" },
+      { "name": "Boat ride and Crescent Island walk at Lake Naivasha", "price": null, "price_text": "On request" },
+      { "name": "Bicycle hire at Hell's Gate National Park", "price": null, "price_text": "On request" }
+    ],
+    "notes": "Rates & seasons\nFrom $3,950 per person sharing. Solo travellers and single supplements are quoted on request. Festive-season dates may carry a supplement.\n\nGroup trek, private safari\nDays 1 to 4 are a group-joining Mount Kenya trek with a shared mountain crew and huts. The bush safari from Day 5 is private, with your own driver-guide and vehicle.\n\nGetting there\nMount Kenya is roughly a 3 to 4 hour drive from Nairobi. Summit conditions vary by season, so the route and timings are confirmed by your guide on arrival."
+  },
+  {
+    "name": "8 Days Kenya Signature Safari",
+    "slug": "kenya-signature-safari-8-days",
+    "type": "luxury",
+    "image": "/images/local/pin_ed5e84d0bc072559589602eedc7fec09.jpg",
+    "price": 4350,
+    "duration": "8 Days / 7 Nights",
+    "accommodation": "Clarence House Nairobi, Sweetwaters Serena Camp, Simba Lodge, Mara Serenity Legends Camp",
+    "meals": "Full board on safari; bed & breakfast in Nairobi",
+    "transport": "4x4 safari Land Cruiser with pop-up roof",
+    "activities": [
+      "Ol Pejeta Conservancy",
+      "Chimpanzee sanctuary",
+      "Buffalo Springs National Reserve",
+      "Maasai Mara game drives"
+    ],
+    "description": "An eight-day private safari linking the Laikipia conservancies with Buffalo Springs and the Maasai Mara. Stay in characterful lodges and camps while exploring three very different ecosystems with your own driver-guide.",
+    "highlights": [
+      "Ol Pejeta Conservancy and its rhino sanctuary",
+      "Buffalo Springs and Samburu-country landscapes",
+      "Two full days in the Maasai Mara",
+      "Private driver-guide and 4x4 throughout"
+    ],
+    "included": [
+      "Airport and hotel transfers as per the itinerary",
+      "Transport in a 4x4 safari Land Cruiser with pop-up roof",
+      "Professional English-speaking driver-guide",
+      "Accommodation as specified",
+      "Meals as indicated in the daily programme",
+      "All park and conservancy entrance fees",
+      "All scheduled game drives",
+      "Drinking water during the safari",
+      "Government taxes and statutory charges"
+    ],
+    "excluded": [
+      "International flights",
+      "Visa fees and travel documentation",
+      "Personal and travel insurance",
+      "Alcoholic beverages, soft drinks and other beverages",
+      "Personal expenses and items of a personal nature",
+      "Hot air balloon safari in the Maasai Mara",
+      "Tips and gratuities for the driver-guide and lodge staff"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrival in Nairobi",
+        "description": "Met on arrival at Jomo Kenyatta International Airport and transferred to Clarence House in Nairobi. The rest of the day is at leisure to rest before your safari begins.",
+        "meals": "Bed & breakfast",
+        "accommodation": "Clarence House, Nairobi",
+        "activities": ["Airport pickup", "Private transfer to Clarence House", "Evening at leisure"],
+        "highlights": ["Comfortable start in Nairobi"]
+      },
+      {
+        "day": "Day 2",
+        "title": "Nairobi to Ol Pejeta Conservancy",
+        "description": "Drive north past Mount Kenya to the Ol Pejeta Conservancy, arriving in time for lunch. Spend the afternoon on a game drive across the conservancy, home to black and white rhino and some of the highest predator densities in Laikipia.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Sweetwaters Serena Camp, Ol Pejeta",
+        "activities": ["Drive north through Nanyuki", "Lunch on arrival", "Afternoon game drive in Ol Pejeta", "Rhino and predator tracking"],
+        "highlights": ["Mount Kenya views", "Ol Pejeta's rhino sanctuary"]
+      },
+      {
+        "day": "Day 3",
+        "title": "Full day in Ol Pejeta",
+        "description": "A full day exploring Ol Pejeta with morning and afternoon game drives. Visit the chimpanzee sanctuary and the rhino conservancy, and enjoy a picnic lunch in the bush before returning to camp.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Sweetwaters Serena Camp, Ol Pejeta",
+        "activities": ["Morning game drive", "Chimpanzee sanctuary visit", "Picnic lunch in the conservancy", "Afternoon game drive"],
+        "highlights": ["Chimpanzee sanctuary", "Black and white rhino"]
+      },
+      {
+        "day": "Day 4",
+        "title": "Ol Pejeta to Buffalo Springs",
+        "description": "Depart Ol Pejeta with a morning game drive en route and continue north to Buffalo Springs National Reserve. Arrive at Simba Lodge for lunch, then head out on an afternoon game drive along the Ewaso Nyiro River.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Simba Lodge, Buffalo Springs",
+        "activities": ["Morning game drive", "Drive to Buffalo Springs", "Afternoon game drive along the Ewaso Nyiro", "Sundowner views"],
+        "highlights": ["Samburu-country landscapes", "Riverine wildlife"]
+      },
+      {
+        "day": "Day 5",
+        "title": "Full day in Buffalo Springs",
+        "description": "Spend a full day in Buffalo Springs and the adjoining Samburu ecosystem, tracking elephant, reticulated giraffe, Grevy's zebra and the region's big cats. Return to Simba Lodge for dinner.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Simba Lodge, Buffalo Springs",
+        "activities": ["Sunrise game drive", "Picnic lunch in the reserve", "Afternoon game drive", "Optional Samburu village visit"],
+        "highlights": ["Grevy's zebra", "Reticulated giraffe"]
+      },
+      {
+        "day": "Day 6",
+        "title": "Buffalo Springs to the Maasai Mara",
+        "description": "A long but scenic drive south to the Maasai Mara, with a picnic lunch along the way. Arrive in the late afternoon and settle into Mara Serenity Legends Camp before dinner.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Mara Serenity Legends Camp, Maasai Mara",
+        "activities": ["Early departure from Buffalo Springs", "Scenic drive south", "Picnic lunch en route", "Evening arrival in the Mara"],
+        "highlights": ["Journey across the Rift Valley", "First evening in the Mara"]
+      },
+      {
+        "day": "Day 7",
+        "title": "Full day in the Maasai Mara",
+        "description": "A full day of game drives in the Maasai Mara, with a picnic lunch on the plains and time at the Mara River when the migration is in the reserve. Return to camp for dinner.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Mara Serenity Legends Camp, Maasai Mara",
+        "activities": ["Sunrise game drive", "Picnic lunch in the reserve", "Afternoon game drive", "Optional hot air balloon safari (extra cost)"],
+        "highlights": ["Big Five", "Great Migration (July to October)"]
+      },
+      {
+        "day": "Day 8",
+        "title": "Maasai Mara to Nairobi",
+        "description": "After breakfast, drive back to Nairobi with a picnic lunch en route, or take an optional morning game drive before departure. Drop-off at the airport or your Nairobi hotel.",
+        "meals": "Breakfast & Lunch",
+        "accommodation": "-",
+        "activities": ["Breakfast at camp", "Optional morning game drive", "Drive to Nairobi", "Airport or hotel drop-off"],
+        "highlights": ["Farewell to the Mara"]
+      }
+    ],
+    "optionalActivities": [
+      { "name": "Hot air balloon safari in the Maasai Mara", "price": null, "price_text": "On request" },
+      { "name": "Samburu village visit", "price": null, "price_text": "On request" }
+    ],
+    "notes": "Rates & seasons\nFrom $4,350 per person sharing. Solo travellers and single supplements are quoted on request. Festive-season dates may carry a supplement.\n\nGetting there\nThe drive from Nairobi to Ol Pejeta takes about 3 to 4 hours. The transfer from Buffalo Springs to the Maasai Mara is a full driving day, so an early start is recommended.\n\nBest time to travel\nWildlife viewing is good year-round. The Great Migration is usually in the Maasai Mara between July and October."
+  },
+  {
+    "name": "3 Days Serengeti Fly-In Safari from Zanzibar",
+    "slug": "serengeti-fly-in-3-days",
+    "type": "luxury",
+    "image": "/images/local/pin_bce36f5f91a9170667cbbaeaa9b8ea52.jpg",
+    "price": 2300,
+    "duration": "3 Days / 2 Nights",
+    "accommodation": "Shuhudia Tented Camp, Central Serengeti",
+    "meals": "Full board while on safari",
+    "transport": "Light-aircraft flights and 4x4 safari vehicle",
+    "activities": ["Serengeti game drives", "Scenic flights", "Central Serengeti wildlife viewing"],
+    "description": "A short, seamless fly-in safari from Zanzibar to the heart of the Serengeti. Two nights at Shuhudia Tented Camp and two full days of game drives make this an easy add-on to a beach holiday.",
+    "highlights": ["Return flights between Zanzibar and the Serengeti", "Two nights in Central Serengeti", "Full-day game drives", "Ideal add-on to a Zanzibar beach stay"],
+    "included": [
+      "Return light-aircraft flights between Zanzibar and the Serengeti",
+      "Accommodation at Shuhudia Tented Camp",
+      "All meals while on safari",
+      "Drinking water during game drives",
+      "Professional English-speaking guide",
+      "All transfers in the Serengeti"
+    ],
+    "excluded": [
+      "Personal items and items of a personal nature",
+      "International flights",
+      "Travel insurance",
+      "Government taxes and park fees unless stated",
+      "Additional accommodation before and after the tour",
+      "Alcoholic beverages and soft drinks",
+      "Tips and gratuities"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Fly from Zanzibar to Central Serengeti",
+        "description": "Transfer to Zanzibar airport for your light-aircraft flight to the Serengeti. Met on arrival by your guide and driven to Shuhudia Tented Camp, with a game drive on the way and lunch at camp. Head out again in the afternoon as the plains come alive.",
+        "meals": "Lunch & Dinner",
+        "accommodation": "Shuhudia Tented Camp, Central Serengeti",
+        "activities": ["Transfer to Zanzibar airport", "Light-aircraft flight to the Serengeti", "Game drive to camp", "Afternoon game drive"],
+        "highlights": ["Aerial views of the Serengeti", "First afternoon game drive"]
+      },
+      {
+        "day": "Day 2",
+        "title": "Full day in the Serengeti",
+        "description": "A full day of game drives in the Central Serengeti, following the resident lion prides and tracking elephant, giraffe and plains game. A picnic lunch is served in the bush before returning to camp in the late afternoon.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Shuhudia Tented Camp, Central Serengeti",
+        "activities": ["Sunrise game drive", "Picnic lunch in the park", "Afternoon game drive", "Optional balloon safari (extra cost)"],
+        "highlights": ["Big cats of the Serengeti", "Picnic in the bush"]
+      },
+      {
+        "day": "Day 3",
+        "title": "Morning game drive and flight to Zanzibar",
+        "description": "Enjoy a final early morning game drive before breakfast and transfer to the airstrip. Fly back to Zanzibar, where the safari ends on arrival.",
+        "meals": "Breakfast & Lunch",
+        "accommodation": "-",
+        "activities": ["Early morning game drive", "Breakfast at camp", "Transfer to the airstrip", "Flight back to Zanzibar"],
+        "highlights": ["Last sightings at dawn", "Easy return to the coast"]
+      }
+    ],
+    "optionalActivities": [
+      { "name": "Hot air balloon safari over the Serengeti", "price": null, "price_text": "On request" }
+    ],
+    "notes": "Rates & seasons\nFrom $2,300 per person sharing. Solo travellers and single supplements are quoted on request.\n\nFlights\nLight-aircraft transfers between Zanzibar and the Serengeti are included. Luggage is limited to 15 kg per person in soft bags.\n\nBest time to travel\nGame viewing is excellent year-round. The migration is usually in the central and northern Serengeti between June and October."
+  },
+  {
+    "name": "10 Days Seven Wonders Luxury Safari",
+    "slug": "seven-wonders-luxury-safari-10-days",
+    "type": "luxury",
+    "image": "/images/local/pin_1156825aa06be3206b2a1454ada4af1b.jpg",
+    "price": 4950,
+    "duration": "10 Days / 9 Nights",
+    "accommodation": "Mount Meru Hotel, Escarpment Luxury Lodge, Africa Safari Lake Natron, Olkarien Luxury Lodge, Ngorongoro Serena Lodge",
+    "meals": "Full board on safari; bed & breakfast in Arusha",
+    "transport": "4x4 safari Land Cruiser with pop-up roof",
+    "activities": ["Arusha National Park", "Tarangire", "Lake Manyara", "Lake Natron", "Serengeti", "Ngorongoro Crater", "Lake Eyasi"],
+    "description": "A ten-day northern Tanzania circuit that takes in seven of the region's signature landscapes, from Tarangire's baobabs and Lake Natron to the Serengeti plains and the Ngorongoro Crater. Hand-picked luxury lodges keep the long driving days comfortable.",
+    "highlights": ["Seven iconic northern Tanzania destinations", "Full day in the Serengeti", "Ngorongoro Crater game drive", "Lake Natron and Lake Eyasi", "Luxury lodges throughout"],
+    "included": [
+      "Airport transfers in Arusha",
+      "Transport in a 4x4 safari Land Cruiser with pop-up roof",
+      "Professional English-speaking driver-guide",
+      "Accommodation as specified",
+      "Meals as indicated in the daily programme",
+      "All park and conservation entrance fees",
+      "All scheduled game drives",
+      "Drinking water during the safari",
+      "Government taxes and statutory charges"
+    ],
+    "excluded": [
+      "International flights",
+      "Visa fees and travel documentation",
+      "Personal and travel insurance",
+      "Alcoholic beverages, soft drinks and other beverages",
+      "Personal expenses and items of a personal nature",
+      "Hot air balloon safari in the Serengeti",
+      "Tips and gratuities for the guide and lodge staff"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrival in Arusha and Arusha National Park",
+        "description": "Met at Kilimanjaro International Airport and transferred to Arusha. After lunch, visit Arusha National Park for a gentle game drive and a walk to the Momella Lakes, with views of Mount Meru. Overnight at Mount Meru Hotel.",
+        "meals": "Bed & breakfast",
+        "accommodation": "Mount Meru Hotel, Arusha",
+        "activities": ["Airport pickup", "Arusha National Park game drive", "Momella Lakes walk", "Views of Mount Meru"],
+        "highlights": ["Mount Meru views", "Gentle introduction to Tanzanian wildlife"]
+      },
+      {
+        "day": "Day 2",
+        "title": "Arusha to Tarangire",
+        "description": "Drive to Tarangire National Park, famous for its baobab trees and large elephant herds. Afternoon game drive along the Tarangire River before checking in at Escarpment Luxury Lodge.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Escarpment Luxury Lodge",
+        "activities": ["Drive to Tarangire", "Afternoon game drive", "Elephant and baobab viewing", "Sunset from the lodge"],
+        "highlights": ["Tarangire's elephant herds", "Ancient baobabs"]
+      },
+      {
+        "day": "Day 3",
+        "title": "Tarangire to Lake Manyara",
+        "description": "A morning game drive in Tarangire, then continue to Lake Manyara National Park for an afternoon game drive through the groundwater forest. Look for tree-climbing lions and flamingos along the shore before returning to Escarpment Luxury Lodge.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Escarpment Luxury Lodge",
+        "activities": ["Morning game drive in Tarangire", "Drive to Lake Manyara", "Afternoon game drive", "Rift Valley escarpment views"],
+        "highlights": ["Tree-climbing lions", "Flamingos and forest birdlife"]
+      },
+      {
+        "day": "Day 4",
+        "title": "Lake Manyara to Lake Natron",
+        "description": "Travel north around the Rift Valley to Lake Natron, a starkly beautiful soda lake beneath Ol Doinyo Lengai. Afternoon walk to the lake shore and, seasonally, the flamingo breeding grounds.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Africa Safari Lake Natron",
+        "activities": ["Scenic drive to Lake Natron", "Afternoon walk to the lake shore", "Flamingo viewing (seasonal)", "Ol Doinyo Lengai views"],
+        "highlights": ["Otherworldly soda lake", "Ol Doinyo Lengai volcano views"]
+      },
+      {
+        "day": "Day 5",
+        "title": "Lake Natron to Central Serengeti",
+        "description": "A long drive through the highlands and into the Serengeti, with game viewing en route. Arrive at Olkarien Luxury Lodge in the central Serengeti in the late afternoon.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Olkarien Luxury Lodge, Central Serengeti",
+        "activities": ["Drive into the Serengeti", "Game drive en route", "Arrival at Olkarien Luxury Lodge"],
+        "highlights": ["Entering the Serengeti", "Sunset over the plains"]
+      },
+      {
+        "day": "Day 6",
+        "title": "Full day in the Serengeti",
+        "description": "A full day of game drives across the central Serengeti, tracking lion, leopard, cheetah and the great herds. Picnic lunch in the park, then return to the lodge for dinner.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Olkarien Luxury Lodge, Central Serengeti",
+        "activities": ["Sunrise game drive", "Picnic lunch in the park", "Afternoon game drive", "Optional balloon safari (extra cost)"],
+        "highlights": ["Big cats", "Great Migration (seasonal)"]
+      },
+      {
+        "day": "Day 7",
+        "title": "Serengeti to Ngorongoro",
+        "description": "Morning game drive as you leave the Serengeti, with an optional stop at Olduvai Gorge. Continue to the Ngorongoro highlands and check in at Ngorongoro Serena Lodge on the crater rim.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Ngorongoro Serena Lodge",
+        "activities": ["Morning game drive", "Optional Olduvai Gorge visit", "Drive to the Ngorongoro highlands", "Crater rim sunset"],
+        "highlights": ["Olduvai Gorge (optional)", "Ngorongoro Crater rim"]
+      },
+      {
+        "day": "Day 8",
+        "title": "Ngorongoro Crater to Lake Eyasi",
+        "description": "Descend into the Ngorongoro Crater for a morning game drive among rhino, lion, elephant and flamingo. After a picnic lunch, climb back out and drive to Lake Eyasi for the night.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Escarpment Luxury Lodge, Lake Eyasi",
+        "activities": ["Crater descent and game drive", "Picnic lunch at the crater floor", "Drive to Lake Eyasi"],
+        "highlights": ["Black rhino", "Ngorongoro Crater floor"]
+      },
+      {
+        "day": "Day 9",
+        "title": "Lake Eyasi to Arusha",
+        "description": "Optional early morning visit with a Hadzabe community, then drive back to Arusha where the safari ends. Overnight at Mount Meru Hotel on bed and breakfast.",
+        "meals": "Breakfast & Lunch",
+        "accommodation": "Mount Meru Hotel, Arusha",
+        "activities": ["Optional Hadzabe cultural visit", "Drive to Arusha", "Evening at leisure"],
+        "highlights": ["Cultural encounter (optional)", "Return to Arusha"]
+      },
+      {
+        "day": "Day 10",
+        "title": "Departure",
+        "description": "Breakfast at the hotel and transfer to Kilimanjaro International Airport for your onward flight.",
+        "meals": "Breakfast",
+        "accommodation": "-",
+        "activities": ["Breakfast", "Airport transfer"],
+        "highlights": ["Easy departure"]
+      }
+    ],
+    "optionalActivities": [
+      { "name": "Hot air balloon safari over the Serengeti", "price": null, "price_text": "On request" },
+      { "name": "Olduvai Gorge museum visit", "price": null, "price_text": "On request" },
+      { "name": "Hadzabe cultural visit at Lake Eyasi", "price": null, "price_text": "On request" }
+    ],
+    "notes": "Rates & seasons\nFrom $4,950 per person sharing. Solo travellers and single supplements are quoted on request. Festive-season dates may carry a supplement.\n\nDriving distances\nThis circuit covers a lot of ground, with some long transfer days between Lake Natron, the Serengeti and the Ngorongoro highlands. Early starts are recommended.\n\nBest time to travel\nThe Serengeti and Ngorongoro are excellent year-round. The calving season in the southern plains usually falls between January and March."
+  },
+  {
+    "name": "6 Days Active Safari with Empakai Crater Hike",
+    "slug": "empakai-crater-active-safari-6-days",
+    "type": "luxury",
+    "image": "/images/local/pin_babb5cc8d6dcd417d9d13bd97ea3af74.jpg",
+    "price": 3910,
+    "duration": "6 Days / 5 Nights",
+    "accommodation": "Escarpment Luxury Lodge, Ngorongoro Serena Lodge, Olkarien Luxury Lodge",
+    "meals": "Full board on safari",
+    "transport": "4x4 safari Land Cruiser with pop-up roof",
+    "activities": ["Tarangire game drives", "Empakai Crater hike", "Serengeti game drives", "Ngorongoro Crater"],
+    "description": "An active northern Tanzania safari built around a guided hike into the Empakai Crater. Combine Tarangire, the Serengeti and Ngorongoro with a day on foot in the highlands, staying in luxury lodges throughout.",
+    "highlights": ["Guided Empakai Crater hike", "Tarangire and Serengeti game drives", "Ngorongoro Crater floor", "Luxury lodges throughout"],
+    "included": [
+      "Airport transfers in Arusha",
+      "Transport in a 4x4 safari Land Cruiser with pop-up roof",
+      "Professional English-speaking driver-guide",
+      "Empakai Crater hiking permit and armed ranger",
+      "Accommodation as specified",
+      "Meals as indicated in the daily programme",
+      "All park and conservation entrance fees",
+      "Drinking water during the safari",
+      "Government taxes and statutory charges"
+    ],
+    "excluded": [
+      "International flights",
+      "Visa fees and travel documentation",
+      "Personal and travel insurance",
+      "Alcoholic beverages, soft drinks and other beverages",
+      "Personal expenses and items of a personal nature",
+      "Hot air balloon safari in the Serengeti",
+      "Tips and gratuities for the guide, ranger and lodge staff"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arusha to Tarangire",
+        "description": "Met in Arusha and driven to Tarangire National Park for an afternoon game drive among baobabs and elephant herds. Overnight at Escarpment Luxury Lodge.",
+        "meals": "Lunch & Dinner",
+        "accommodation": "Escarpment Luxury Lodge",
+        "activities": ["Pickup in Arusha", "Drive to Tarangire", "Afternoon game drive"],
+        "highlights": ["Tarangire elephants", "Baobab landscapes"]
+      },
+      {
+        "day": "Day 2",
+        "title": "Empakai Crater hike",
+        "description": "Drive to the Ngorongoro highlands and hike into the Empakai Crater with a guide and armed ranger. The trail descends through forest to a green lake floor, with views of Ol Doinyo Lengai on the horizon. Return to Ngorongoro Serena Lodge for the night.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Ngorongoro Serena Lodge",
+        "activities": ["Drive to the Empakai trailhead", "Guided crater hike", "Picnic lunch at the lake", "Return to the crater rim"],
+        "highlights": ["Hiking inside a volcanic crater", "Ol Doinyo Lengai views"]
+      },
+      {
+        "day": "Day 3",
+        "title": "Ngorongoro to the Serengeti",
+        "description": "Drive through the highlands and into the Serengeti, with game viewing along the way. Settle into Olkarien Luxury Lodge in the central Serengeti for two nights.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Olkarien Luxury Lodge, Central Serengeti",
+        "activities": ["Scenic drive to the Serengeti", "Game drive en route", "Arrival at the lodge"],
+        "highlights": ["Entering the Serengeti", "Highland scenery"]
+      },
+      {
+        "day": "Day 4",
+        "title": "Full day in the Serengeti",
+        "description": "A full day of game drives across the central Serengeti, with a picnic lunch in the park. Track the resident predators and the great herds before returning to the lodge.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Olkarien Luxury Lodge, Central Serengeti",
+        "activities": ["Sunrise game drive", "Picnic lunch in the park", "Afternoon game drive", "Optional balloon safari (extra cost)"],
+        "highlights": ["Big cats", "Great Migration (seasonal)"]
+      },
+      {
+        "day": "Day 5",
+        "title": "Serengeti to Ngorongoro",
+        "description": "Morning game drive as you leave the Serengeti, with an optional stop at Olduvai Gorge, then continue to the Ngorongoro crater rim for the night.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Ngorongoro Serena Lodge",
+        "activities": ["Morning game drive", "Optional Olduvai Gorge visit", "Drive to the crater rim"],
+        "highlights": ["Olduvai Gorge (optional)", "Crater rim sunset"]
+      },
+      {
+        "day": "Day 6",
+        "title": "Ngorongoro Crater to Arusha",
+        "description": "Descend into the Ngorongoro Crater for a morning game drive among rhino, lion and flamingo, with a picnic lunch on the crater floor. Climb back out and drive to Arusha, where the safari ends.",
+        "meals": "Breakfast & Lunch",
+        "accommodation": "-",
+        "activities": ["Crater descent", "Morning game drive", "Picnic lunch", "Drive to Arusha"],
+        "highlights": ["Black rhino", "Ngorongoro Crater floor"]
+      }
+    ],
+    "optionalActivities": [
+      { "name": "Hot air balloon safari over the Serengeti", "price": null, "price_text": "On request" },
+      { "name": "Olduvai Gorge museum visit", "price": null, "price_text": "On request" }
+    ],
+    "notes": "Rates & seasons\nFrom $3,910 per person sharing. Solo travellers and single supplements are quoted on request.\n\nEmpakai hike\nA reasonable level of fitness is needed for the crater hike, which takes several hours on uneven ground. Sturdy shoes, sun protection and a light rain jacket are recommended.\n\nBest time to travel\nThe hike is possible for most of the year, though the trail can be slippery during the long rains in April and May."
+  },
+  {
+    "name": "5 Days Great Calving Season Safari",
+    "slug": "great-calving-season-safari-5-days",
+    "type": "luxury",
+    "image": "/images/local/pin_9866ec45a7a8400d3fdc9e0642ff1e99.jpg",
+    "price": 2420,
+    "duration": "5 Days / 4 Nights",
+    "accommodation": "Mount Meru Hotel, Nyikani Camp Ndutu, Ngorongoro Serena Lodge",
+    "meals": "Full board on safari; bed & breakfast in Arusha",
+    "transport": "4x4 safari Land Cruiser with pop-up roof",
+    "activities": ["Ndutu calving season", "Ngorongoro Crater", "Serengeti plains game drives"],
+    "description": "Time your safari for the calving season on the southern Serengeti plains, when thousands of wildebeest give birth around Ndutu. Three nights in the heart of the action, plus a Ngorongoro Crater game drive.",
+    "highlights": ["Calving season around Ndutu", "Two full days on the southern plains", "Ngorongoro Crater game drive", "Small, intimate camp"],
+    "included": [
+      "Airport transfers in Arusha",
+      "Transport in a 4x4 safari Land Cruiser with pop-up roof",
+      "Professional English-speaking driver-guide",
+      "Accommodation as specified",
+      "Meals as indicated in the daily programme",
+      "All park and conservation entrance fees",
+      "All scheduled game drives",
+      "Drinking water during the safari",
+      "Government taxes and statutory charges"
+    ],
+    "excluded": [
+      "International flights",
+      "Visa fees and travel documentation",
+      "Personal and travel insurance",
+      "Alcoholic beverages, soft drinks and other beverages",
+      "Personal expenses and items of a personal nature",
+      "Hot air balloon safari over the Serengeti",
+      "Tips and gratuities for the guide and camp staff"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrival in Arusha",
+        "description": "Met at Kilimanjaro International Airport and transferred to Mount Meru Hotel in Arusha. The rest of the day is at leisure.",
+        "meals": "Bed & breakfast",
+        "accommodation": "Mount Meru Hotel, Arusha",
+        "activities": ["Airport pickup", "Transfer to the hotel", "Evening at leisure"],
+        "highlights": ["Comfortable start in Arusha"]
+      },
+      {
+        "day": "Day 2",
+        "title": "Arusha to Ndutu",
+        "description": "Drive to the Ndutu area on the southern Serengeti plains, arriving in time for lunch at Nyikani Camp. Spend the afternoon on a game drive among the calving herds and the predators that follow them.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Nyikani Camp, Ndutu",
+        "activities": ["Drive to Ndutu", "Lunch at camp", "Afternoon game drive", "Calving herd viewing"],
+        "highlights": ["Wildebeest calving season", "Predator action on the plains"]
+      },
+      {
+        "day": "Day 3",
+        "title": "Full day around Ndutu",
+        "description": "A full day exploring the Ndutu woodlands and the southern plains, following the herds and the big cats that shadow them. Picnic lunch in the bush, then return to camp for dinner.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Nyikani Camp, Ndutu",
+        "activities": ["Sunrise game drive", "Picnic lunch", "Afternoon game drive", "Optional Maasai village visit"],
+        "highlights": ["Newborn calves", "Cheetah and lion sightings"]
+      },
+      {
+        "day": "Day 4",
+        "title": "Ndutu to Ngorongoro",
+        "description": "Morning game drive as you leave Ndutu, with an optional stop at Olduvai Gorge, then continue to the Ngorongoro crater rim. Overnight at Ngorongoro Serena Lodge.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Ngorongoro Serena Lodge",
+        "activities": ["Morning game drive", "Optional Olduvai Gorge visit", "Drive to the crater rim", "Crater rim sunset"],
+        "highlights": ["Olduvai Gorge (optional)", "Ngorongoro Crater rim"]
+      },
+      {
+        "day": "Day 5",
+        "title": "Ngorongoro Crater to Arusha",
+        "description": "Descend into the Ngorongoro Crater for a morning game drive with a picnic lunch on the floor. Climb back out and drive to Arusha or Kilimanjaro International Airport, where the safari ends.",
+        "meals": "Breakfast & Lunch",
+        "accommodation": "-",
+        "activities": ["Crater descent", "Morning game drive", "Picnic lunch", "Drive to Arusha or the airport"],
+        "highlights": ["Black rhino", "Ngorongoro Crater floor"]
+      }
+    ],
+    "optionalActivities": [
+      { "name": "Hot air balloon safari over the Serengeti", "price": null, "price_text": "On request" },
+      { "name": "Olduvai Gorge museum visit", "price": null, "price_text": "On request" },
+      { "name": "Maasai village visit", "price": null, "price_text": "On request" }
+    ],
+    "notes": "Rates & seasons\nFrom $2,420 per person sharing. Solo travellers and single supplements are quoted on request.\n\nCalving season\nThe calving season usually runs from January to March, when the herds gather on the southern Serengeti plains around Ndutu. Exact timing varies with the rains.\n\nGetting there\nThe drive from Arusha to Ndutu takes about 5 to 6 hours, with a picnic lunch en route."
+  },
+  {
+    "name": "3 Days Materuni, Tarangire & Ngorongoro Safari",
+    "slug": "materuni-tarangire-ngorongoro-3-days",
+    "type": "luxury",
+    "image": "/images/local/pin_0da3eda4778cbd2bf6ea063f677a2964.jpg",
+    "price": 1450,
+    "duration": "3 Days / 2 Nights",
+    "accommodation": "Hotel in Moshi, lodge near Tarangire",
+    "meals": "Meals as indicated in the daily programme",
+    "transport": "4x4 safari Land Cruiser with pop-up roof",
+    "activities": ["Materuni coffee tour", "Materuni waterfall hike", "Tarangire game drive", "Ngorongoro Crater"],
+    "description": "A compact three-day escape from Moshi that combines the Materuni coffee and waterfall experience with Tarangire and the Ngorongoro Crater. Best suited to travellers already staying in Moshi or Arusha.",
+    "highlights": ["Materuni coffee plantation and waterfall", "Tarangire elephant herds", "Ngorongoro Crater game drive"],
+    "included": [
+      "Transport in a 4x4 safari Land Cruiser with pop-up roof",
+      "Professional English-speaking driver-guide",
+      "Materuni coffee tour and waterfall guide",
+      "Accommodation as specified",
+      "Meals as indicated in the daily programme",
+      "All park and conservation entrance fees",
+      "Ngorongoro Crater service fee",
+      "Drinking water during the safari",
+      "Government taxes and statutory charges"
+    ],
+    "excluded": [
+      "International flights",
+      "Visa fees and travel documentation",
+      "Personal and travel insurance",
+      "Alcoholic beverages, soft drinks and other beverages",
+      "Personal expenses and items of a personal nature",
+      "Additional accommodation before and after the tour",
+      "Tips and gratuities for the guide and lodge staff"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Moshi to Materuni",
+        "description": "Met in Moshi and driven to Materuni village on the slopes of Kilimanjaro. Tour a Chagga coffee farm, learn about the bean-to-cup process and hike to the Materuni waterfall. Return to Moshi for dinner and overnight.",
+        "meals": "Lunch & Dinner",
+        "accommodation": "Hotel in Moshi",
+        "activities": ["Drive to Materuni village", "Coffee plantation tour", "Materuni waterfall hike", "Chagga cultural experience"],
+        "highlights": ["Kilimanjaro foothills", "Coffee and waterfall experience"]
+      },
+      {
+        "day": "Day 2",
+        "title": "Materuni to Tarangire",
+        "description": "Depart for Tarangire National Park, arriving in time for lunch. Spend the afternoon on a game drive among baobabs and elephant herds before continuing to your lodge for dinner.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Lodge near Tarangire",
+        "activities": ["Drive to Tarangire", "Lunch", "Afternoon game drive", "Elephant and baobab viewing"],
+        "highlights": ["Tarangire elephants", "Baobab landscapes"]
+      },
+      {
+        "day": "Day 3",
+        "title": "Tarangire to Ngorongoro and return to Moshi",
+        "description": "An early start for the drive to the Ngorongoro Crater, where you descend for a morning game drive among rhino, lion and flamingo. After a picnic lunch, climb back out and drive to Moshi or Arusha, where the safari ends.",
+        "meals": "Breakfast & Lunch",
+        "accommodation": "-",
+        "activities": ["Early drive to Ngorongoro", "Crater descent and game drive", "Picnic lunch", "Return drive to Moshi or Arusha"],
+        "highlights": ["Ngorongoro Crater", "Black rhino"]
+      }
+    ],
+    "optionalActivities": [
+      { "name": "Maasai village visit", "price": null, "price_text": "On request" }
+    ],
+    "notes": "Rates & seasons\nFrom $1,450 per person sharing. Solo travellers and single supplements are quoted on request.\n\nLong day on day 3\nDay 3 combines the crater game drive with the return drive to Moshi, so an early start is essential. If you prefer a more relaxed pace, add an extra night near Ngorongoro.\n\nBest time to travel\nThe crater and Tarangire are excellent year-round, with the driest months from June to October particularly good for game viewing."
+  },
+  {
+    "name": "7 Days Tanzania Calving Safari",
+    "slug": "tanzania-calving-safari-7-days",
+    "type": "luxury",
+    "image": "/images/local/pin_327cc44ea4209390b2177bb8e670c476.jpg",
+    "price": 3250,
+    "duration": "7 Days / 6 Nights",
+    "accommodation": "Tarangire lodge, Ndutu camp, Ngorongoro lodge, Lake Manyara lodge",
+    "meals": "Full board on safari",
+    "transport": "4x4 safari Land Cruiser with pop-up roof",
+    "activities": ["Tarangire game drives", "South Serengeti calving season", "Ngorongoro Crater", "Lake Manyara"],
+    "description": "A week-long northern circuit timed for the calving season, with two full days around Ndutu and stops at Tarangire, Ngorongoro and Lake Manyara. A balanced route for travellers who want both the migration and the classic parks.",
+    "highlights": ["Two full days in the calving grounds", "Tarangire, Ngorongoro and Lake Manyara", "Classic northern Tanzania circuit"],
+    "included": [
+      "Airport transfers in Arusha",
+      "Transport in a 4x4 safari Land Cruiser with pop-up roof",
+      "Professional English-speaking driver-guide",
+      "Accommodation as specified",
+      "Meals as indicated in the daily programme",
+      "All park and conservation entrance fees",
+      "All scheduled game drives",
+      "Drinking water during the safari",
+      "Government taxes and statutory charges"
+    ],
+    "excluded": [
+      "International flights",
+      "Visa fees and travel documentation",
+      "Personal and travel insurance",
+      "Alcoholic beverages, soft drinks and other beverages",
+      "Personal expenses and items of a personal nature",
+      "Hot air balloon safari over the Serengeti",
+      "Tips and gratuities for the guide and lodge staff"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arusha to Tarangire",
+        "description": "Met in Arusha and driven to Tarangire National Park for an afternoon game drive among baobabs and elephant herds. Dinner and overnight at your lodge.",
+        "meals": "Lunch & Dinner",
+        "accommodation": "Tarangire lodge",
+        "activities": ["Pickup in Arusha", "Drive to Tarangire", "Afternoon game drive"],
+        "highlights": ["Tarangire elephants", "Baobab landscapes"]
+      },
+      {
+        "day": "Day 2",
+        "title": "Tarangire to the southern Serengeti",
+        "description": "Morning game drive as you leave Tarangire, then drive via the Ngorongoro highlands to the southern Serengeti. Arrive at your Ndutu camp in the late afternoon.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Ndutu camp",
+        "activities": ["Morning game drive", "Scenic drive to the southern plains", "Arrival at camp"],
+        "highlights": ["Highland scenery", "Entering the calving grounds"]
+      },
+      {
+        "day": "Day 3",
+        "title": "Full day around Ndutu",
+        "description": "A full day on the southern Serengeti plains, following the calving herds and the predators that shadow them. Picnic lunch in the bush before returning to camp.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Ndutu camp",
+        "activities": ["Sunrise game drive", "Picnic lunch", "Afternoon game drive", "Optional Maasai village visit"],
+        "highlights": ["Wildebeest calves", "Big cat sightings"]
+      },
+      {
+        "day": "Day 4",
+        "title": "Second full day around Ndutu",
+        "description": "Another full day exploring the Ndutu woodlands and the surrounding plains, with time to sit with a herd or track a cheetah. Return to camp for dinner.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Ndutu camp",
+        "activities": ["Morning game drive", "Picnic lunch", "Afternoon game drive"],
+        "highlights": ["Migration herds", "Predator action"]
+      },
+      {
+        "day": "Day 5",
+        "title": "Ndutu to Ngorongoro",
+        "description": "Morning game drive as you leave Ndutu, with an optional stop at Olduvai Gorge, then continue to the Ngorongoro crater rim for the night.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Ngorongoro lodge",
+        "activities": ["Morning game drive", "Optional Olduvai Gorge visit", "Drive to the crater rim"],
+        "highlights": ["Olduvai Gorge (optional)", "Crater rim sunset"]
+      },
+      {
+        "day": "Day 6",
+        "title": "Ngorongoro Crater to Lake Manyara",
+        "description": "Descend into the Ngorongoro Crater for a morning game drive with a picnic lunch, then climb back out and continue to Lake Manyara for the night.",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Lake Manyara lodge",
+        "activities": ["Crater descent", "Morning game drive", "Picnic lunch", "Drive to Lake Manyara"],
+        "highlights": ["Black rhino", "Crater floor wildlife"]
+      },
+      {
+        "day": "Day 7",
+        "title": "Lake Manyara to Arusha",
+        "description": "Morning game drive in Lake Manyara National Park, looking for tree-climbing lions and flamingos, then drive to Arusha where the safari ends.",
+        "meals": "Breakfast & Lunch",
+        "accommodation": "-",
+        "activities": ["Morning game drive", "Drive to Arusha", "Airport or hotel drop-off"],
+        "highlights": ["Tree-climbing lions", "Rift Valley escarpment"]
+      }
+    ],
+    "optionalActivities": [
+      { "name": "Hot air balloon safari over the Serengeti", "price": null, "price_text": "On request" },
+      { "name": "Olduvai Gorge museum visit", "price": null, "price_text": "On request" },
+      { "name": "Maasai village visit", "price": null, "price_text": "On request" }
+    ],
+    "notes": "Rates & seasons\nFrom $3,250 per person sharing. Solo travellers and single supplements are quoted on request.\n\nCalving season\nThe calving season usually runs from January to March, when the herds gather on the southern Serengeti plains around Ndutu. Exact timing varies with the rains.\n\nGetting there\nThe drive from Tarangire to Ndutu takes most of the day, with a picnic lunch en route."
+  }
+]

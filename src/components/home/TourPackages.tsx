@@ -16,6 +16,17 @@ const badgeColors: Record<string, string> = {
   mountain: "bg-slate-700 text-white border-0",
 }
 
+function inferCountry(name: string, slug: string): string {
+  const text = `${slug} ${name}`.toLowerCase()
+  const kenya = ["kenya", "masai", "mara", "nakuru", "naivasha", "amboseli", "tsavo", "samburu", "hells gate", "mount kenya"]
+  const tz = ["tanzania", "serengeti", "ngorongoro", "kilimanjaro", "tarangire", "arusha", "manyara", "zanzibar"]
+  const hasKenya = kenya.some((s) => text.includes(s))
+  const hasTz = tz.some((s) => text.includes(s))
+  if (hasKenya && hasTz) return "Kenya & Tanzania"
+  if (hasTz) return "Tanzania"
+  return "Kenya"
+}
+
 export function TourPackages({ onReserve }: { onReserve?: (name: string) => void }) {
   const safariPackages = TOUR_PACKAGES.filter((p) => p.type === "safari" || p.type === "group")
 
@@ -44,10 +55,13 @@ export function TourPackages({ onReserve }: { onReserve?: (name: string) => void
               >
                 <div className="relative h-56 overflow-hidden">
                   <Image src={pkg.image} alt={pkg.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute top-3 left-3">
+                  <div className="absolute top-3 left-3 flex flex-wrap gap-2">
                     <Badge className={cn("text-xs font-semibold px-3 py-1", badgeColors[pkg.type] || "bg-slate-700 text-white")}>
                       {pkg.type.charAt(0).toUpperCase() + pkg.type.slice(1)}
                     </Badge>
+                    <span className="inline-flex items-center rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-medium text-white ring-1 ring-white/15 backdrop-blur">
+                      {inferCountry(pkg.name, pkg.slug)}
+                    </span>
                   </div>
                 </div>
                 <div className="p-6">

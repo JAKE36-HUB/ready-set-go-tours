@@ -5,7 +5,16 @@ import Image from "next/image";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import AnimatedSection from "@/components/AnimatedSection";
 import { FAQ_ITEMS } from "@/lib/constants";
+import { PAYMENT_PLAN_FAQS } from "@/lib/payment-plans";
 import { HelpCircle, Search } from "lucide-react";
+
+const PAYMENT_FAQ_ITEMS = PAYMENT_PLAN_FAQS.map((faq, index) => ({
+  id: 1000 + index,
+  question: faq.q,
+  answer: faq.a,
+}));
+
+const ALL_FAQ_ITEMS = [...FAQ_ITEMS, ...PAYMENT_FAQ_ITEMS];
 
 const FAQ_CATEGORIES: Record<string, number[]> = {
   Safety: [4, 12, 15],
@@ -13,7 +22,7 @@ const FAQ_CATEGORIES: Record<string, number[]> = {
   Accommodation: [6, 13],
   Transport: [7, 12, 21],
   Packing: [5],
-  Payments: [9, 16],
+  Payments: [9, 16, ...PAYMENT_FAQ_ITEMS.map((item) => item.id)],
   "Children & Family": [10],
   Insurance: [15],
   Cancellation: [11],
@@ -25,11 +34,11 @@ export default function FAQPage() {
   const [search, setSearch] = useState("");
 
   const categoryIds = FAQ_CATEGORIES[activeCategory] || [];
-  let items = FAQ_ITEMS.filter((item) => categoryIds.includes(item.id));
+  let items = ALL_FAQ_ITEMS.filter((item) => categoryIds.includes(item.id));
 
   if (search.trim()) {
     const q = search.toLowerCase();
-    items = FAQ_ITEMS.filter(
+    items = ALL_FAQ_ITEMS.filter(
       (item) =>
         item.question.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q)
     );
@@ -138,7 +147,7 @@ export default function FAQPage() {
                 pack for a Kenya or Tanzania safari.
               </p>
               <div className="space-y-2">
-                {FAQ_ITEMS.map((item) => (
+                {ALL_FAQ_ITEMS.map((item) => (
                   <details
                     key={item.id}
                     className="group rounded-xl bg-card p-4 ring-1 ring-border"

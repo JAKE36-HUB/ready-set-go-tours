@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { MapPin, Calendar, Star, Compass, Hotel, Check } from "lucide-react";
+import Link from "next/link";
+import { MapPin, Calendar, Star, Compass, Hotel } from "lucide-react";
 import { KENYA_DESTINATIONS_INFO, COMPANY } from "@/lib/constants";
 import AnimatedSection from "@/components/AnimatedSection";
 import KenyaTourInteractive from "./Interactive";
@@ -228,9 +229,15 @@ export default function KenyaToursPage() {
             </p>
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <KenyaTourInteractive tourName="Custom Kenya Safari" isCTA />
+              <Link
+                href="/holiday-packages?country=kenya"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-sm font-medium text-white transition-colors hover:bg-white/10"
+              >
+                View Kenya Safari Packages
+              </Link>
               <a
                 href="/contact"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-sm font-medium text-white/80 transition-colors hover:bg-white/10"
               >
                 Contact Us
               </a>

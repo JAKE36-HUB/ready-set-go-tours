@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
@@ -10,7 +10,9 @@ import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetClose } from "@/components/ui/sheet"
-import { NAV_ITEMS, COMPANY, PLAN_SAFARI_ROUTE, whatsappLink } from "@/lib/constants"
+import { COMPANY, PLAN_SAFARI_ROUTE, whatsappLink } from "@/lib/constants"
+import { SITE_NAV_ITEMS } from "@/lib/nav-items"
+import { HOLIDAY_THEME_ENABLED } from "@/lib/holiday"
 import { cn } from "@/lib/utils"
 
 const SearchModal = dynamic(
@@ -24,12 +26,52 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
   const [mounted, setMounted] = useState(false)
+  const [search, setSearch] = useState("")
+  const closeTimer = useRef<number | null>(null)
   const { theme, setTheme } = useTheme()
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setMounted(true) }, [])
   const pathname = usePathname()
   const transparent = !scrolled && pathname === "/"
+
+  // Track the query string so filtered links such as ?country=kenya can show an active state.
+  useEffect(() => {
+    const syncSearch = () => setSearch(window.location.search)
+    syncSearch()
+    window.addEventListener("popstate", syncSearch)
+    return () => window.removeEventListener("popstate", syncSearch)
+  }, [pathname])
+
+  const isNavLinkActive = (href: string) => {
+    const [hrefPath, hrefQuery] = href.split("?")
+    if (pathname !== hrefPath) return false
+    const query = hrefQuery ? `?${hrefQuery}` : ""
+    return search === query
+  }
+
+  const handleNavClick = (href: string) => {
+    const query = href.split("?")[1]
+    setSearch(query ? `?${query}` : "")
+  }
+
+  // Give the pointer a short grace period when it leaves a nav item, so moving
+  // down into the dropdown (or a slight overshoot) does not dismiss it.
+  const openDropdown = (href: string) => {
+    if (closeTimer.current) {
+      window.clearTimeout(closeTimer.current)
+      closeTimer.current = null
+    }
+    setActiveDropdown(href)
+  }
+
+  const closeDropdown = (delay = 200) => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current)
+    closeTimer.current = window.setTimeout(() => {
+      setActiveDropdown(null)
+      closeTimer.current = null
+    }, delay)
+  }
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
@@ -41,6 +83,7 @@ export function Header() {
     /* eslint-disable react-hooks/set-state-in-effect */
     setMobileMenuOpen(false)
     setSearchOpen(false)
+    setActiveDropdown(null)
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [pathname])
 
@@ -81,8 +124,21 @@ export function Header() {
               : "border-b border-transparent bg-background/70 backdrop-blur-xl"
         )}
       >
+        {HOLIDAY_THEME_ENABLED && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg,#B3261E,#0F5132 32%,#F5A623 66%,#B3261E)",
+            }}
+          />
+        )}
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <Link href="/" className="relative flex items-center gap-2.5 group shrink-0">
+            {HOLIDAY_THEME_ENABLED && (
+              <FestiveHat className="pointer-events-none absolute -right-3 -top-1.5 h-4 w-5 rotate-[14deg] drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)] sm:-right-4 sm:-top-2 sm:h-5 sm:w-6" />
+            )}
             <Image
               src="/logo.png"
               alt="Ready Set Go Safaris"
@@ -102,7 +158,7 @@ export function Header() {
               transparent ? "border-white/15 bg-white/10" : "border-border/70 bg-card/60"
             )}
           >
-            {NAV_ITEMS.map((item) => {
+            {SITE_NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href || pathname.startsWith(item.href + "/")
               const hasChildren = item.children && item.children.length > 0
 
@@ -110,17 +166,17 @@ export function Header() {
                 <div
                   key={item.href}
                   className="relative"
-                  onMouseEnter={() => setActiveDropdown(item.href)}
-                  onMouseLeave={() => setActiveDropdown(null)}
+                  onMouseEnter={() => (hasChildren ? openDropdown(item.href) : closeDropdown())}
+                  onMouseLeave={() => hasChildren && closeDropdown()}
                 >
                   {hasChildren ? (
                     <>
                       <button
-                        onClick={() =>
-                          setActiveDropdown(activeDropdown === item.href ? null : item.href)
-                        }
+                        onClick={() => openDropdown(item.href)}
+                        aria-expanded={activeDropdown === item.href}
+                        aria-haspopup="true"
                         className={cn(
-                          "nav-underline flex items-center gap-1 rounded-full px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
+                          "nav-underline flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
                           isActive
                             ? transparent
                               ? "bg-white text-primary"
@@ -139,27 +195,71 @@ export function Header() {
                         />
                       </button>
                       {activeDropdown === item.href && (
-                        <div className="dropdown-in absolute top-full left-0 mt-2 w-60 rounded-2xl border border-border bg-card shadow-card overflow-hidden">
-                          <div className="p-1.5">
-                            {item.children!.map((child) => {
-                              const isChildActive = pathname === child.href
-                              return (
-                                <Link
-                                  key={child.href}
-                                  href={child.href}
-                                  className={cn(
-                                    "flex items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
-                                    isChildActive
-                                      ? "bg-primary/10 text-primary"
-                                      : "text-foreground/75 hover:bg-muted hover:text-foreground"
-                                  )}
-                                >
-                                  {child.label}
-                                </Link>
-                              )
-                            })}
+                        item.groups ? (
+                          <div className="dropdown-in absolute top-full left-0 pt-2">
+                            <div className="w-[680px] max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-card p-4 shadow-card">
+                              <div className="grid grid-cols-3 gap-5">
+                                {item.groups.map((group) => (
+                                  <div key={group.label}>
+                                    <Link
+                                      href={group.href}
+                                      onClick={() => handleNavClick(group.href)}
+                                      className={cn(
+                                        "mb-2 block rounded-lg px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors",
+                                        isNavLinkActive(group.href)
+                                          ? "bg-accent/15 text-accent"
+                                          : "text-accent hover:bg-accent/10"
+                                      )}
+                                    >
+                                      {group.label}
+                                    </Link>
+                                    <div className="space-y-0.5">
+                                      {group.children.map((child) => (
+                                        <Link
+                                          key={child.href}
+                                          href={child.href}
+                                          onClick={() => handleNavClick(child.href)}
+                                          className={cn(
+                                            "block rounded-lg px-2.5 py-2.5 text-sm font-medium transition-all duration-150",
+                                            isNavLinkActive(child.href)
+                                              ? "bg-primary/10 text-primary"
+                                              : "text-foreground/75 hover:bg-muted hover:text-foreground"
+                                          )}
+                                        >
+                                          {child.label}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
                           </div>
-                        </div>
+                        ) : (
+                          <div className="dropdown-in absolute top-full left-0 pt-2">
+                            <div className="w-60 rounded-2xl border border-border bg-card shadow-card overflow-hidden">
+                              <div className="p-1.5">
+                                {item.children!.map((child) => {
+                                  const isChildActive = pathname === child.href
+                                  return (
+                                    <Link
+                                      key={child.href}
+                                      href={child.href}
+                                      className={cn(
+                                        "flex items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-150",
+                                        isChildActive
+                                          ? "bg-primary/10 text-primary"
+                                          : "text-foreground/75 hover:bg-muted hover:text-foreground"
+                                      )}
+                                    >
+                                      {child.label}
+                                    </Link>
+                                  )
+                                })}
+                              </div>
+                            </div>
+                          </div>
+                        )
                       )}
                     </>
                   ) : (
@@ -255,6 +355,8 @@ export function Header() {
               setMobileMenuOpen(false)
               setSearchOpen(true)
             }}
+            isNavLinkActive={isNavLinkActive}
+            onNavClick={handleNavClick}
           />
         </SheetContent>
       </Sheet>
@@ -267,9 +369,13 @@ export function Header() {
 function MobileNavContent({
   onClose,
   onSearch,
+  isNavLinkActive,
+  onNavClick,
 }: {
   onClose: () => void
   onSearch: () => void
+  isNavLinkActive: (href: string) => boolean
+  onNavClick: (href: string) => void
 }) {
   const [expandedItems, setExpandedItems] = useState<string[]>([])
   const pathname = usePathname()
@@ -317,7 +423,7 @@ function MobileNavContent({
       </div>
 
       <nav className="flex-1 overflow-y-auto p-4 space-y-1">
-        {NAV_ITEMS.map((item) => {
+        {SITE_NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href
           const hasChildren = item.children && item.children.length > 0
           const isExpanded = expandedItems.includes(item.href)
@@ -329,7 +435,7 @@ function MobileNavContent({
                   <button
                     onClick={() => toggleExpanded(item.href)}
                     className={cn(
-                      "flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition-all duration-150",
+                      "flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition-all duration-150",
                       isActive
                         ? "bg-primary/10 text-primary"
                         : "text-foreground/75 hover:bg-muted hover:text-foreground"
@@ -345,23 +451,63 @@ function MobileNavContent({
                   </button>
                   {isExpanded && (
                     <div className="dropdown-in overflow-hidden">
-                        <div className="ml-3 mt-1 space-y-1 border-l-2 border-primary/20 pl-3">
-                          {item.children!.map((child) => (
-                            <Link
-                              key={child.href}
-                              href={child.href}
-                              onClick={onClose}
-                              className={cn(
-                                "block rounded-xl px-3 py-2.5 text-sm transition-all duration-150",
-                                pathname === child.href
-                                  ? "bg-primary/10 font-medium text-primary"
-                                  : "text-foreground/65 hover:bg-muted hover:text-foreground"
-                              )}
-                            >
-                              {child.label}
-                            </Link>
-                          ))}
-                        </div>
+                      <div className="ml-3 mt-1 space-y-3 border-l-2 border-primary/20 pl-3">
+                        {item.groups
+                          ? item.groups.map((group) => (
+                              <div key={group.label}>
+                                <Link
+                                  href={group.href}
+                                  onClick={() => {
+                                    onNavClick(group.href)
+                                    onClose()
+                                  }}
+                                  className={cn(
+                                    "mb-1 block rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors",
+                                    isNavLinkActive(group.href)
+                                      ? "bg-accent/15 text-accent"
+                                      : "text-accent"
+                                  )}
+                                >
+                                  {group.label}
+                                </Link>
+                                <div className="space-y-0.5">
+                                  {group.children.map((child) => (
+                                    <Link
+                                      key={child.href}
+                                      href={child.href}
+                                      onClick={() => {
+                                        onNavClick(child.href)
+                                        onClose()
+                                      }}
+                                      className={cn(
+                                        "block rounded-xl px-3 py-2 text-sm transition-all duration-150",
+                                        isNavLinkActive(child.href)
+                                          ? "bg-primary/10 font-medium text-primary"
+                                          : "text-foreground/65 hover:bg-muted hover:text-foreground"
+                                      )}
+                                    >
+                                      {child.label}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            ))
+                          : item.children!.map((child) => (
+                              <Link
+                                key={child.href}
+                                href={child.href}
+                                onClick={onClose}
+                                className={cn(
+                                  "block rounded-xl px-3 py-2.5 text-sm transition-all duration-150",
+                                  pathname === child.href
+                                    ? "bg-primary/10 font-medium text-primary"
+                                    : "text-foreground/65 hover:bg-muted hover:text-foreground"
+                                )}
+                              >
+                                {child.label}
+                              </Link>
+                            ))}
+                      </div>
                     </div>
                   )}
                 </>
@@ -410,5 +556,21 @@ function MobileNavContent({
         </a>
       </div>
     </div>
+  )
+}
+
+function FestiveHat({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 48" aria-hidden="true" className={className} fill="none">
+      <path
+        d="M12 33C15 20 26 11 39 10c8-.6 15 2.4 19 8-7-1.6-12 .2-15 5-3-1.6-6-1.4-8 .6-5-2-10 .6-12 9.4Z"
+        fill="#B3261E"
+        stroke="#7F1D1A"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <rect x="6" y="31" width="48" height="10" rx="5" fill="#FFF7F2" />
+      <circle cx="58" cy="18" r="6" fill="#FFF7F2" />
+    </svg>
   )
 }

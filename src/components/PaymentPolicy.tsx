@@ -1,6 +1,8 @@
-import { ShieldCheck, Wallet, CalendarClock, RotateCcw } from "lucide-react";
+import Link from "next/link";
+import { ShieldCheck, Wallet, CalendarClock, RotateCcw, BadgePercent } from "lucide-react";
 
 import { PAYMENT_POLICY } from "@/lib/constants";
+import { PAYMENT_PLAN_PATH } from "@/lib/payment-plans";
 
 export function PaymentPolicy() {
   return (
@@ -18,6 +20,16 @@ export function PaymentPolicy() {
           <CalendarClock className="size-4 text-accent shrink-0 mt-0.5" />
           <span className="text-muted-foreground">
             Balance due <span className="font-medium text-foreground">{PAYMENT_POLICY.balanceDue}</span>
+          </span>
+        </li>
+        <li className="flex items-start gap-3">
+          <BadgePercent className="size-4 text-accent shrink-0 mt-0.5" />
+          <span className="text-muted-foreground">
+            <span className="font-medium text-foreground">Lipa Mdogo Mdogo</span> available on any
+            package — pay the balance in 3–12 monthly instalments at 0% interest.{" "}
+            <Link href={PAYMENT_PLAN_PATH} className="font-medium text-primary hover:underline">
+              See how it works
+            </Link>
           </span>
         </li>
         <li className="flex items-start gap-3">

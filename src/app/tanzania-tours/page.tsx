@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { MapPin, Calendar, Star, Compass, Hotel } from "lucide-react";
 import { TANZANIA_DESTINATIONS_INFO, COMPANY } from "@/lib/constants";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -221,9 +222,15 @@ export default function TanzaniaToursPage() {
             </p>
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <TanzaniaTourInteractive tourName="Custom Tanzania Safari" isCTA />
+              <Link
+                href="/holiday-packages?country=tanzania"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-sm font-medium text-white transition-colors hover:bg-white/10"
+              >
+                View Tanzania Safari Packages
+              </Link>
               <a
                 href="/contact"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-sm font-medium text-white/80 transition-colors hover:bg-white/10"
               >
                 Contact Us
               </a>

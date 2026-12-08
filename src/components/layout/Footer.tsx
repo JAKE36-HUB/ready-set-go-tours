@@ -3,11 +3,12 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Phone, Mail, MapPin, Clock, ArrowRight, Heart, ChevronRight, ShieldCheck, MessageCircle } from "lucide-react"
+import { Phone, Mail, MapPin, Clock, ArrowRight, Heart, ChevronRight, ShieldCheck, MessageCircle, Snowflake } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { COMPANY, NAV_ITEMS, SOCIAL_LINKS, CONTACT_INFO, PLAN_SAFARI_ROUTE, whatsappLink } from "@/lib/constants"
+import { HOLIDAY_THEME_ENABLED } from "@/lib/holiday"
 import { FOOTER_GUIDE_LINKS } from "@/lib/footerLinks"
 import { LOGO_CREDENTIALS } from "@/lib/trustCredentials"
 import { getClientSessionId } from "@/lib/session"
@@ -32,6 +33,7 @@ const footerColumns = [
     title: "Travel Resources",
     links: [
       ...FOOTER_GUIDE_LINKS,
+      { label: "Lipa Mdogo Mdogo (Instalments)", href: "/lipa-mdogo-mdogo" },
       { label: "All Travel Guides", href: "/travel-guide" },
       { label: "FAQ", href: "/faq" },
     ],
@@ -253,7 +255,15 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-white/40 sm:flex-row">
-          <p className="select-none">{COMPANY.copyright}</p>
+          <div className="flex flex-col items-center gap-1.5 sm:items-start">
+            {HOLIDAY_THEME_ENABLED && (
+              <p className="flex items-center gap-1.5 text-[#F7CE84]">
+                <Snowflake className="h-3.5 w-3.5" />
+                Merry Christmas &amp; a wild New Year from all of us at {COMPANY.shortName}
+              </p>
+            )}
+            <p className="select-none">{COMPANY.copyright}</p>
+          </div>
           <div className="flex items-center gap-4">
             <Link
               href="/admin"

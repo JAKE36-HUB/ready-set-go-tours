@@ -26,6 +26,17 @@ const typeLabel: Record<string, string> = {
   cultural: "Cultural",
 }
 
+function inferCountry(name: string, slug: string): string {
+  const text = `${slug} ${name}`.toLowerCase()
+  const kenya = ["kenya", "masai", "mara", "nakuru", "naivasha", "amboseli", "tsavo", "samburu", "hells gate", "mount kenya"]
+  const tz = ["tanzania", "serengeti", "ngorongoro", "kilimanjaro", "tarangire", "arusha", "manyara", "zanzibar"]
+  const hasKenya = kenya.some((s) => text.includes(s))
+  const hasTz = tz.some((s) => text.includes(s))
+  if (hasKenya && hasTz) return "Kenya & Tanzania"
+  if (hasTz) return "Tanzania"
+  return "Kenya"
+}
+
 export function FeaturedSafaris() {
 
   const packages = FEATURED_SLUGS
@@ -61,10 +72,13 @@ export function FeaturedSafaris() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute top-3 left-3">
+                <div className="absolute top-3 left-3 flex flex-wrap gap-2">
                   <Badge className="border-0 bg-background/90 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur hover:bg-background/90">
                     {typeLabel[pkg.type] || "Safari"}
                   </Badge>
+                  <span className="inline-flex items-center rounded-full bg-[#06101C]/55 px-2.5 py-1 text-[10px] font-medium text-white ring-1 ring-white/15 backdrop-blur">
+                    {inferCountry(pkg.name, pkg.slug)}
+                  </span>
                 </div>
                 <div className="absolute bottom-3 right-3 rounded-2xl bg-[#06101C]/70 px-3 py-2 text-white ring-1 ring-white/15 backdrop-blur">
                   <span className="block text-[10px] uppercase tracking-wider text-white/60">From</span>

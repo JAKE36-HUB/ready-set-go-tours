@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 import { ClientWidgets } from "@/components/ClientWidgets";
+import { HolidaySnow } from "@/components/seasonal/HolidaySnow";
 import { COMPANY } from "@/lib/constants";
 
 const NewsreaderFont = Newsreader({
@@ -200,6 +201,7 @@ export default function RootLayout({
           </Script>
         )}
         <ThemeProvider>
+          <HolidaySnow />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

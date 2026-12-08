@@ -9,9 +9,9 @@ export const revalidate = 3600;
 export default async function HolidayPackagesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string }>;
+  searchParams: Promise<{ type?: string; country?: string }>;
 }) {
-  const { type } = await searchParams;
+  const { type, country } = await searchParams;
 
   let packages: PackageCard[] = [];
   try {
@@ -54,7 +54,7 @@ export default async function HolidayPackagesPage({
         </div>
       </section>
 
-      <PackagesBrowser packages={packages} initialType={type} />
+      <PackagesBrowser packages={packages} initialType={type} initialCountry={country} />
     </main>
   );
 }

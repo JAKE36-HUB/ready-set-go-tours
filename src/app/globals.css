@@ -324,6 +324,26 @@
   .magnetic:hover {
     transform: translateY(-2px) scale(1.03);
   }
+  /* Festive snowfall: transform-only animation so it stays on the compositor. */
+  @keyframes holiday-snowfall {
+    from {
+      transform: translate3d(0, -10vh, 0);
+    }
+    to {
+      transform: translate3d(var(--holiday-drift, 0px), 110vh, 0);
+    }
+  }
+  .holiday-snowflake {
+    position: absolute;
+    top: -10vh;
+    border-radius: 9999px;
+    background: #eaf4ff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.55);
+    animation-name: holiday-snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -337,5 +357,8 @@
   }
   .marquee-track {
     animation: none !important;
+  }
+  .holiday-snow {
+    display: none !important;
   }
 }
