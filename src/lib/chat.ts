@@ -31,13 +31,17 @@ interface ChatSessionInput {
 export async function upsertChatSession(sb: SupabaseClient, input: ChatSessionInput) {
   const sessionId = sanitizeString(input.session_id, 100)
   if (!sessionId) return null
-  const row = {
+  // Only send the fields we actually have, so a later message cannot wipe saved identity.
+  const row: Record<string, unknown> = {
     session_id: sessionId,
-    visitor_name: sanitizeString(input.visitor_name, 120),
-    visitor_email: sanitizeString(input.visitor_email, 200),
-    page: sanitizeString(input.page, 300),
     updated_at: new Date().toISOString(),
   }
+  const name = sanitizeString(input.visitor_name, 120)
+  if (name) row.visitor_name = name
+  const email = sanitizeString(input.visitor_email, 200)
+  if (email) row.visitor_email = email
+  const page = sanitizeString(input.page, 300)
+  if (page) row.page = page
   const { data, error } = await sb.from("chat_sessions").upsert(row, { onConflict: "session_id" }).select().single()
   if (error) throw error
   return data as ChatSessionRow
@@ -154,62 +158,115 @@ export function detectEmail(value: unknown): string {
   return match ? match[0].toLowerCase() : ""
 }
 
+// A phone number written with a plus, spaces, dots, dashes or brackets.
+const PHONE_CANDIDATE_RE = /\+?\d(?:[\d\s().-]{6,16})\d/g
+const DATE_LIKE_RE = /^\d{1,4}[./-]\d{1,2}[./-]\d{1,4}$/
+
+export function detectPhone(value: unknown): string {
+  const text = sanitizeString(value, 2000)
+  if (!text) return ""
+  const candidates = text.match(PHONE_CANDIDATE_RE) || []
+  for (const candidate of candidates) {
+    const trimmed = candidate.trim()
+    if (DATE_LIKE_RE.test(trimmed)) continue
+    const digits = trimmed.replace(/\D/g, "")
+    // Reject years, prices and short numbers; accept full international/local numbers.
+    if (digits.length < 9 || digits.length > 15) continue
+    return trimmed
+  }
+  return ""
+}
+
 export interface EnsureChatLeadInput {
   session_id: string
   name: string
   email: string
+  phone?: string
   page: string
   message: string
+  dates?: string
+  travellers?: string
 }
 
 /**
- * Creates a CRM lead from a chat session — once per conversation.
- * Requires a name or email (or one detectable from the visitor's message).
+ * Creates (or enriches) a CRM lead from a chat session — once per conversation.
+ * Requires a name, email or phone (or one detectable from the visitor's message).
  * Never throws: a schema mismatch or insert failure must not break the chat.
  */
 export async function ensureChatLead(sb: SupabaseClient, input: EnsureChatLeadInput, detectFromMessage = true) {
   try {
     const email = sanitizeString(input.email, 200).toLowerCase() || (detectFromMessage ? detectEmail(input.message) : "")
+    const phone = sanitizeString(input.phone, 40) || (detectFromMessage ? detectPhone(input.message) : "")
     const name = sanitizeString(input.name, 120) || (email ? email.split("@")[0] : "")
-    if (!email && !name) return
+    if (!email && !phone && !name) return
+
+    const travelDate = sanitizeString(input.dates, 120)
+    const travellers = sanitizeString(input.travellers, 80)
+    const page = sanitizeString(input.page, 300)
+    const message = cleanChatContent(input.message).slice(0, 2000)
 
     const { createLead } = await import("@/lib/leads/create")
 
     let existing: { id: number }[] | null = null
     try {
-      const query = sb.from("leads").select("id").eq("source", "chat")
-      if (email) query.eq("email", email)
-      if (input.session_id) query.eq("session_id", input.session_id)
-      const { data } = await query.limit(1)
-      existing = data as { id: number }[]
-    } catch {
-      // session_id column may not exist yet — fall back to email-only dedupe
-      if (email) {
-        const { data } = await sb.from("leads").select("id").eq("source", "chat").eq("email", email).limit(1)
+      if (input.session_id) {
+        const { data } = await sb
+          .from("leads")
+          .select("id")
+          .eq("source", "chat")
+          .eq("session_id", input.session_id)
+          .limit(1)
         existing = data as { id: number }[]
       }
+    } catch {
+      // session_id column may not exist yet — fall back to email/phone dedupe below
     }
 
-    if (existing && existing.length > 0) return
+    if (!existing?.length && email) {
+      const { data } = await sb.from("leads").select("id").eq("source", "chat").eq("email", email).limit(1)
+      existing = data as { id: number }[]
+    }
+    if (!existing?.length && phone) {
+      const { data } = await sb.from("leads").select("id").eq("source", "chat").eq("phone", phone).limit(1)
+      existing = data as { id: number }[]
+    }
+
+    if (existing && existing.length > 0) {
+      // Enrich the existing lead with any newly captured details.
+      const update: Record<string, string> = {}
+      if (name) update.name = name
+      if (email) update.email = email
+      if (phone) update.phone = phone
+      if (travelDate) update.travel_date = travelDate
+      if (travellers) update.adults = travellers
+      if (page) update.page = page
+      if (Object.keys(update).length > 0) {
+        try {
+          await sb.from("leads").update(update).eq("id", existing[0].id)
+        } catch {
+          // enrichment is best-effort
+        }
+      }
+      return
+    }
+
+    const payload = {
+      name,
+      email,
+      phone,
+      source: "chat",
+      page,
+      message,
+      travel_date: travelDate,
+      adults: travellers,
+      session_id: input.session_id,
+    }
 
     try {
-      await createLead(sb, {
-        name,
-        email,
-        source: "chat",
-        page: sanitizeString(input.page, 300),
-        message: cleanChatContent(input.message).slice(0, 2000),
-        session_id: input.session_id,
-      })
+      await createLead(sb, payload)
     } catch {
       // Retry without session_id for schemas that predate the chat migration
-      await createLead(sb, {
-        name,
-        email,
-        source: "chat",
-        page: sanitizeString(input.page, 300),
-        message: cleanChatContent(input.message).slice(0, 2000),
-      })
+      await createLead(sb, { ...payload, session_id: undefined })
     }
   } catch {
     // lead creation is best-effort — never block the chat
