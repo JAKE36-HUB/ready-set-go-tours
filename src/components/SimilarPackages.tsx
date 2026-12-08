@@ -61,13 +61,7 @@ export default function SimilarPackages({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 <div className="absolute bottom-3 right-3 rounded-2xl bg-[#06101C]/70 px-3 py-1.5 text-white ring-1 ring-white/15 backdrop-blur">
-                  <span className="block text-[9px] uppercase tracking-wider text-white/60">
-                    {season?.hasComparison ? "From · low season" : "From"}
-                  </span>
-                  <span className="text-sm font-semibold leading-none">
-                    ${(season?.fromPrice ?? p.price).toLocaleString()}
-                    <span className="text-[10px] font-normal text-white/60"> /pp</span>
-                  </span>
+                  <span className="text-xs font-semibold leading-none">Price on request</span>
                 </div>
               </div>
               <div className="flex flex-col flex-1 p-5">

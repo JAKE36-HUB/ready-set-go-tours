@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -125,7 +125,7 @@ export default async function HoneymoonDetailPage({
         name={pkg.name}
         description={pkg.description}
         image={pkg.image}
-        price={pkg.price}
+        price={null}
         duration={pkg.duration}
         url={`/honeymoon-packages/${slug}`}
       />
@@ -166,17 +166,7 @@ export default async function HoneymoonDetailPage({
       <section className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <div>
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Non-resident</span>
-              <div className="flex items-baseline gap-1">
-                <span className="text-2xl font-bold text-foreground">${pkg.price.toLocaleString()}</span>
-                <span className="text-xs text-muted-foreground">{honeymoonPriceSuffix(pkg.priceBasis)}</span>
-              </div>
-            </div>
-            <div className="border-l border-border pl-3">
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Citizen / Resident</span>
-              <div className="text-sm font-semibold text-foreground">KES {(pkg.priceKES ?? pkg.price * USD_TO_KES).toLocaleString()}</div>
-            </div>
+            <span className="text-2xl font-bold text-foreground">Price on request</span>
           </div>
           <div className="flex items-center gap-3">
             <a

@@ -115,13 +115,11 @@ export function OptionalActivitiesCard({
           {activities.map((a, i) => (
             <li key={i} className="flex items-start justify-between gap-3 text-sm">
               <span className="text-muted-foreground">{a.name}</span>
-              {a.price != null && a.price > 0 ? (
-                <span className="text-foreground font-medium whitespace-nowrap">
-                  From ${a.price.toLocaleString()}
-                </span>
-              ) : a.price_text ? (
+              {a.price_text ? (
                 <span className="text-muted-foreground whitespace-nowrap">{a.price_text}</span>
-              ) : null}
+              ) : (
+                <span className="text-muted-foreground whitespace-nowrap">Price on request</span>
+              )}
             </li>
           ))}
         </ul>

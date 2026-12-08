@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -138,7 +138,7 @@ export default async function DealDetailPage({
         name={deal.title}
         description={deal.description}
         image={deal.image ?? ""}
-        price={deal.dealPrice}
+        price={null}
         duration={deal.duration}
         url={`/deals/${slug}`}
       />
@@ -191,14 +191,8 @@ export default async function DealDetailPage({
       <section className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3">
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-foreground">${deal.dealPrice.toLocaleString()}</span>
-            <span className="text-sm text-muted-foreground line-through">${deal.originalPrice.toLocaleString()}</span>
-            <span className="text-xs font-medium text-accent">per person</span>
-          </div>
-          <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Non-resident</div>
-          <div className="text-xs text-muted-foreground">
-            <span className="text-[10px] uppercase tracking-wider">Resident: </span>
-            KES {(deal.priceKES ?? deal.dealPrice * USD_TO_KES).toLocaleString()}
+            <span className="text-2xl font-bold text-foreground">Price on request</span>
+            <span className="inline-flex items-center rounded-full bg-[#6FBF8B]/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#2F7D52]">Special offer</span>
           </div>
           <div className="flex items-center gap-3">
             <a
@@ -390,17 +384,10 @@ export default async function DealDetailPage({
                       </div>
                     </div>
                     <div className="p-5">
-                      <div className="flex items-baseline gap-2 mb-1">
-                        <span className="text-xl font-semibold text-foreground">${related.dealPrice.toLocaleString()}</span>
-                        <span className="text-xs text-muted-foreground line-through">${related.originalPrice.toLocaleString()}</span>
-                        <span className="text-xs text-foreground">per person</span>
+                      <div className="mb-2">
+                        <span className="text-xl font-semibold text-foreground">Price on request</span>
                       </div>
-                      <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Non-resident</div>
-                      <div className="text-[10px] text-muted-foreground mb-2">
-                        <span className="uppercase">Citizen / Resident: </span>
-                        <span className="font-semibold text-foreground">KES {(related.priceKES ?? related.dealPrice * USD_TO_KES).toLocaleString()}</span>
-                      </div>
-                      <p className="text-xs text-muted-foreground line-clamp-2">{related.description}</p>
+                                            <p className="text-xs text-muted-foreground line-clamp-2">{related.description}</p>
                     </div>
                   </Link>
                 </AnimatedSection>

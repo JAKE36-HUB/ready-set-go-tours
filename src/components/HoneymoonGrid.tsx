@@ -127,20 +127,8 @@ export default function HoneymoonGrid({ packages }: { packages: HoneymoonCard[] 
                         {pkg.description}
                       </p>
 
-                      <div className="mb-1">
-                        <div className="text-[10px] text-muted-foreground uppercase tracking-wider">From</div>
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-3xl font-semibold text-foreground">
-                            ${pkg.price.toLocaleString()}
-                          </span>
-                          <span className="text-sm text-muted-foreground">{honeymoonPriceSuffix(pkg.priceBasis)}</span>
-                        </div>
-                      </div>
                       <div className="mb-6">
-                        <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Citizen</div>
-                        <div className="text-sm font-semibold text-foreground">
-                          KES {(pkg.priceKES ?? pkg.price * USD_TO_KES).toLocaleString()}
-                        </div>
+                        <div className="text-2xl font-semibold text-foreground">Price on request</div>
                       </div>
 
                       <div className="mb-6">

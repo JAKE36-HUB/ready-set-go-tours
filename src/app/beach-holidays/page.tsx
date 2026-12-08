@@ -143,16 +143,8 @@ export default function BeachHolidaysPage() {
                       ))}
                     </div>
 
-                    <div className="flex items-center justify-between mb-4">
-                      <div>
-                        <span className="text-2xl font-bold text-foreground">
-                          ${beach.price.toLocaleString()}
-                        </span>
-                        <span className="text-muted-foreground text-xs ml-1">/ person</span>
-                        <div className="text-xs text-muted-foreground">
-                          KES {(beach.price * USD_TO_KES).toLocaleString()}
-                        </div>
-                      </div>
+                    <div className="mb-4">
+                      <span className="text-2xl font-bold text-foreground">Price on request</span>
                     </div>
 
                     <div className="space-y-2">

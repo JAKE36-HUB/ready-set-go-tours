@@ -78,24 +78,23 @@ const TOUR_TITLES: Record<string, string> = {
  * `Title from $price`, kept under ~60 characters. Unknown slugs fall back to
  * the database name, shortened at a word boundary.
  */
-export function tourMetaTitle(slug: string, fallbackName: string, price: number): string {
+/**
+ * Short SERP title for a tour/package page. Prices are intentionally omitted
+ * from public metadata while rates are being updated.
+ */
+export function tourMetaTitle(slug: string, fallbackName: string, _price?: number | null): string {
   const name = TOUR_TITLES[slug] ?? fallbackName.replace(/\s+/g, " ").trim();
-  const suffix = ` from $${price.toLocaleString("en-US")}`;
-  if (name.length + suffix.length <= 60) return `${name}${suffix}`;
-  return truncateAtWord(name, 60 - suffix.length).replace(/…$/, "") || name;
+  return truncateAtWord(name, 60) || name;
 }
 
 /**
  * Deal pages share slugs with some holiday packages, so give them their own
- * titles — otherwise Google sees two URLs with the exact same SERP title and
- * frequently drops one as "Crawled – currently not indexed".
+ * label instead of a Safari Tour suffix. Prices omitted while rates update.
  */
-export function dealMetaTitle(slug: string, fallbackName: string, price: number): string {
+export function dealMetaTitle(slug: string, fallbackName: string, _price?: number | null): string {
   const name = TOUR_TITLES[slug] ?? fallbackName.replace(/\s+/g, " ").trim();
   const title = `Deal: ${name}`;
-  const suffix = ` $${price.toLocaleString("en-US")}`;
-  if (title.length + suffix.length <= 60) return `${title}${suffix}`;
-  return `${truncateAtWord(title, 60 - suffix.length).replace(/…$/, "")}${suffix}`;
+  return truncateAtWord(title, 60) || title;
 }
 
 /** Short SERP titles for the travel guides that are long enough to get cut off. */

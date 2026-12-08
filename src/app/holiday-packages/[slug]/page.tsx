@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -188,7 +188,7 @@ export default async function PackageDetailPage({
         name={pkg.name}
         description={pkg.description}
         image={pkg.image}
-        price={fromPrice}
+        price={null}
         duration={pkg.duration}
         url={`/holiday-packages/${slug}`}
       />
@@ -230,33 +230,7 @@ export default async function PackageDetailPage({
       <section className="sticky top-0 z-30 border-b border-foreground/5 bg-background/90 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <div>
-              <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
-                Non-resident{seasonPricing?.hasComparison ? " · from" : ""}
-              </span>
-              <div className="flex flex-wrap items-baseline gap-1">
-                <span className="text-2xl font-bold text-foreground">${fromPrice.toLocaleString()}</span>
-                <span className="text-xs text-muted-foreground">/ person</span>
-                {seasonPricing?.hasComparison && (
-                  <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-[#6FBF8B]/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#2F7D52] dark:text-[#8FD6A6]">
-                    <Leaf className="size-2.5" />
-                    Low season
-                  </span>
-                )}
-              </div>
-            </div>
-            {seasonPricing?.hasComparison && seasonPricing.high && (
-              <div className="pl-3 border-l border-foreground/10">
-                <span className="text-[10px] text-muted-foreground uppercase tracking-wider">High season</span>
-                <div className="text-sm font-semibold text-foreground">${seasonPricing.high.price.toLocaleString()}</div>
-              </div>
-            )}
-            {pkg.priceKES && (
-              <div className="pl-3 border-l border-foreground/10">
-                <span className="text-[10px] text-muted-foreground uppercase tracking-wider">Citizen / Resident</span>
-                <div className="text-sm font-semibold text-foreground">KES {pkg.priceKES.toLocaleString()}</div>
-              </div>
-            )}
+            <span className="text-lg font-semibold text-foreground">Price on request</span>
           </div>
           <div className="flex items-center gap-3">
             <a
@@ -450,7 +424,7 @@ export default async function PackageDetailPage({
 
     <PackageStickyCTA
       name={pkg.name}
-      price={pkg.price}
+      price={0}
       priceKES={pkg.priceKES}
       noun={noun}
       fromPrice={seasonPricing?.hasComparison ? seasonPricing.fromPrice : null}

@@ -14,14 +14,17 @@ export default function PackageStickyCTA({
   seasonLabel,
 }: {
   name: string;
-  price: number;
-  priceKES: number | null;
+  price?: number | null;
+  priceKES?: number | null;
   noun: string;
   fromPrice?: number | null;
   seasonLabel?: string | null;
 }) {
+  void price;
+  void priceKES;
+  void fromPrice;
+  void seasonLabel;
   const [show, setShow] = useState(false);
-  const displayPrice = fromPrice ?? price;
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 600);
@@ -37,17 +40,8 @@ export default function PackageStickyCTA({
     >
       <div className="flex items-center gap-3 max-w-lg mx-auto">
         <div className="flex flex-col leading-tight shrink-0">
-          {fromPrice && seasonLabel && (
-            <span className="text-[9px] font-semibold uppercase tracking-wider text-[#2F7D52] dark:text-[#8FD6A6]">
-              From · {seasonLabel}
-            </span>
-          )}
-          <span className="text-base font-bold text-foreground">
-            ${displayPrice.toLocaleString()}
-          </span>
-          <span className="text-[10px] text-muted-foreground">
-            {priceKES ? `KES ${priceKES.toLocaleString()}` : "per person"}
-          </span>
+          <span className="text-sm font-semibold text-foreground">Price on request</span>
+          <span className="text-[10px] text-muted-foreground">Tailored quote</span>
         </div>
         <a
           href={whatsappPackageLink(name)}

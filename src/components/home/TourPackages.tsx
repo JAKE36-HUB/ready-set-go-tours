@@ -66,13 +66,7 @@ export function TourPackages({ onReserve }: { onReserve?: (name: string) => void
                 </div>
                 <div className="p-6">
                   <div className="mb-3">
-                    <div className="text-[10px] text-slate-400 uppercase tracking-wider">Non-resident</div>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-bold text-slate-900 dark:text-white">${pkg.price.toLocaleString()}</span>
-                      <span className="text-sm text-slate-500">/ person</span>
-                    </div>
-                    <div className="text-[10px] text-slate-400 uppercase tracking-wider mt-1">Resident</div>
-                    <div className="text-sm font-semibold text-slate-600 dark:text-slate-400">KES {(pkg.priceKES ?? pkg.price * 130).toLocaleString()}</div>
+                    <span className="text-xl font-bold text-slate-900 dark:text-white">Price on request</span>
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                     {pkg.name}

@@ -318,13 +318,7 @@ export default function PackagesBrowser({
                       </span>
                     </div>
                     <div className="absolute bottom-3 right-3 rounded-2xl bg-[#06101C]/70 px-3 py-2 text-white ring-1 ring-white/15 backdrop-blur">
-                      <span className="text-[10px] uppercase tracking-wider text-white/60 block">
-                        {pkg.season?.hasComparison ? "From · low season" : "From"}
-                      </span>
-                      <span className="text-lg font-semibold leading-none">
-                        ${(pkg.season?.fromPrice ?? pkg.price).toLocaleString()}
-                        <span className="text-xs font-normal text-white/60"> /pp</span>
-                      </span>
+                      <span className="text-sm font-semibold leading-none">Price on request</span>
                     </div>
                   </div>
 
@@ -358,14 +352,7 @@ export default function PackagesBrowser({
                       </div>
                     </div>
 
-                    <SeasonPriceRows pricing={pkg.season} className="mb-4" />
-
-                    {pkg.priceKES && (
-                      <div className="mb-2 flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <span className="text-[10px] uppercase tracking-wider">Citizen / Resident:</span>
-                        <span className="font-semibold text-foreground">KES {pkg.priceKES.toLocaleString()}</span>
-                      </div>
-                    )}
+                    <p className="mb-4 text-sm font-medium text-foreground">Price on request</p>
 
                     <div className="flex gap-3 border-t border-border pt-2">
                       <Link

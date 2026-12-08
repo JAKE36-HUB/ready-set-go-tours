@@ -40,12 +40,12 @@ export function TourPackageJsonLd({
   name: string;
   description: string;
   image: string;
-  price: number;
+  price?: number | null;
   duration: string;
   url: string;
 }) {
   const pageUrl = absoluteUrl(url);
-  const schema = {
+  const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
     name,
@@ -56,20 +56,22 @@ export function TourPackageJsonLd({
       "@type": "Brand",
       name: "Ready Set Go Safaris",
     },
-    offers: {
-      "@type": "Offer",
-      price,
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-      url: pageUrl,
-      seller: { "@id": ORGANIZATION_ID },
-    },
     additionalProperty: {
       "@type": "PropertyValue",
       name: "Duration",
       value: duration,
     },
   };
+  if (price != null && price > 0) {
+    schema.offers = {
+      "@type": "Offer",
+      price,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: pageUrl,
+      seller: { "@id": ORGANIZATION_ID },
+    };
+  }
   return (
     <script
       id="tour-package-jsonld"
