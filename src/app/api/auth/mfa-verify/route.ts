@@ -79,5 +79,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: friendlyError(error.code, "Invalid code. Try again.") }, { status: 401 })
   }
 
-  return NextResponse.json({ ok: true })
+  // The verification upgrades the session to aal2. Return the tokens so the
+  // browser can persist the upgraded session itself, matching the sign-in
+  // flow and avoiding a stale aal1 cookie bouncing the user back to this page.
+  const { data: after } = await supabase.auth.getSession()
+  const session = after.session
+    ? {
+        access_token: after.session.access_token,
+        refresh_token: after.session.refresh_token,
+      }
+    : null
+
+  return NextResponse.json({ ok: true, session })
 }

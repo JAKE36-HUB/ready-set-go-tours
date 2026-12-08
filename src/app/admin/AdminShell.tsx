@@ -92,8 +92,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   async function handleSignOut() {
     await getBrowserClient().auth.signOut()
-    router.push("/")
-    router.refresh()
+    // Full navigation, not router.push: once the auth state flips to signed
+    // out the guard below wants to route to /sign-in, which used to overtake
+    // the intended redirect home right after an explicit sign-out.
+    window.location.href = "/"
   }
 
   useEffect(() => {

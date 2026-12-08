@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
     }
   )
 
-  const { error } = await supabase.auth.signInWithPassword({ email, password })
+  const { data: signIn, error } = await supabase.auth.signInWithPassword({ email, password })
   if (error) {
     charge()
     return NextResponse.json({ error: "Invalid email or password." }, { status: 401 })
@@ -97,14 +97,26 @@ export async function POST(req: NextRequest) {
   // shared NAT cannot hand a fresh budget to someone else attacking it.
   resetRateLimit(emailKey)
 
+  // The cookies above are written by the route, but the browser client is the
+  // source of truth the middleware and admin panel read from. Hand the tokens
+  // back so the client can persist the session itself — if the route response's
+  // Set-Cookie is ever dropped (proxy, browser cookie policy, race), the client
+  // still ends up signed in instead of bouncing back to /sign-in once.
+  const session = signIn.session
+    ? {
+        access_token: signIn.session.access_token,
+        refresh_token: signIn.session.refresh_token,
+      }
+    : null
+
   // Ask for an authenticator code if the account has 2FA set up. Return the
   // factor id directly so the client does not need a second round trip to
   // list factors while the new cookie is still settling.
   const { data: factors } = await supabase.auth.mfa.listFactors()
   const verified = factors?.totp.find((f) => f.status === "verified")
   if (verified) {
-    return NextResponse.json({ ok: true, mfaRequired: true, factorId: verified.id })
+    return NextResponse.json({ ok: true, mfaRequired: true, factorId: verified.id, session })
   }
 
-  return NextResponse.json({ ok: true })
+  return NextResponse.json({ ok: true, session })
 }

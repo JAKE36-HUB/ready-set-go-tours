@@ -43,6 +43,31 @@ function describeLoginError(status: number, serverMessage?: string): string {
   }
 }
 
+/**
+ * Persist the session handed back by the auth routes into the shared browser
+ * client. This writes the Supabase cookies with the exact storage format the
+ * middleware and admin panel read, so a successful password (or MFA) step can
+ * never be lost between the API response and the /admin navigation.
+ */
+async function persistSession(
+  tokens: { access_token?: string; refresh_token?: string } | null | undefined
+): Promise<boolean> {
+  if (!tokens?.access_token || !tokens?.refresh_token) return false
+  const { error } = await getBrowserClient().auth.setSession({
+    access_token: tokens.access_token,
+    refresh_token: tokens.refresh_token,
+  })
+  return !error
+}
+
+/** Confirm the session actually made it into the browser cookie store. */
+async function hasStoredSession(): Promise<boolean> {
+  const {
+    data: { session },
+  } = await getBrowserClient().auth.getSession()
+  return !!session
+}
+
 export default function SignInPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -54,6 +79,9 @@ export default function SignInPage() {
   const [code, setCode] = useState("")
   const [mfaLoading, setMfaLoading] = useState(false)
   const codeRef = useRef<HTMLInputElement>(null)
+  // Set while the form is being submitted so the mount check below can never
+  // race a sign-in that is already in flight.
+  const submittingRef = useRef(false)
 
   useEffect(() => {
     let active = true
@@ -68,13 +96,12 @@ export default function SignInPage() {
         data: { user },
         error,
       } = await supabase.auth.getUser()
-      if (!active) return
+      if (!active || submittingRef.current) return
 
       if (error || !user) {
-        // Nothing valid to resume — drop the session and show the form.
-        try {
-          await supabase.auth.signOut()
-        } catch {}
+        // Nothing valid to resume — just show the form. Do NOT call signOut()
+        // here: with a stale cookie its cleanup can land after a quick/autofilled
+        // login and wipe the fresh session, which was the first-attempt bounce.
         try {
           sessionStorage.removeItem(LOOP_KEY)
         } catch {}
@@ -84,10 +111,10 @@ export default function SignInPage() {
       // Account has a verified authenticator but this session has not
       // completed the code step yet — resume it instead of redirecting.
       const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
-      if (!active) return
+      if (!active || submittingRef.current) return
       if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
         const { data: factors } = await supabase.auth.mfa.listFactors()
-        if (!active) return
+        if (!active || submittingRef.current) return
         const verified = factors?.totp.find((f) => f.status === "verified")
         if (verified) {
           setFactorId(verified.id)
@@ -110,7 +137,7 @@ export default function SignInPage() {
         sessionStorage.setItem(LOOP_KEY, String(count + 1))
       } catch {}
 
-      if (active) window.location.href = "/admin"
+      if (active && !submittingRef.current) window.location.href = "/admin"
     })()
 
     return () => {
@@ -124,6 +151,8 @@ export default function SignInPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (submittingRef.current) return
+    submittingRef.current = true
     setError("")
     setLoading(true)
 
@@ -138,6 +167,17 @@ export default function SignInPage() {
 
       if (!res.ok) {
         setError(describeLoginError(res.status, data.error))
+        return
+      }
+
+      // Save the new session in the browser before navigating anywhere. The
+      // middleware and admin panel read the session from the browser cookie
+      // store, so this is the step that guarantees the first attempt lands in
+      // /admin instead of bouncing back to this form.
+      if (data.session && !(await persistSession(data.session))) {
+        setError(
+          "We couldn't save your sign-in on this device. Enable cookies for this site, then try again."
+        )
         return
       }
 
@@ -157,9 +197,20 @@ export default function SignInPage() {
           setMfaRequired(false)
           return
         }
+
+        if (!(await hasStoredSession())) {
+          setError("We couldn't start the 2FA step. Enable cookies for this site, then try again.")
+          return
+        }
+
         setFactorId(id)
         setMfaRequired(true)
         setCode("")
+        return
+      }
+
+      if (!(await hasStoredSession())) {
+        setError("Sign-in didn't stick. Enable cookies for this site, then try again.")
         return
       }
 
@@ -171,11 +222,14 @@ export default function SignInPage() {
       setError("Network error — please try again.")
     } finally {
       setLoading(false)
+      submittingRef.current = false
     }
   }
 
   async function handleMfaSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (submittingRef.current) return
+    submittingRef.current = true
     setError("")
     setMfaLoading(true)
 
@@ -195,6 +249,18 @@ export default function SignInPage() {
         return
       }
 
+      // Persist the upgraded (aal2) session on the client so /admin does not
+      // see the pre-2FA cookie and send the user back to the code step.
+      if (data.session && !(await persistSession(data.session))) {
+        setError("We couldn't save your verified session. Enable cookies for this site, then try again.")
+        return
+      }
+
+      if (!(await hasStoredSession())) {
+        setError("Verification didn't stick. Enable cookies for this site, then try again.")
+        return
+      }
+
       try {
         sessionStorage.removeItem(LOOP_KEY)
       } catch {}
@@ -203,6 +269,7 @@ export default function SignInPage() {
       setError("Network error — please try again.")
     } finally {
       setMfaLoading(false)
+      submittingRef.current = false
     }
   }
 
