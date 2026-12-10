@@ -17,6 +17,10 @@ const SORT_OPTIONS = [
   { value: "name", label: "Name" },
 ] as const;
 
+// Render cards in batches so a long catalogue doesn't create all its DOM and
+// request all its images on the first mobile paint. "Load more" reveals the rest.
+const PAGE_SIZE = 12;
+
 const TYPE_LABEL: Record<string, string> = {
   safari: "Safari",
   group: "Group Safari",
@@ -135,6 +139,7 @@ export default function PackagesBrowser({
     return initialType.toLowerCase();
   });
   const [sortBy, setSortBy] = useState<string>("price-asc");
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
   const enriched = useMemo(
     () =>
@@ -204,6 +209,9 @@ export default function PackagesBrowser({
     return pkgs;
   }, [visibleByCountry, effectiveCategory, sortBy]);
 
+  const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
+  const hasMore = filtered.length > visible.length;
+
   const activeCountryLabel = COUNTRY_OPTIONS.find((c) => c.value === activeCountry)?.label ?? "Safaris";
 
   return (
@@ -227,6 +235,7 @@ export default function PackagesBrowser({
                         onClick={() => {
                           setActiveCountry(option.value);
                           setActiveCategory("All");
+                          setVisibleCount(PAGE_SIZE);
                         }}
                         className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all border ${
                           active
@@ -252,7 +261,10 @@ export default function PackagesBrowser({
                     return (
                       <button
                         key={option.value}
-                        onClick={() => setActiveCategory(option.value)}
+                        onClick={() => {
+                          setActiveCategory(option.value);
+                          setVisibleCount(PAGE_SIZE);
+                        }}
                         className={`px-4 py-2 rounded-full text-sm font-medium transition-all border ${
                           active
                             ? "bg-primary/10 text-primary border-primary/30"
@@ -268,7 +280,8 @@ export default function PackagesBrowser({
 
               <div className="flex items-center justify-between gap-4 flex-wrap">
                 <p className="text-sm text-muted-foreground">
-                  Showing <span className="font-semibold text-foreground">{filtered.length}</span>{" "}
+                  Showing <span className="font-semibold text-foreground">{visible.length}</span>
+                  {hasMore ? <> of <span className="font-semibold text-foreground">{filtered.length}</span></> : null}{" "}
                   {filtered.length === 1 ? "safari" : "safaris"}
                   {activeCountry !== "All" ? <> in <span className="font-medium text-foreground">{activeCountry}</span></> : null}
                   {effectiveCategory !== "All" ? <> · <span className="font-medium text-foreground">{categoryLabel(effectiveCategory)}</span></> : null}
@@ -277,7 +290,10 @@ export default function PackagesBrowser({
                   <ArrowUpDown className="size-4 text-muted-foreground" />
                   <select
                     value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value)}
+                    onChange={(e) => {
+                      setSortBy(e.target.value);
+                      setVisibleCount(PAGE_SIZE);
+                    }}
                     className="text-sm bg-card border border-border rounded-lg px-3 py-1.5 outline-none focus:border-primary"
                     aria-label="Sort packages"
                   >
@@ -294,7 +310,7 @@ export default function PackagesBrowser({
 
           <h2 className="sr-only">Safari and holiday packages</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((pkg, i) => (
+            {visible.map((pkg, i) => (
               <AnimatedSection key={pkg.id} delay={i * 0.05}>
                 <div className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover">
                   <div className="relative aspect-[16/10] overflow-hidden">
@@ -373,6 +389,18 @@ export default function PackagesBrowser({
               </AnimatedSection>
             ))}
           </div>
+
+          {hasMore && (
+            <div className="mt-10 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card px-8 text-sm font-semibold text-foreground transition-all duration-300 hover:border-primary/40 hover:bg-primary/5"
+              >
+                Load more safaris <ArrowRight className="size-4" />
+              </button>
+            </div>
+          )}
 
           {filtered.length === 0 && (
             <div className="text-center py-20">

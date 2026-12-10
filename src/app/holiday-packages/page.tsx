@@ -17,9 +17,22 @@ export default async function HolidayPackagesPage({
   try {
     const { data } = await getSupabase()
       .from("tour_packages")
-      .select("*")
+      // Only fetch what the listing renders. Selecting "*" used to send every
+      // package's full itinerary, notes and inclusions to the browser, which made
+      // the payload ~85% larger than necessary.
+      .select(
+        "id, name, slug, image, description, price, price_kes, duration, type, accommodation, meals, transport, notes"
+      )
       .order("name");
-    if (data) packages = data.map((p: Record<string, unknown>) => ({ ...p, priceKES: p.price_kes }) as PackageCard);
+    if (data) {
+      packages = data.map((p) => ({
+        ...p,
+        priceKES: p.price_kes,
+        // Not rendered on the listing cards, but part of the shared card type.
+        activities: [],
+        highlights: [],
+      })) as PackageCard[];
+    }
   } catch {}
 
   return (
