@@ -289,6 +289,14 @@
   .hero-rise-3 { animation-delay: 260ms; }
   .hero-rise-4 { animation-delay: 360ms; }
   .hero-fade { animation: hero-fade 600ms ease-out 480ms both; }
+  /* Hero slide timing runs in CSS so the main thread is not updated every 50ms. */
+  @keyframes hero-progress {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+  .hero-progress {
+    animation: hero-progress linear both;
+  }
   @keyframes header-drop {
     from { transform: translateY(-100%); }
     to { transform: translateY(0); }

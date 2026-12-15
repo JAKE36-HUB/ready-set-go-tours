@@ -99,8 +99,6 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground">
         <script
@@ -164,7 +162,7 @@ export default function RootLayout({
         />
         <Analytics />
         {/* Define the gtag queue immediately so conversions are never lost,
-            but load the heavy Google loader only when the browser is idle. */}
+            but load the heavy Google loader only after a real interaction. */}
         <script
           id="gtag-init"
           dangerouslySetInnerHTML={{
@@ -183,12 +181,11 @@ export default function RootLayout({
                   s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18369134468';
                   document.head.appendChild(s);
                 };
-                // Real visitors load it on their first interaction; idle
-                // browsers/crawlers load it much later, off the critical path.
+                // Load only after a real interaction. Idle browsers and crawlers
+                // never fetch the heavy ad loader, keeping first load off the critical path.
                 ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(e){
                   window.addEventListener(e, load, { once: true, passive: true });
                 });
-                setTimeout(load, 12000);
               })();
             `,
           }}

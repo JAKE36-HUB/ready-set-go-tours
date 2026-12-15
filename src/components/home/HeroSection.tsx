@@ -19,7 +19,6 @@ const SLIDE_DURATION = 7000
 export function HeroSection() {
   const [currentImage, setCurrentImage] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [progress, setProgress] = useState(0)
 
   useEffect(() => {
     if (paused) return
@@ -27,19 +26,6 @@ export function HeroSection() {
       setCurrentImage((prev) => (prev + 1) % HERO_IMAGES.length)
     }, SLIDE_DURATION)
     return () => clearTimeout(timer)
-  }, [paused, currentImage])
-
-  useEffect(() => {
-    if (paused) return
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setProgress(0)
-    const start = Date.now()
-    const interval = setInterval(() => {
-      const pct = Math.min(100, ((Date.now() - start) / SLIDE_DURATION) * 100)
-      setProgress(pct)
-      if (pct >= 100) clearInterval(interval)
-    }, 50)
-    return () => clearInterval(interval)
   }, [paused, currentImage])
 
   const whatsappUrl = whatsappLink()
@@ -96,7 +82,7 @@ export function HeroSection() {
             </p>
 
             <div className="hero-rise hero-rise-4 mt-9 flex flex-wrap gap-3">
-              <Link href={PLAN_SAFARI_ROUTE}>
+              <Link href={PLAN_SAFARI_ROUTE} prefetch={false}>
                 <Button className="h-14 rounded-full bg-[#F8D79A] px-8 text-base font-semibold text-[#0B2A4A] shadow-none hover:bg-[#FFB627]">
                   Start planning
                   <ArrowRight className="ml-2 size-4" />
@@ -137,8 +123,12 @@ export function HeroSection() {
               >
                 {i === currentImage && (
                   <div
-                    className="h-full rounded-full bg-[#F7CE84]"
-                    style={{ width: `${progress}%` }}
+                    key={currentImage}
+                    className="hero-progress h-full rounded-full bg-[#F7CE84]"
+                    style={{
+                      animationDuration: `${SLIDE_DURATION}ms`,
+                      animationPlayState: paused ? "paused" : "running",
+                    }}
                   />
                 )}
               </button>
