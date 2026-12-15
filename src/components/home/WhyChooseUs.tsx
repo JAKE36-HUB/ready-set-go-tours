@@ -76,7 +76,7 @@ export function WhyChooseUs() {
         <Reveal
           className="mt-12 text-center"
         >
-          <Link href={PLAN_SAFARI_ROUTE}>
+          <Link prefetch={false} href={PLAN_SAFARI_ROUTE}>
             <Button className="h-12 bg-primary px-8 text-base font-semibold text-primary-foreground hover:bg-primary/90">
               Plan My Safari
             </Button>

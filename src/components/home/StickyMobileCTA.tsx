@@ -31,7 +31,7 @@ export function StickyMobileCTA() {
           <MessageCircle className="h-4 w-4" />
           WhatsApp
         </Button>
-        <Link href={PLAN_SAFARI_ROUTE} className="flex-[2]">
+        <Link prefetch={false} href={PLAN_SAFARI_ROUTE} className="flex-[2]">
           <Button className="h-11 w-full bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/90">
             Plan My Safari
           </Button>

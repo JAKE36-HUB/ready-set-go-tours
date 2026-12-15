@@ -12,7 +12,7 @@ export function DestinationMarquee() {
   return (
     <section
       aria-label="Destinations we plan safaris to"
-      className="relative overflow-hidden border-y border-white/5 bg-[#06101C] py-4 text-white/65"
+      className="destination-marquee relative overflow-hidden border-y border-white/5 bg-[#06101C] py-4 text-white/65"
     >
       <div className="marquee-mask overflow-hidden">
         <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap">

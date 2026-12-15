@@ -7,7 +7,9 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
+import { Suspense } from "react";
 import { ClientWidgets } from "@/components/ClientWidgets";
+import { NavigationSpinner } from "@/components/layout/NavigationSpinner";
 import { HolidaySnow } from "@/components/seasonal/HolidaySnow";
 import { COMPANY } from "@/lib/constants";
 
@@ -101,6 +103,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground">
+        <Suspense fallback={null}>
+          <NavigationSpinner />
+        </Suspense>
         <script
           id="schema-org"
           type="application/ld+json"
@@ -162,7 +167,7 @@ export default function RootLayout({
         />
         <Analytics />
         {/* Define the gtag queue immediately so conversions are never lost,
-            but load the heavy Google loader only after a real interaction. */}
+            but load the heavy Google loader only after the page has settled. */}
         <script
           id="gtag-init"
           dangerouslySetInnerHTML={{
@@ -181,11 +186,17 @@ export default function RootLayout({
                   s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18369134468';
                   document.head.appendChild(s);
                 };
-                // Load only after a real interaction. Idle browsers and crawlers
-                // never fetch the heavy ad loader, keeping first load off the critical path.
-                ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(e){
-                  window.addEventListener(e, load, { once: true, passive: true });
-                });
+                // Load only once the browser is idle after full page load. A click
+                // on a link never competes with the Google loader on mobile.
+                var schedule = function(){
+                  if (window.requestIdleCallback) {
+                    window.requestIdleCallback(load, { timeout: 15000 });
+                  } else {
+                    setTimeout(load, 8000);
+                  }
+                };
+                if (document.readyState === 'complete') schedule();
+                else window.addEventListener('load', schedule, { once: true });
               })();
             `,
           }}

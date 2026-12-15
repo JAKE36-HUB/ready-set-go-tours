@@ -154,7 +154,7 @@ export function MoreServices({ onReserve }: { onReserve?: (name: string) => void
                     >
                       Get a Free Quote
                     </button>
-                    <Link
+                    <Link prefetch={false}
                       href={`/services/${service.slug}`}
                       className={cn("flex-1 inline-flex items-center justify-center gap-1.5 h-10 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-sm font-medium transition-all")}
                       aria-label={`Learn more about ${service.title}`}
@@ -171,7 +171,7 @@ export function MoreServices({ onReserve }: { onReserve?: (name: string) => void
         <Reveal
           className="text-center mt-12"
         >
-          <Link href="/services">
+          <Link prefetch={false} href="/services">
             <Button className="h-12 px-8 text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all">
               View All Services <ArrowRight className="w-4 h-4 ml-2" />
             </Button>

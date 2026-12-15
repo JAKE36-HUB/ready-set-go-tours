@@ -164,7 +164,7 @@ export function PackageOfTheDay({ frequency = "day" }: { frequency?: "day" | "we
           )}
 
           <div className="mt-6">
-            <Link href={`/holiday-packages/${pkg.slug}`}>
+            <Link prefetch={false} href={`/holiday-packages/${pkg.slug}`}>
               <Button size="lg" className="bg-[#F8D79A] text-[#0B2A4A] hover:bg-[#FFB627]">
                 View Package <ArrowRight className="ml-2 size-4" />
               </Button>

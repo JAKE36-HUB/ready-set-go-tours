@@ -53,13 +53,13 @@ export function ClientWidgets() {
 
   return (
     <>
-      <WhatsAppButton />
-      <ScrollToTop />
-      <ScrollToTopOnNavigate />
-      <CookieConsent />
       <BookingModalHost />
       {deferred && (
         <>
+          <WhatsAppButton />
+          <ScrollToTop />
+          <ScrollToTopOnNavigate />
+          <CookieConsent />
           <ScrollProgress />
           <VisitorTracker />
           <AiChat />

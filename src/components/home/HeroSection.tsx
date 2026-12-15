@@ -37,24 +37,17 @@ export function HeroSection() {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="absolute inset-0 scale-[1.06]">
-        {HERO_IMAGES.map((img, i) => (
-          <div
-            key={img}
-            className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
-            style={{ opacity: i === currentImage ? 1 : 0 }}
-          >
-            <Image
-              src={img}
-              alt={`African safari landscape ${i + 1}`}
-              fill
-              sizes="100vw"
-              className="object-cover scale-105 brightness-[0.82] contrast-[1.04]"
-              priority={i === 0}
-              fetchPriority={i === 0 ? "high" : "low"}
-              loading={i === 0 ? "eager" : "lazy"}
-            />
-          </div>
-        ))}
+        <Image
+          key={HERO_IMAGES[currentImage]}
+          src={HERO_IMAGES[currentImage]}
+          alt={`African safari landscape ${currentImage + 1}`}
+          fill
+          sizes="100vw"
+          className="hero-slide-image object-cover scale-105 brightness-[0.82] contrast-[1.04]"
+          priority={currentImage === 0}
+          fetchPriority={currentImage === 0 ? "high" : "auto"}
+          loading={currentImage === 0 ? "eager" : "lazy"}
+        />
       </div>
 
       <div className="absolute inset-0 hero-overlay" />

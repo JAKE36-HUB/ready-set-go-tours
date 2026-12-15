@@ -63,7 +63,7 @@ export function FeaturedDeals() {
             {deals.map((deal) => (
               <div key={deal.id} className="min-w-0 shrink-0 grow-0 basis-[70%] sm:basis-[45%] lg:basis-[34%] pl-4 sm:pl-6 lg:pl-8">
                 <div className="group relative bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg ring-1 ring-white/10 transition-all duration-300 h-full">
-                  <Link href={`/deals/${deal.slug}`}>
+                  <Link prefetch={false} href={`/deals/${deal.slug}`}>
                     <div className="relative h-44 sm:h-48 overflow-hidden">
                       <Image src={deal.image} alt={deal.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 640px) 70vw, (max-width: 1024px) 45vw, 34vw" />
                       <div className="absolute top-3 left-3 flex items-center gap-2">
@@ -128,7 +128,7 @@ export function FeaturedDeals() {
         <Reveal
           className="text-center mt-8"
         >
-          <Link href="/deals" className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors">
+          <Link prefetch={false} href="/deals" className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors">
             See All Deals & Offers <ChevronRight className="size-4" />
           </Link>
         </Reveal>

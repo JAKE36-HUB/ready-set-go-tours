@@ -53,7 +53,7 @@ export function CustomSafari() {
               ))}
             </ul>
             <div className="flex flex-wrap gap-4">
-              <Link href={PLAN_SAFARI_ROUTE}>
+              <Link prefetch={false} href={PLAN_SAFARI_ROUTE}>
                 <Button className="h-13 bg-primary px-8 text-base font-semibold text-primary-foreground hover:bg-primary/90">
                   Build My Safari <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>

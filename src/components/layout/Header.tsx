@@ -135,7 +135,7 @@ export function Header() {
           />
         )}
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
-          <Link href="/" className="relative flex items-center gap-2.5 group shrink-0">
+          <Link prefetch={false} href="/" className="relative flex items-center gap-2.5 group shrink-0">
             {HOLIDAY_THEME_ENABLED && (
               <FestiveHat className="pointer-events-none absolute -right-3 -top-1.5 h-4 w-5 rotate-[14deg] drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)] sm:-right-4 sm:-top-2 sm:h-5 sm:w-6" />
             )}
@@ -201,7 +201,7 @@ export function Header() {
                               <div className="grid grid-cols-3 gap-5">
                                 {item.groups.map((group) => (
                                   <div key={group.label}>
-                                    <Link
+                                    <Link prefetch={false}
                                       href={group.href}
                                       onClick={() => handleNavClick(group.href)}
                                       className={cn(
@@ -215,7 +215,7 @@ export function Header() {
                                     </Link>
                                     <div className="space-y-0.5">
                                       {group.children.map((child) => (
-                                        <Link
+                                        <Link prefetch={false}
                                           key={child.href}
                                           href={child.href}
                                           onClick={() => handleNavClick(child.href)}
@@ -242,7 +242,7 @@ export function Header() {
                                 {item.children!.map((child) => {
                                   const isChildActive = pathname === child.href
                                   return (
-                                    <Link
+                                    <Link prefetch={false}
                                       key={child.href}
                                       href={child.href}
                                       className={cn(
@@ -263,7 +263,7 @@ export function Header() {
                       )}
                     </>
                   ) : (
-                    <Link
+                    <Link prefetch={false}
                       href={item.href}
                       className={cn(
                         "nav-underline rounded-full px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
@@ -328,7 +328,7 @@ export function Header() {
               <span className="whitespace-nowrap">WhatsApp an Expert</span>
             </a>
 
-            <Link href={PLAN_SAFARI_ROUTE}>
+            <Link prefetch={false} href={PLAN_SAFARI_ROUTE}>
               <Button className="hidden h-10 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-foreground shadow-none hover:bg-primary/90 sm:inline-flex">
                 Plan My Safari
               </Button>
@@ -391,7 +391,7 @@ function MobileNavContent({
   return (
     <div className="flex flex-col h-full bg-background">
       <div className="flex items-center justify-between p-4 border-b border-border">
-        <Link href="/" className="flex items-center gap-2.5" onClick={onClose}>
+        <Link prefetch={false} href="/" className="flex items-center gap-2.5" onClick={onClose}>
           <div className="flex items-center justify-center w-9 h-9 rounded-xl gradient-primary text-white">
             <Compass className="w-4 h-4" />
           </div>
@@ -455,7 +455,7 @@ function MobileNavContent({
                         {item.groups
                           ? item.groups.map((group) => (
                               <div key={group.label}>
-                                <Link
+                                <Link prefetch={false}
                                   href={group.href}
                                   onClick={() => {
                                     onNavClick(group.href)
@@ -472,7 +472,7 @@ function MobileNavContent({
                                 </Link>
                                 <div className="space-y-0.5">
                                   {group.children.map((child) => (
-                                    <Link
+                                    <Link prefetch={false}
                                       key={child.href}
                                       href={child.href}
                                       onClick={() => {
@@ -493,7 +493,7 @@ function MobileNavContent({
                               </div>
                             ))
                           : item.children!.map((child) => (
-                              <Link
+                              <Link prefetch={false}
                                 key={child.href}
                                 href={child.href}
                                 onClick={onClose}
@@ -512,7 +512,7 @@ function MobileNavContent({
                   )}
                 </>
               ) : (
-                <Link
+                <Link prefetch={false}
                   href={item.href}
                   onClick={onClose}
                   className={cn(
@@ -540,7 +540,7 @@ function MobileNavContent({
           <MessageCircle className="w-4 h-4 shrink-0" />
           WhatsApp a Safari Expert
         </a>
-        <Link
+        <Link prefetch={false}
           href={PLAN_SAFARI_ROUTE}
           onClick={onClose}
           className="flex items-center justify-center w-full py-3 rounded-xl gradient-primary text-white font-medium shadow-premium sm:hover:scale-[1.02] transition-all duration-300"
