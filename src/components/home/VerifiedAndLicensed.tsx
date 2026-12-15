@@ -187,7 +187,7 @@ export function VerifiedAndLicensed() {
           </p>
 
           <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <Link prefetch={false}
+            <Link
               href={PACKAGES_ROUTE}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-base font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
             >
@@ -215,7 +215,7 @@ export function VerifiedAndLicensed() {
               {COMPANY.email}
             </a>{" "}
             or start a{" "}
-            <Link prefetch={false}
+            <Link
               href={PLAN_SAFARI_ROUTE}
               className="font-medium text-primary hover:underline"
             >

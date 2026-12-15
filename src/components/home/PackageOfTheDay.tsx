@@ -59,15 +59,19 @@ function savePick(key: string, resp: FeaturedResp) {
 }
 
 export function PackageOfTheDay({ frequency = "day" }: { frequency?: "day" | "week" | "month" }) {
-  const [resp, setResp] = useState<FeaturedResp | null>(() => cachedPick(`rsgt_fod_${frequency}`))
-  const [loaded, setLoaded] = useState(() => Boolean(cachedPick(`rsgt_fod_${frequency}`)))
+  const [resp, setResp] = useState<FeaturedResp | null>(null)
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
-    if (loaded) return
-
     const key = `rsgt_fod_${frequency}`
-    const ctrl = new AbortController()
+    const cached = cachedPick(key)
+    if (cached) {
+      setResp(cached)
+      setLoaded(true)
+      return
+    }
 
+    const ctrl = new AbortController()
     fetch(`/api/packages/featured?freq=${frequency}`, { signal: ctrl.signal, cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((json: FeaturedResp | null) => {
@@ -80,7 +84,7 @@ export function PackageOfTheDay({ frequency = "day" }: { frequency?: "day" | "we
       .catch(() => setLoaded(true))
 
     return () => ctrl.abort()
-  }, [loaded, frequency])
+  }, [frequency])
 
   if (!loaded) {
     return (
@@ -113,9 +117,10 @@ export function PackageOfTheDay({ frequency = "day" }: { frequency?: "day" | "we
           src={pkg.image}
           alt={pkg.name}
           fill
-          priority
+          loading="lazy"
+          fetchPriority="low"
           className="object-cover"
-          sizes="100vw"
+          sizes="(max-width: 768px) 100vw, 1200px"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#06101C]/90 via-[#06101C]/65 to-[#06101C]/20" />
         <div className="relative z-10 flex min-h-[300px] flex-col justify-center p-6 sm:p-8 lg:p-10 md:min-h-[280px]">

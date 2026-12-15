@@ -40,6 +40,7 @@ export function FestiveBanner() {
         </div>
 
         <Link
+          prefetch={false}
           href="/deals"
           className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#F7CE84] px-5 py-2.5 text-sm font-semibold text-[#0B2A4A] transition-colors hover:bg-[#FFB627]"
         >

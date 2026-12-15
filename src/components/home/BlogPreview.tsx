@@ -21,7 +21,7 @@ export function BlogPreview() {
               Travel Guide
             </h2>
           </div>
-          <Link prefetch={false} href="/travel-guide">
+          <Link href="/travel-guide">
             <Button variant="outline" className="h-12 px-8 text-sm font-semibold border-slate-300 dark:border-slate-600 hover:border-amber-400 dark:hover:border-amber-500 transition-all">
               Read Our Guides <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
@@ -33,7 +33,7 @@ export function BlogPreview() {
             <Reveal
               key={post.id}
             >
-              <Link prefetch={false} href={`/travel-guide/${post.slug}`} className="group block">
+              <Link href={`/travel-guide/${post.slug}`} className="group block">
                 <div className="bg-slate-50 dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-100 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
                   <div className="relative h-52 overflow-hidden">
                     <Image src={post.image} alt={post.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />

@@ -53,6 +53,7 @@ export default function PackageStickyCTA({
           <MessageCircle className="size-5" />
         </a>
         <Link
+          prefetch={false}
           href={PLAN_SAFARI_ROUTE}
           className="flex-1 inline-flex items-center justify-center gap-2 h-11 rounded-full gradient-primary text-white text-sm font-semibold shadow-lg"
         >

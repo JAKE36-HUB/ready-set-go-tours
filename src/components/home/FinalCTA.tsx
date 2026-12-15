@@ -38,7 +38,7 @@ export function FinalCTA() {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Magnetic>
-              <Link prefetch={false} href={PLAN_SAFARI_ROUTE}>
+              <Link href={PLAN_SAFARI_ROUTE}>
                 <Button className="h-14 rounded-full bg-[#F8D79A] px-10 text-base font-semibold text-[#0B2A4A] shadow-none hover:bg-[#FFB627]">
                   Plan My Safari <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>

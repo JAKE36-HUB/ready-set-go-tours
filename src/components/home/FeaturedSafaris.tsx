@@ -94,13 +94,13 @@ export function FeaturedSafaris() {
                   <span className="flex min-w-0 items-center gap-1.5"><Bed className="h-3.5 w-3.5 shrink-0 text-accent" /><span className="truncate">{pkg.accommodation}</span></span>
                 </div>
                 <div className="mt-auto flex items-center gap-3">
-                  <Link prefetch={false}
+                  <Link
                     href={`/holiday-packages/${pkg.slug}`}
                     className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-medium text-foreground transition-all duration-300 hover:border-primary/40 hover:bg-primary/5"
                   >
                     View Safari <ArrowRight className="size-4" />
                   </Link>
-                  <Link prefetch={false}
+                  <Link
                     href={PLAN_SAFARI_ROUTE}
                     className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
                   >
@@ -115,7 +115,7 @@ export function FeaturedSafaris() {
         <Reveal
           className="mt-12 text-center"
         >
-          <Link prefetch={false} href="/holiday-packages">
+          <Link href="/holiday-packages">
             <Button variant="outline" className="h-12 border-border px-8 text-sm font-semibold transition-all hover:border-primary hover:text-primary">
               Explore All Safaris <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

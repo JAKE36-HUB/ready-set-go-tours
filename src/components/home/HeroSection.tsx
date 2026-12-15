@@ -75,7 +75,7 @@ export function HeroSection() {
             </p>
 
             <div className="hero-rise hero-rise-4 mt-9 flex flex-wrap gap-3">
-              <Link href={PLAN_SAFARI_ROUTE} prefetch={false}>
+              <Link href={PLAN_SAFARI_ROUTE}>
                 <Button className="h-14 rounded-full bg-[#F8D79A] px-8 text-base font-semibold text-[#0B2A4A] shadow-none hover:bg-[#FFB627]">
                   Start planning
                   <ArrowRight className="ml-2 size-4" />

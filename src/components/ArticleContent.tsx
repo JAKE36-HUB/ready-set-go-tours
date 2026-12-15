@@ -27,6 +27,7 @@ function renderInline(text: string): ReactNode[] {
       nodes.push(
         <Link
           key={`l${key++}`}
+          prefetch={false}
           href={match[2]}
           className="text-accent font-medium underline underline-offset-4 decoration-accent/40 hover:decoration-accent transition-colors"
         >
@@ -64,6 +65,7 @@ function CtaSection() {
       </p>
       <div className="flex flex-wrap gap-3">
         <Link
+          prefetch={false}
           href="/contact"
           className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[#F7CE84] hover:bg-[#F8D79A] text-[#0B2A4A] text-sm font-semibold shadow-lg shadow-black/20 transition-all"
         >
@@ -82,6 +84,7 @@ function CtaSection() {
           WhatsApp Us
         </a>
         <Link
+          prefetch={false}
           href="/holiday-packages"
           className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium ring-1 ring-white/20 transition-all"
         >

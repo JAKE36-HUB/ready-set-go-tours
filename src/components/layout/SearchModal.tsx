@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
@@ -394,7 +394,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   setActiveIndex(0)
                 }}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Search safaris, destinations, guides…"
+                placeholder="Search safaris, destinations, guidesâ€¦"
                 role="combobox"
                 aria-expanded={showList}
                 aria-controls="site-search-results"
@@ -459,7 +459,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
                 {trimmed.length === 1 && (
                   <p className="mb-4 rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
-                    Keep typing — results appear after two characters.
+                    Keep typing â€” results appear after two characters.
                   </p>
                 )}
 
@@ -512,10 +512,10 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     Find safaris, honeymoons, destinations, deals, travel guides and
-                    answers to common questions — all in one place.
+                    answers to common questions â€” all in one place.
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <Link
+                    <Link prefetch={false}
                       href={PLAN_SAFARI_ROUTE}
                       onClick={onClose}
                       className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
@@ -565,7 +565,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   const isActive = index === activeIndex
 
                   return (
-                    <Link
+                    <Link prefetch={false}
                       key={`${result.id}-${result.href}`}
                       href={result.href}
                       ref={(node) => {
@@ -695,7 +695,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   </button>
                 </div>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  <Link
+                  <Link prefetch={false}
                     href={PLAN_SAFARI_ROUTE}
                     onClick={onClose}
                     className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
@@ -721,26 +721,26 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               <span aria-live="polite">
                 {showResults
                   ? loading
-                    ? "Searching…"
+                    ? "Searchingâ€¦"
                     : error
                       ? "Search unavailable"
                       : total === 0
                         ? "No results"
                         : `${total} result${total === 1 ? "" : "s"}${
-                            total > results.length ? ` · showing top ${results.length}` : ""
+                            total > results.length ? ` Â· showing top ${results.length}` : ""
                           }`
                   : "Search across safaris, destinations, guides and help"}
               </span>
               <span className="flex items-center gap-3">
                 <span>
                   <kbd className="rounded border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">
-                    ↑↓
+                    â†‘â†“
                   </kbd>{" "}
                   navigate
                 </span>
                 <span className="hidden sm:inline">
                   <kbd className="rounded border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">
-                    ↵
+                    â†µ
                   </kbd>{" "}
                   open
                 </span>

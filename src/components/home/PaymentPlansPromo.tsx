@@ -50,7 +50,7 @@ export function PaymentPlansPromo() {
               ))}
             </ul>
             <div className="flex flex-wrap gap-4">
-              <Link prefetch={false}
+              <Link
                 href={PAYMENT_PLAN_PATH}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
               >
@@ -119,7 +119,7 @@ export function PaymentPlansPromo() {
                   </div>
                 </div>
 
-                <Link prefetch={false}
+                <Link
                   href={PAYMENT_PLAN_PATH}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                 >

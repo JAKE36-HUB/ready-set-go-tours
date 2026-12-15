@@ -67,7 +67,7 @@ export function HowItWorks() {
         <Reveal
           className="mt-16 text-center"
         >
-          <Link prefetch={false} href={PLAN_SAFARI_ROUTE}>
+          <Link href={PLAN_SAFARI_ROUTE}>
             <Button className="h-14 bg-primary px-10 text-base font-semibold text-primary-foreground hover:bg-primary/90">
               Start Planning Your Safari <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

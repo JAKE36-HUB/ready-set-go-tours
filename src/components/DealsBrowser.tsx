@@ -78,12 +78,14 @@ function DealCardView({ deal }: { deal: DealCard }) {
 
         <div className="flex gap-3 border-t border-border pt-4">
           <Link
+            prefetch={false}
             href={`/deals/${deal.slug}`}
             className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-medium text-foreground transition-all duration-300 hover:border-primary/40 hover:bg-primary/5"
           >
             View Deal <ArrowRight className="size-4" />
           </Link>
           <Link
+            prefetch={false}
             href={PLAN_SAFARI_ROUTE}
             className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
           >

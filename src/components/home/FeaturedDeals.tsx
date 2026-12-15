@@ -63,7 +63,7 @@ export function FeaturedDeals() {
             {deals.map((deal) => (
               <div key={deal.id} className="min-w-0 shrink-0 grow-0 basis-[70%] sm:basis-[45%] lg:basis-[34%] pl-4 sm:pl-6 lg:pl-8">
                 <div className="group relative bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg ring-1 ring-white/10 transition-all duration-300 h-full">
-                  <Link prefetch={false} href={`/deals/${deal.slug}`}>
+                  <Link prefetch={false} href={`/deals/${deal.slug}`} className="block h-full">
                     <div className="relative h-44 sm:h-48 overflow-hidden">
                       <Image src={deal.image} alt={deal.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 640px) 70vw, (max-width: 1024px) 45vw, 34vw" />
                       <div className="absolute top-3 left-3 flex items-center gap-2">
@@ -74,7 +74,7 @@ export function FeaturedDeals() {
                       </div>
                     </div>
                     <div className="p-4">
-                      <h3 className="font-semibold text-foreground text-sm leading-snug mb-2 line-clamp-2">{deal.title}</h3>
+                      <h3 className="font-semibold text-foreground text-sm leading-snug mb-2 line-clamp-2 group-hover:text-primary transition-colors">{deal.title}</h3>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1"><Clock className="size-3" />{deal.duration}</span>
                         <span className="flex items-center gap-1"><Hotel className="size-3" />{deal.accommodation.split("|")[0].trim()}</span>

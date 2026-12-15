@@ -75,7 +75,7 @@ export function Footer() {
       <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-20 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="space-y-6 lg:col-span-4">
-            <Link prefetch={false} href="/" className="group flex items-center gap-2.5">
+            <Link href="/" className="group flex items-center gap-2.5">
               <Image
                 src="/logo.png"
                 alt="Ready Set Go Safaris"
@@ -89,7 +89,7 @@ export function Footer() {
               {COMPANY.description}
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link prefetch={false}
+              <Link
                 href={PLAN_SAFARI_ROUTE}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F8D79A] px-5 py-3 text-sm font-semibold text-[#0B2A4A] transition-all duration-300 hover:bg-[#FFB627]"
               >
@@ -158,7 +158,7 @@ export function Footer() {
               <ul className="space-y-3">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link prefetch={false}
+                    <Link
                       href={link.href}
                       className="group flex items-center gap-1.5 text-sm text-white/55 transition-colors duration-200 hover:text-[#F7CE84]"
                     >
@@ -247,7 +247,7 @@ export function Footer() {
             </div>
 
             <div className="flex flex-col items-start justify-end gap-4 text-sm text-white/40 sm:flex-row sm:items-center">
-              <Link prefetch={false} href="/privacy-policy" className="transition-colors hover:text-[#F7CE84]">
+              <Link href="/privacy-policy" className="transition-colors hover:text-[#F7CE84]">
                 Privacy Policy
               </Link>
             </div>
@@ -265,7 +265,7 @@ export function Footer() {
             <p className="select-none">{COMPANY.copyright}</p>
           </div>
           <div className="flex items-center gap-4">
-            <Link prefetch={false}
+            <Link
               href="/admin"
               className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 font-medium text-white/70 transition-colors hover:border-accent hover:text-white"
             >

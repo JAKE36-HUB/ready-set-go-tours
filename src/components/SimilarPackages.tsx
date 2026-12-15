@@ -31,6 +31,7 @@ export default function SimilarPackages({
             {title}
           </h2>
           <Link
+            prefetch={false}
             href="/holiday-packages"
             className="inline-flex shrink-0 items-center gap-1.5 text-sm text-primary hover:underline"
           >
@@ -48,6 +49,7 @@ export default function SimilarPackages({
             return (
             <Link
               key={p.slug}
+              prefetch={false}
               href={`/holiday-packages/${p.slug}`}
               className="group flex flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
             >

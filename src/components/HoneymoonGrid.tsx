@@ -157,12 +157,14 @@ export default function HoneymoonGrid({ packages }: { packages: HoneymoonCard[] 
 
                       <div className="flex gap-3">
                         <Link
+                          prefetch={false}
                           href={`/honeymoon-packages/${pkg.slug}`}
                           className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-medium text-foreground transition-all duration-300 hover:border-accent/40 hover:bg-accent/5"
                         >
                           View Safari <ArrowRight className="size-4" />
                         </Link>
                         <Link
+                          prefetch={false}
                           href={PLAN_SAFARI_ROUTE}
                           className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-foreground transition-all duration-300 hover:bg-accent/90"
                         >

@@ -88,7 +88,7 @@ export function TourPackages({ onReserve }: { onReserve?: (name: string) => void
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Link prefetch={false}
+                    <Link
                       href={`/holiday-packages/${pkg.slug}`}
                       className="flex-1 inline-flex items-center justify-center gap-2 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-sm font-medium transition-all duration-300"
                     >

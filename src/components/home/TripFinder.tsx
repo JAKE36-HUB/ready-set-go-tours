@@ -57,7 +57,7 @@ export function TripFinder() {
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 sm:gap-4">
             {TRIPS.map((trip) => (
-              <Link prefetch={false}
+              <Link
                 key={trip.title}
                 href={trip.href}
                 className={`group relative h-52 overflow-hidden rounded-[1.25rem] border border-border/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(11,42,74,0.45)] sm:h-64 ${

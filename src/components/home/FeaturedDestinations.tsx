@@ -62,7 +62,7 @@ export function FeaturedDestinations() {
                     <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-accent" />{dest.duration}</span>
                     <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5 text-accent" />{dest.bestTime}</span>
                   </div>
-                  <Link prefetch={false}
+                  <Link
                     href={isKenya ? "/kenya-tours" : "/tanzania-tours"}
                     className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full border border-border bg-card text-sm font-medium text-foreground transition-all duration-300 hover:border-primary/40 hover:bg-primary/5"
                   >
@@ -77,7 +77,7 @@ export function FeaturedDestinations() {
         <Reveal
           className="mt-12 text-center"
         >
-          <Link prefetch={false} href="/kenya-tours">
+          <Link href="/kenya-tours">
             <Button variant="outline" className="h-12 border-border px-8 text-sm font-semibold transition-all hover:border-primary hover:text-primary">
               Explore All Destinations <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

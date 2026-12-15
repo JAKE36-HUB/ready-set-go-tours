@@ -28,13 +28,13 @@ export function HoneymoonSection() {
             Safari by day. Romance by night. Candlelit bush dinners, sunrise game drives and a beach to melt into — we&apos;ll handle every detail.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link prefetch={false} href={PLAN_SAFARI_ROUTE} className="group">
+            <Link href={PLAN_SAFARI_ROUTE} className="group">
               <Button className="h-13 rounded-full bg-accent px-8 text-base font-semibold text-accent-foreground hover:bg-accent/90">
                 <Heart className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                 Design Our Honeymoon
               </Button>
             </Link>
-            <Link prefetch={false} href="/honeymoon-packages" className="group">
+            <Link href="/honeymoon-packages" className="group">
               <Button
                 variant="outline"
                 className="h-13 rounded-full border-white/20 bg-white/5 px-8 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white"
@@ -51,7 +51,7 @@ export function HoneymoonSection() {
             <Reveal
               key={hp.id}
             >
-              <Link prefetch={false} href={`/honeymoon-packages/${hp.slug}`} className="group relative block h-80 overflow-hidden rounded-[1.75rem] ring-1 ring-white/10 transition-all duration-500 hover:ring-accent/50">
+              <Link href={`/honeymoon-packages/${hp.slug}`} className="group relative block h-80 overflow-hidden rounded-[1.75rem] ring-1 ring-white/10 transition-all duration-500 hover:ring-accent/50">
                 <Image
                   src={hp.image}
                   alt={hp.name}
