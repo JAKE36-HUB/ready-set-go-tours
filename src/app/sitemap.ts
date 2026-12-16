@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS, SERVICES } from "@/lib/constants";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { isPackageHidden } from "@/lib/hidden-packages";
 
 export const revalidate = 3600;
 
@@ -24,7 +25,7 @@ async function fetchDynamicUrls(): Promise<
       }));
 
     return [
-      ...map(pkgs.data, "holiday-packages"),
+      ...map((pkgs.data ?? []).filter((r) => !isPackageHidden(r.slug)), "holiday-packages"),
       ...map(deals.data, "deals"),
       ...map(honeymoons.data, "honeymoon-packages"),
     ];

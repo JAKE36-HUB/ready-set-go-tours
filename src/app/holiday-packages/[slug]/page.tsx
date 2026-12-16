@@ -33,6 +33,7 @@ function splitPackageNotes(notes: string | null | undefined): { ratesLines: stri
 import { parseSeasonPricing, stripSeasonRates } from "@/lib/season-pricing";
 import { inferPackageCountry } from "@/lib/package-country";
 import { displayPackageName } from "@/lib/package-name";
+import { isPackageHidden } from "@/lib/hidden-packages";
 import { SeasonPricePanel } from "@/components/SeasonPricing";
 
 export const revalidate = 3600;
@@ -41,7 +42,9 @@ export const dynamicParams = true;
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   try {
     const { data } = await getSupabase().from("tour_packages").select("slug");
-    return (data ?? []).map((row) => ({ slug: row.slug }));
+    return (data ?? [])
+      .filter((row) => !isPackageHidden(row.slug))
+      .map((row) => ({ slug: row.slug }));
   } catch {
     return [];
   }
@@ -59,6 +62,7 @@ async function getPackage(slug: string) {
       .eq("slug", slug)
       .single();
     if (data) {
+      if (isPackageHidden(data.slug)) return null;
       return {
         ...data,
         name: displayPackageName(data.slug, data.name),
@@ -155,7 +159,7 @@ async function getSimilarPackages(pkg: {
       .neq("slug", pkg.slug)
       .limit(80);
     type Row = SimilarPackage & { name: string; slug: string; description: string; type: string };
-    const rows = (data ?? []) as Row[];
+    const rows = ((data ?? []) as Row[]).filter((row) => !isPackageHidden(row.slug));
 
     const scored = rows.map((rawRow) => {
       const row = { ...rawRow, name: displayPackageName(rawRow.slug, rawRow.name) };
@@ -201,7 +205,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pkg = await getPackage(slug);
   if (!pkg) return { title: "Package Not Found" };
 
-  const title = tourMetaTitle(pkg.name, pkg.duration, pkg.type);
+  const title = tourMetaTitle(pkg.slug, pkg.name, pkg.price);
   const description = buildMetaDescription(pkg.description);
 
   return {

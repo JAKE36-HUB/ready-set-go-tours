@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
 import { rateLimit, tooManyRequests } from "@/lib/security"
 import { displayPackageName } from "@/lib/package-name"
+import { isPackageHidden } from "@/lib/hidden-packages"
 
 export const dynamic = "force-dynamic"
 
@@ -42,7 +43,8 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ pkg: null, freq, label: "Package of the Day", bucketId: 0 })
     }
 
-    const picked = pickFeatured(data, freq, Date.now(), (p: { slug: string }) => p.slug)
+    const visible = (data ?? []).filter((p: { slug: string }) => !isPackageHidden(p.slug))
+    const picked = pickFeatured(visible, freq, Date.now(), (p: { slug: string }) => p.slug)
     const pkg = picked
       ? { ...picked, name: displayPackageName(picked.slug, picked.name) }
       : null
@@ -55,7 +57,7 @@ export async function GET(req: NextRequest) {
       freq,
       label,
       bucketId: bucketFor(freq, Date.now()),
-      total: data.length,
+      total: visible.length,
     })
   } catch {
     return NextResponse.json({ pkg: null, freq: "day", label: "Package of the Day", bucketId: 0 })

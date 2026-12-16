@@ -10,6 +10,7 @@ import {
 import { searchSite } from "@/lib/site-search"
 import { getSupabase } from "@/lib/supabase"
 import { displayPackageName } from "@/lib/package-name"
+import { isPackageHidden } from "@/lib/hidden-packages"
 
 export const dynamic = "force-dynamic"
 
@@ -56,7 +57,7 @@ async function getDynamicSearchItems(): Promise<SearchItem[]> {
     for (const row of (packages.data ?? []) as Record<string, unknown>[]) {
       const slug = asString(row.slug)
       const name = displayPackageName(slug, asString(row.name))
-      if (!name || !slug) continue
+      if (!name || !slug || isPackageHidden(slug)) continue
       items.push({
         id: `db-tour:${slug}`,
         title: name,

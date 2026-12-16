@@ -10,6 +10,7 @@ import {
 import { detectEmail, detectPhone, type ChatRole } from "@/lib/chat"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
 import { displayPackageName } from "@/lib/package-name"
+import { isPackageHidden } from "@/lib/hidden-packages"
 
 /**
  * Server-side brain for the website chat assistant.
@@ -85,6 +86,7 @@ function summaryOf(value: unknown, highlights: string[]): string {
 
 function dbItem(kind: CatalogKind, row: Record<string, unknown>): CatalogItem | null {
   const slug = clean(row.slug, 200)
+  if (kind === "safari" && isPackageHidden(slug)) return null
   const rawName = clean(kind === "deal" ? row.title : row.name, 200)
   const name = kind === "safari" ? displayPackageName(slug, rawName) : rawName
   if (!slug || !name) return null

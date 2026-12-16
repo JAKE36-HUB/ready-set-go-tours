@@ -3,6 +3,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { getSupabase } from "@/lib/supabase";
 import { displayPackageName } from "@/lib/package-name";
+import { isPackageHidden } from "@/lib/hidden-packages";
 import PackagesBrowser, { type PackageCard } from "@/components/PackagesBrowser";
 
 export const revalidate = 3600;
@@ -26,7 +27,7 @@ export default async function HolidayPackagesPage({
       )
       .order("name");
     if (data) {
-      packages = data.map((p) => ({
+      packages = data.filter((p) => !isPackageHidden(p.slug)).map((p) => ({
         ...p,
         name: displayPackageName(p.slug, p.name),
         priceKES: p.price_kes,
