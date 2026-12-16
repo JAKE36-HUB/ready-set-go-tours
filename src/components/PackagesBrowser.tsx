@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import AnimatedSection from "@/components/AnimatedSection";
 import { PLAN_SAFARI_ROUTE, whatsappLink, whatsappPackageLink } from "@/lib/constants";
 import { parseSeasonPricing, stripSeasonRates } from "@/lib/season-pricing";
-import { Clock, Bed, Utensils, Car, ArrowUpDown, ArrowRight, MapPin, MessageCircle, HeartHandshake } from "lucide-react";
+import { Clock, Bed, Utensils, Car, ArrowUpDown, ArrowRight, MapPin, MessageCircle, HeartHandshake, Check, Sparkles } from "lucide-react";
 
 const SORT_OPTIONS = [
   { value: "recommended", label: "Recommended" },
@@ -107,6 +107,16 @@ function categoryLabel(type: string): string {
   return TYPE_LABEL[t] || "Safaris";
 }
 
+// Pick up to three real package highlights/keywords (falling back to
+// activities when highlights are missing) so every card can show what makes
+// that particular trip stand out. No copy is invented here.
+function packageKeywords(pkg: Pick<PackageCard, "highlights" | "activities">): string[] {
+  const source = [...(pkg.highlights ?? []), ...(pkg.activities ?? [])]
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return Array.from(new Set(source)).slice(0, 3);
+}
+
 function normalizeCountry(value?: string): "All" | Country {
   if (!value) return "All";
   const v = value.toLowerCase().trim();
@@ -203,6 +213,7 @@ export default function PackagesBrowser({
           ...p,
           country,
           category: toCategory(p.type),
+          keywords: packageKeywords(p),
           season: parseSeasonPricing({
             notes: p.notes,
             description: p.description,
@@ -329,18 +340,21 @@ export default function PackagesBrowser({
                           setVisibleCount(PAGE_SIZE);
                           syncUrl(option.value, "All");
                         }}
-                        className={`text-left rounded-2xl border px-4 py-4 transition-all ${
+                        className={`group/choice text-left rounded-2xl border px-4 py-4 transition-all duration-300 ${
                           active
-                            ? "border-primary bg-primary text-primary-foreground shadow-premium"
-                            : "bg-card border-border text-foreground hover:border-primary/40 hover:bg-primary/[0.03]"
+                            ? "border-primary bg-primary text-primary-foreground shadow-premium ring-2 ring-accent/40 ring-offset-2 ring-offset-background"
+                            : "bg-card border-border text-foreground hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/[0.03] hover:shadow-card"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <span className="block text-sm font-semibold">{option.label}</span>
+                            <span className="flex items-center gap-1.5 text-sm font-semibold">
+                              {active ? <Check className="size-3.5 shrink-0 stroke-[2.5]" /> : null}
+                              {option.label}
+                            </span>
                             <span className={`mt-1 block text-xs ${active ? "text-primary-foreground/75" : "text-muted-foreground"}`}>{option.helper}</span>
                           </div>
-                          <span className={`inline-flex min-w-7 items-center justify-center rounded-full px-2 py-1 text-[11px] font-semibold ${active ? "bg-white/15 text-white" : "bg-muted text-muted-foreground"}`}>{count}</span>
+                          <span className={`inline-flex min-w-7 items-center justify-center rounded-full px-2 py-1 text-[11px] font-semibold transition-colors ${active ? "bg-white/15 text-white ring-1 ring-white/20" : "bg-muted text-muted-foreground group-hover/choice:bg-primary/10 group-hover/choice:text-primary"}`}>{count}</span>
                         </div>
                       </button>
                     );
@@ -361,12 +375,13 @@ export default function PackagesBrowser({
                           setVisibleCount(PAGE_SIZE);
                           syncUrl(activeCountry, option.value);
                         }}
-                        className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all border ${
+                        className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border ${
                           active
-                            ? "bg-primary/10 text-primary border-primary/30"
-                            : "bg-card border-border text-muted-foreground hover:border-primary/30 hover:text-foreground"
+                            ? "bg-primary text-primary-foreground border-primary shadow-premium scale-[1.02]"
+                            : "bg-card border-border text-muted-foreground hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/[0.03] hover:text-foreground"
                         }`}
                       >
+                        {active ? <Check className="size-3.5 shrink-0 stroke-[2.5]" /> : null}
                         {option.label}
                       </button>
                     );
@@ -409,18 +424,22 @@ export default function PackagesBrowser({
           <h2 className="sr-only">Safari and holiday packages</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((pkg, i) => (
-              <AnimatedSection key={pkg.id} delay={i * 0.05}>
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover">
+              <AnimatedSection key={pkg.id} delay={i * 0.05} className="h-full">
+                <div className="group spotlight-card relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border/80 bg-card shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/45 hover:shadow-card-hover focus-within:-translate-y-1 focus-within:border-accent/45 focus-within:shadow-card-hover">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 z-20 h-1 origin-left scale-x-0 bg-gradient-to-r from-accent via-[#F8D79A] to-primary transition-transform duration-500 group-hover:scale-x-100 group-focus-within:scale-x-100"
+                  />
                   <Link prefetch={false} href={`/holiday-packages/${pkg.slug}`} className="block" aria-label={`View details for ${pkg.name}`}>
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <Image
                         src={pkg.image}
                         alt={pkg.name}
                         fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.07]"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent transition-colors duration-500 group-hover:from-black/75 group-hover:via-black/20" />
                       <div className="absolute top-3 left-3 flex flex-wrap gap-2">
                         <Badge className="border-0 bg-background/92 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur hover:bg-background/92">
                           {TYPE_LABEL[pkg.category] || "Safari"}
@@ -437,24 +456,46 @@ export default function PackagesBrowser({
                           <p className="text-[10px] uppercase tracking-[0.14em] text-white/70">Duration</p>
                           <p className="text-sm font-semibold leading-tight">{pkg.duration}</p>
                         </div>
+                        <span className="hidden translate-y-2 items-center gap-1.5 rounded-full bg-white/95 px-3 py-2 text-xs font-semibold text-primary opacity-0 shadow-lg ring-1 ring-black/5 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:inline-flex">
+                          View trip <ArrowRight className="size-3.5" />
+                        </span>
                       </div>
                     </div>
                   </Link>
 
                   <div className="flex flex-col flex-1 p-5 sm:p-6">
-                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent transition-colors duration-300 group-hover:text-primary">
                       {pkg.country} · {categoryLabel(pkg.category)}
                     </p>
                     <h3 className="mb-2 font-display text-xl font-normal leading-snug text-foreground">
-                      <Link prefetch={false} href={`/holiday-packages/${pkg.slug}`} className="hover:text-primary transition-colors">
+                      <Link prefetch={false} href={`/holiday-packages/${pkg.slug}`} className="transition-colors duration-300 group-hover:text-primary">
                         {pkg.name}
                       </Link>
                     </h3>
+                    {pkg.keywords.length > 0 ? (
+                      <div className="mb-4">
+                        <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                          <Sparkles className="size-3.5 text-accent" />
+                          Key highlights
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {pkg.keywords.map((keyword) => (
+                            <span
+                              key={keyword}
+                              className="inline-flex max-w-full items-start gap-1.5 rounded-2xl border border-accent/25 bg-gradient-to-r from-accent/[0.12] to-accent/[0.04] px-2.5 py-1.5 text-[11px] font-medium leading-snug text-foreground transition-colors duration-300 group-hover:border-accent/45"
+                            >
+                              <span className="mt-1 size-1.5 shrink-0 rounded-full bg-accent" />
+                              <span className="min-w-0">{keyword}</span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
                     <p className="text-sm text-muted-foreground line-clamp-2 mb-4 flex-1">
                       {stripSeasonRates(pkg.description)}
                     </p>
 
-                    <div className="mb-5 rounded-2xl bg-muted/35 p-4">
+                    <div className="mb-5 rounded-2xl border border-transparent bg-muted/35 p-4 transition-colors duration-300 group-hover:border-primary/10 group-hover:bg-primary/[0.04]">
                       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">At a glance</p>
                       <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                         <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -486,7 +527,7 @@ export default function PackagesBrowser({
                         href={`/holiday-packages/${pkg.slug}`}
                         className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
                       >
-                        View details <ArrowRight className="size-4" />
+                        View details <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                       </Link>
                       <a
                         href={whatsappPackageLink(pkg.name)}

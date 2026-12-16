@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Clock, Bed, ArrowRight } from "lucide-react"
+import { Clock, Bed, ArrowRight, Sparkles } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -84,9 +84,22 @@ export function FeaturedSafaris() {
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="mb-3 font-display text-xl font-normal leading-snug text-foreground">
+                <h3 className="mb-2 font-display text-xl font-normal leading-snug text-foreground">
                   {pkg.name}
                 </h3>
+                {pkg.highlights.length > 0 && (
+                  <div className="mb-4 flex flex-wrap gap-1.5">
+                    {pkg.highlights.slice(0, 3).map((highlight) => (
+                      <span
+                        key={highlight}
+                        className="inline-flex max-w-full items-start gap-1.5 rounded-full border border-accent/30 bg-accent/[0.07] px-2.5 py-1 text-[11px] font-medium leading-snug text-foreground transition-colors duration-300 group-hover:border-accent/50 group-hover:bg-accent/[0.12]"
+                      >
+                        <Sparkles className="mt-0.5 size-3 shrink-0 text-accent" />
+                        <span className="min-w-0">{highlight}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
                 <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 shrink-0 text-accent" />{pkg.duration}</span>
                   <span className="flex min-w-0 items-center gap-1.5"><Bed className="h-3.5 w-3.5 shrink-0 text-accent" /><span className="truncate">{pkg.accommodation}</span></span>

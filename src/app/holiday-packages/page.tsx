@@ -21,16 +21,17 @@ export default async function HolidayPackagesPage({
       // package's full itinerary, notes and inclusions to the browser, which made
       // the payload ~85% larger than necessary.
       .select(
-        "id, name, slug, image, description, price, price_kes, duration, type, accommodation, meals, transport, notes"
+        "id, name, slug, image, description, price, price_kes, duration, type, accommodation, meals, transport, highlights, activities, notes"
       )
       .order("name");
     if (data) {
       packages = data.map((p) => ({
         ...p,
         priceKES: p.price_kes,
-        // Not rendered on the listing cards, but part of the shared card type.
-        activities: [],
-        highlights: [],
+        // Only the short keyword lists are needed on listing cards; keeping
+        // them trimmed also keeps the page payload small.
+        activities: Array.isArray(p.activities) ? p.activities.filter(Boolean).slice(0, 3) : [],
+        highlights: Array.isArray(p.highlights) ? p.highlights.filter(Boolean).slice(0, 3) : [],
       })) as PackageCard[];
     }
   } catch {}

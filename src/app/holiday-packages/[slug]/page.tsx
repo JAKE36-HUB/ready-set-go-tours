@@ -298,13 +298,25 @@ export default async function HolidayPackagePage({ params }: Props) {
 
               <div id="highlights" className="scroll-mt-28">
                 <AnimatedSection>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">Why people love it</p>
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                    <Sparkles className="size-3.5 text-accent" />
+                    Why people love it
+                  </p>
                   <h2 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">Trip highlights</h2>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {pkg.highlights.map((h: string) => (
-                      <div key={h} className="flex items-start gap-3 p-4 rounded-xl bg-card ring-1 ring-foreground/5">
-                        <Compass className="size-5 text-primary shrink-0 mt-0.5" />
-                        <span className="text-sm text-foreground">{h}</span>
+                      <div
+                        key={h}
+                        className="group/highlight relative flex items-start gap-3 overflow-hidden rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/[0.12] via-card to-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-accent to-primary"
+                        />
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/20 text-primary ring-1 ring-accent/35 transition-colors duration-300 group-hover/highlight:bg-accent/30">
+                          <Sparkles className="size-4" />
+                        </span>
+                        <span className="pt-1 text-sm font-semibold leading-snug text-foreground">{h}</span>
                       </div>
                     ))}
                   </div>
@@ -317,7 +329,10 @@ export default async function HolidayPackagePage({ params }: Props) {
                   <h2 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">Activities</h2>
                   <div className="flex flex-wrap gap-2">
                     {pkg.activities.map((a: string) => (
-                      <span key={a} className="inline-flex items-center gap-1.5 text-sm bg-card ring-1 ring-foreground/10 text-foreground px-4 py-2 rounded-full">
+                      <span
+                        key={a}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.06] px-4 py-2 text-sm font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-primary/10"
+                      >
                         <Compass className="size-4 text-primary shrink-0" />
                         {a}
                       </span>

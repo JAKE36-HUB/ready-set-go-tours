@@ -164,9 +164,10 @@ export function PackageOfTheDay({ frequency = "day" }: { frequency?: "day" | "we
               {highlights.map((h) => (
                 <li
                   key={h}
-                  className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs text-white/85"
+                  className="inline-flex items-start gap-1.5 rounded-full border border-[#F8D79A]/45 bg-[#F8D79A]/15 px-3 py-1.5 text-xs font-medium text-white shadow-[0_2px_10px_rgba(248,215,154,0.12)] backdrop-blur transition-colors duration-300 hover:border-[#F8D79A]/70 hover:bg-[#F8D79A]/20"
                 >
-                  {h}
+                  <Sparkles className="mt-0.5 size-3 shrink-0 text-[#F8D79A]" />
+                  <span>{h}</span>
                 </li>
               ))}
             </ul>
