@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
 import { rateLimit, tooManyRequests } from "@/lib/security"
+import { displayPackageName } from "@/lib/package-name"
 
 export const dynamic = "force-dynamic"
 
@@ -41,7 +42,10 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ pkg: null, freq, label: "Package of the Day", bucketId: 0 })
     }
 
-    const pkg = pickFeatured(data, freq, Date.now(), (p: { slug: string }) => p.slug)
+    const picked = pickFeatured(data, freq, Date.now(), (p: { slug: string }) => p.slug)
+    const pkg = picked
+      ? { ...picked, name: displayPackageName(picked.slug, picked.name) }
+      : null
 
     const label =
       freq === "month" ? "Package of the Month" : freq === "week" ? "Package of the Week" : "Package of the Day"

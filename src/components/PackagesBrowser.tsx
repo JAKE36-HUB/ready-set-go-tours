@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import AnimatedSection from "@/components/AnimatedSection";
 import { PLAN_SAFARI_ROUTE, whatsappLink, whatsappPackageLink } from "@/lib/constants";
 import { parseSeasonPricing, stripSeasonRates } from "@/lib/season-pricing";
+import { inferPackageCountry, type PackageCountry } from "@/lib/package-country";
 import { Clock, Bed, Utensils, Car, ArrowUpDown, ArrowRight, MapPin, MessageCircle, HeartHandshake, Check, Sparkles, Search, X } from "lucide-react";
 
 const SORT_OPTIONS = [
@@ -31,7 +32,7 @@ const TYPE_LABEL: Record<string, string> = {
   cultural: "Cultural",
 };
 
-type Country = "Kenya" | "Tanzania" | "Kenya & Tanzania";
+type Country = PackageCountry;
 
 const COUNTRY_OPTIONS: Array<{ value: "All" | Country; label: string; helper: string }> = [
   { value: "All", label: "All destinations", helper: "See everything" },
@@ -39,53 +40,6 @@ const COUNTRY_OPTIONS: Array<{ value: "All" | Country; label: string; helper: st
   { value: "Tanzania", label: "Tanzania", helper: "Serengeti, Ngorongoro & more" },
   { value: "Kenya & Tanzania", label: "Kenya & Tanzania", helper: "Best of both" },
 ];
-
-function inferCountry(pkg: Pick<PackageCard, "name" | "slug" | "description">): Country {
-  const text = `${pkg.slug} ${pkg.name} ${pkg.description}`.toLowerCase();
-
-  const kenyaSignals = [
-    "kenya",
-    "masai mara",
-    "maasai mara",
-    "mara",
-    "nakuru",
-    "naivasha",
-    "amboseli",
-    "tsavo",
-    "samburu",
-    "nairobi",
-    "diani",
-    "lamu",
-    "hells gate",
-    "hell's gate",
-    "ol pejeta",
-    "mount kenya",
-    "mt kenya",
-  ];
-  const tanzaniaSignals = [
-    "tanzania",
-    "serengeti",
-    "ngorongoro",
-    "kilimanjaro",
-    "tarangire",
-    "arusha",
-    "manyara",
-    "zanzibar",
-    "selous",
-    "nyerere",
-  ];
-
-  const hasKenya = kenyaSignals.some((s) => text.includes(s));
-  const hasTanzania = tanzaniaSignals.some((s) => text.includes(s));
-
-  if (hasKenya && hasTanzania) return "Kenya & Tanzania";
-  if (hasTanzania) return "Tanzania";
-  if (hasKenya) return "Kenya";
-
-  // Fallback by common trek naming
-  if (text.includes("kilimanjaro")) return "Tanzania";
-  return "Kenya";
-}
 
 // Luxury packages are shown inside the Private safaris category (there is no
 // separate Luxury filter or menu item).
@@ -212,7 +166,7 @@ export default function PackagesBrowser({
   const enriched = useMemo(
     () =>
       packages.map((p) => {
-        const country = inferCountry(p);
+        const country = inferPackageCountry(p);
         return {
           ...p,
           country,

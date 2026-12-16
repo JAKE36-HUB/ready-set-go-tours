@@ -9,6 +9,7 @@ import {
 } from "@/lib/constants"
 import { detectEmail, detectPhone, type ChatRole } from "@/lib/chat"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
+import { displayPackageName } from "@/lib/package-name"
 
 /**
  * Server-side brain for the website chat assistant.
@@ -84,7 +85,8 @@ function summaryOf(value: unknown, highlights: string[]): string {
 
 function dbItem(kind: CatalogKind, row: Record<string, unknown>): CatalogItem | null {
   const slug = clean(row.slug, 200)
-  const name = clean(kind === "deal" ? row.title : row.name, 200)
+  const rawName = clean(kind === "deal" ? row.title : row.name, 200)
+  const name = kind === "safari" ? displayPackageName(slug, rawName) : rawName
   if (!slug || !name) return null
   const highlights = Array.isArray(row.highlights)
     ? row.highlights.filter((entry): entry is string => typeof entry === "string")

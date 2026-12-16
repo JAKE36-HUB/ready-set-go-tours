@@ -2,6 +2,7 @@
 import AnimatedSection from "@/components/AnimatedSection";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { getSupabase } from "@/lib/supabase";
+import { displayPackageName } from "@/lib/package-name";
 import PackagesBrowser, { type PackageCard } from "@/components/PackagesBrowser";
 
 export const revalidate = 3600;
@@ -27,6 +28,7 @@ export default async function HolidayPackagesPage({
     if (data) {
       packages = data.map((p) => ({
         ...p,
+        name: displayPackageName(p.slug, p.name),
         priceKES: p.price_kes,
         // Only the short keyword lists are needed on listing cards; keeping
         // them trimmed also keeps the page payload small.

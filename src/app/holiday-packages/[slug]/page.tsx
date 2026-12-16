@@ -31,6 +31,8 @@ function splitPackageNotes(notes: string | null | undefined): { ratesLines: stri
   return { ratesLines, otherNotes: otherNotes || null };
 }
 import { parseSeasonPricing, stripSeasonRates } from "@/lib/season-pricing";
+import { inferPackageCountry } from "@/lib/package-country";
+import { displayPackageName } from "@/lib/package-name";
 import { SeasonPricePanel } from "@/components/SeasonPricing";
 
 export const revalidate = 3600;
@@ -56,7 +58,13 @@ async function getPackage(slug: string) {
       .select("*")
       .eq("slug", slug)
       .single();
-    if (data) return { ...data, priceKES: data.price_kes ?? null };
+    if (data) {
+      return {
+        ...data,
+        name: displayPackageName(data.slug, data.name),
+        priceKES: data.price_kes ?? null,
+      };
+    }
   } catch {}
   return null;
 }
@@ -72,17 +80,6 @@ const TYPE_LABEL: Record<string, string> = {
 function typeLabelFor(type: string): string {
   const t = type.toLowerCase();
   return TYPE_LABEL[t === "luxury" ? "safari" : t] || "Safari";
-}
-
-function inferCountry(pkg: { name: string; slug: string; description: string }): string {
-  const text = `${pkg.slug} ${pkg.name} ${pkg.description}`.toLowerCase();
-  const kenyaSignals = ["kenya", "masai mara", "maasai mara", "mara", "nakuru", "naivasha", "amboseli", "tsavo", "samburu", "nairobi", "diani", "lamu", "ol pejeta", "mount kenya", "mt kenya", "hells gate", "hell's gate"];
-  const tanzaniaSignals = ["tanzania", "serengeti", "ngorongoro", "kilimanjaro", "tarangire", "arusha", "manyara", "zanzibar", "selous", "nyerere"];
-  const hasKenya = kenyaSignals.some((s) => text.includes(s));
-  const hasTanzania = tanzaniaSignals.some((s) => text.includes(s));
-  if (hasKenya && hasTanzania) return "Kenya & Tanzania";
-  if (hasTanzania) return "Tanzania";
-  return "Kenya";
 }
 
 function normalizedCategory(type: string): string {
@@ -146,7 +143,7 @@ async function getSimilarPackages(pkg: {
   price: number;
   duration: string;
 }): Promise<SimilarPackage[]> {
-  const country = inferCountry(pkg);
+  const country = inferPackageCountry(pkg);
   const category = normalizedCategory(pkg.type);
   const currentDays = durationDays(pkg.duration);
   const currentPrice = Number(pkg.price) || 0;
@@ -160,8 +157,9 @@ async function getSimilarPackages(pkg: {
     type Row = SimilarPackage & { name: string; slug: string; description: string; type: string };
     const rows = (data ?? []) as Row[];
 
-    const scored = rows.map((row) => {
-      const rowCountry = inferCountry(row);
+    const scored = rows.map((rawRow) => {
+      const row = { ...rawRow, name: displayPackageName(rawRow.slug, rawRow.name) };
+      const rowCountry = inferPackageCountry(row);
       const rowCategory = normalizedCategory(row.type);
       let score = 0;
       if (rowCategory === category) score += 4;
@@ -237,7 +235,7 @@ export default async function HolidayPackagePage({ params }: Props) {
   const seasonPricing = parseSeasonPricing({ notes: pkg.notes, description: pkg.description, price: pkg.price });
   const similar = await getSimilarPackages(pkg);
   const galleryImages = extractGalleryImages(pkg as unknown as Record<string, unknown>);
-  const packageCountry = inferCountry(pkg);
+  const packageCountry = inferPackageCountry(pkg);
   const numericPrice = Number(pkg.price);
   const fromPrice = seasonPricing?.fromPrice ?? (Number.isFinite(numericPrice) && numericPrice > 0 ? numericPrice : null);
   const planHref = `${PLAN_SAFARI_ROUTE}?package=${encodeURIComponent(pkg.slug)}&trip=${encodeURIComponent(pkg.name)}`;

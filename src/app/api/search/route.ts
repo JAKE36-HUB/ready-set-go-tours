@@ -9,6 +9,7 @@ import {
 } from "@/lib/search-shared"
 import { searchSite } from "@/lib/site-search"
 import { getSupabase } from "@/lib/supabase"
+import { displayPackageName } from "@/lib/package-name"
 
 export const dynamic = "force-dynamic"
 
@@ -53,8 +54,8 @@ async function getDynamicSearchItems(): Promise<SearchItem[]> {
     ])
 
     for (const row of (packages.data ?? []) as Record<string, unknown>[]) {
-      const name = asString(row.name)
       const slug = asString(row.slug)
+      const name = displayPackageName(slug, asString(row.name))
       if (!name || !slug) continue
       items.push({
         id: `db-tour:${slug}`,

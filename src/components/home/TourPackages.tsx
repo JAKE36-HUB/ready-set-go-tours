@@ -4,6 +4,7 @@ import { Clock, Bed, Check, ArrowRight } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { TOUR_PACKAGES } from "@/lib/constants"
+import { inferPackageCountry } from "@/lib/package-country"
 import { cn } from "@/lib/utils"
 import { Reveal } from "@/components/Reveal"
 
@@ -14,17 +15,6 @@ const badgeColors: Record<string, string> = {
   beach: "bg-sky-500 text-white border-0",
   cultural: "bg-violet-500 text-white border-0",
   mountain: "bg-slate-700 text-white border-0",
-}
-
-function inferCountry(name: string, slug: string): string {
-  const text = `${slug} ${name}`.toLowerCase()
-  const kenya = ["kenya", "masai", "mara", "nakuru", "naivasha", "amboseli", "tsavo", "samburu", "hells gate", "mount kenya"]
-  const tz = ["tanzania", "serengeti", "ngorongoro", "kilimanjaro", "tarangire", "arusha", "manyara", "zanzibar"]
-  const hasKenya = kenya.some((s) => text.includes(s))
-  const hasTz = tz.some((s) => text.includes(s))
-  if (hasKenya && hasTz) return "Kenya & Tanzania"
-  if (hasTz) return "Tanzania"
-  return "Kenya"
 }
 
 export function TourPackages({ onReserve }: { onReserve?: (name: string) => void }) {
@@ -60,7 +50,7 @@ export function TourPackages({ onReserve }: { onReserve?: (name: string) => void
                       {pkg.type.charAt(0).toUpperCase() + pkg.type.slice(1)}
                     </Badge>
                     <span className="inline-flex items-center rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-medium text-white ring-1 ring-white/15 backdrop-blur">
-                      {inferCountry(pkg.name, pkg.slug)}
+                      {inferPackageCountry(pkg)}
                     </span>
                   </div>
                 </div>

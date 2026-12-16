@@ -47,7 +47,7 @@ const TOUR_TITLES: Record<string, string> = {
   "maasai-mara-3-days-group": "3-Day Maasai Mara Group Safari",
   "mara-nakuru-naivasha-5-days-group": "5-Day Mara, Nakuru & Naivasha Safari",
   "mara-nakuru-naivasha-amboseli-8-days-group": "8-Day Mara, Nakuru, Naivasha & Amboseli",
-  "kenya-tanzania-combo": "Kenya & Tanzania Combo Safari",
+  "kenya-tanzania-combo": "12 Days Kenya/Tanzania Safari",
   "kilimanjaro-machame-7-days": "7-Day Kilimanjaro Machame Route",
   "tanzania-luxury-serengeti-ngorongoro": "Serengeti & Ngorongoro Luxury Safari",
   "mara-nakuru-amboseli-6-days-group": "6-Day Mara, Nakuru & Amboseli Safari",

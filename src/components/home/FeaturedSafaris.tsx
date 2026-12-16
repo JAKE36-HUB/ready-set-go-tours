@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { TiltCard } from "@/components/motion/TiltCard"
 import { TOUR_PACKAGES, PLAN_SAFARI_ROUTE } from "@/lib/constants"
+import { inferPackageCountry } from "@/lib/package-country"
 import { Reveal } from "@/components/Reveal"
 
 const FEATURED_SLUGS = [
@@ -24,17 +25,6 @@ const typeLabel: Record<string, string> = {
   mountain: "Trek",
   beach: "Beach",
   cultural: "Cultural",
-}
-
-function inferCountry(name: string, slug: string): string {
-  const text = `${slug} ${name}`.toLowerCase()
-  const kenya = ["kenya", "masai", "mara", "nakuru", "naivasha", "amboseli", "tsavo", "samburu", "hells gate", "mount kenya"]
-  const tz = ["tanzania", "serengeti", "ngorongoro", "kilimanjaro", "tarangire", "arusha", "manyara", "zanzibar"]
-  const hasKenya = kenya.some((s) => text.includes(s))
-  const hasTz = tz.some((s) => text.includes(s))
-  if (hasKenya && hasTz) return "Kenya & Tanzania"
-  if (hasTz) return "Tanzania"
-  return "Kenya"
 }
 
 export function FeaturedSafaris() {
@@ -77,7 +67,7 @@ export function FeaturedSafaris() {
                     {typeLabel[pkg.type] || "Safari"}
                   </Badge>
                   <span className="inline-flex items-center rounded-full bg-[#06101C]/55 px-2.5 py-1 text-[10px] font-medium text-white ring-1 ring-white/15 backdrop-blur">
-                    {inferCountry(pkg.name, pkg.slug)}
+                    {inferPackageCountry(pkg)}
                   </span>
                 </div>
 

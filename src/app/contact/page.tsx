@@ -41,7 +41,7 @@ const BUDGET_RANGES = [
 ];
 
 const PACKAGES = [
-  "Ultimate Kenya Safari", "Tanzania Northern Circuit", "Kenya & Tanzania Combo",
+  "Ultimate Kenya Safari", "Tanzania Northern Circuit", "12 Days Kenya/Tanzania Safari",
   "Luxury Masai Mara Experience", "Kilimanjaro Climb", "Diani Beach Getaway",
   "Zanzibar Beach Holiday", "Great Migration Package",
   "Luxury Kenya Honeymoon", "Custom / Not Sure Yet",

@@ -607,7 +607,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
   },
   {
     id: 4,
-    name: "Kenya & Tanzania Combo Package",
+    name: "12 Days Kenya/Tanzania Safari",
     slug: "kenya-tanzania-combo",
     type: "safari",
     image: "/images/local/pin_0da3eda4778cbd2bf6ea063f677a2964.jpg",
@@ -1824,7 +1824,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: 17,
     question: "Can I combine a safari with a beach holiday?",
-    answer: "Yes! This is one of our most popular combinations. After your safari, unwind on Kenya's coast (Diani, Watamu) or in Zanzibar. We offer seamless transfers and can arrange packages that combine wildlife adventures with beach relaxation. The Kenya-Tanzania Combo package with Zanzibar extension is a favorite.",
+    answer: "Yes! This is one of our most popular combinations. After your safari, unwind on Kenya's coast (Diani, Watamu) or in Zanzibar. We offer seamless transfers and can arrange packages that combine wildlife adventures with beach relaxation. The 12 Days Kenya/Tanzania Safari with Zanzibar extension is a favorite.",
   },
   {
     id: 18,
@@ -2479,7 +2479,7 @@ export const DEALS: Deal[] = [
   },
   {
     id: 4,
-    title: "Kenya & Tanzania Combo Package",
+    title: "12 Days Kenya/Tanzania Safari",
     slug: "kenya-tanzania-combo",
     description: "The ultimate cross-border East African safari combining Kenya and Tanzania's greatest parks. From the Masai Mara to the Serengeti and the Ngorongoro Crater. Non-resident: $5,500 USD per person.",
     discount: "Ultimate Adventure",
