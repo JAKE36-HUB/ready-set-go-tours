@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, BadgePercent, CalendarClock, Check, Wallet } from "lucide-react";
+import { ArrowRight, BadgePercent, CalendarClock, Check, CreditCard, Wallet } from "lucide-react";
 
 import { Reveal } from "@/components/Reveal";
 import { PAYMENT_PLAN_PATH } from "@/lib/payment-plans";
-import { whatsappLink } from "@/lib/constants";
+import { PESAPAL_PAYMENT_URL, whatsappLink } from "@/lib/constants";
 
 const BENEFITS = [
   "Works on any package on our site",
@@ -63,6 +63,15 @@ export function PaymentPlansPromo() {
                 className="inline-flex h-12 items-center justify-center rounded-full border border-border bg-card px-7 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
               >
                 Ask on WhatsApp
+              </a>
+              <a
+                href={PESAPAL_PAYMENT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card px-7 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                <CreditCard className="size-4" />
+                Pay with Pesapal
               </a>
             </div>
           </Reveal>

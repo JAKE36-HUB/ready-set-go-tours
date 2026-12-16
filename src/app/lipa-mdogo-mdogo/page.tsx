@@ -15,7 +15,7 @@ import {
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { PaymentPlanCalculator } from "@/components/payment/PaymentPlanCalculator";
 import { Reveal } from "@/components/Reveal";
-import { PLAN_SAFARI_ROUTE, whatsappLink } from "@/lib/constants";
+import { PESAPAL_PAYMENT_URL, PLAN_SAFARI_ROUTE, whatsappLink } from "@/lib/constants";
 import {
   PAYMENT_PLAN_BENEFITS,
   PAYMENT_PLAN_COVERS,
@@ -84,6 +84,15 @@ export default function LipaMdogoMdogoPage() {
               >
                 Plan My Safari <ArrowRight className="size-4" />
               </Link>
+              <a
+                href={PESAPAL_PAYMENT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#F8D79A]/40 bg-[#F8D79A]/10 px-7 text-sm font-semibold text-white transition-colors hover:bg-[#F8D79A]/20"
+              >
+                <CreditCard className="size-4" />
+                Pay with Pesapal
+              </a>
               <a
                 href={whatsappUrl}
                 target="_blank"
@@ -311,6 +320,15 @@ export default function LipaMdogoMdogoPage() {
               Plan My Safari <ArrowRight className="size-4" />
             </Link>
             <a
+              href={PESAPAL_PAYMENT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-primary transition-colors hover:bg-white/90"
+            >
+              <CreditCard className="size-4" />
+              Pay with Pesapal
+            </a>
+            <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -322,7 +340,7 @@ export default function LipaMdogoMdogoPage() {
           </div>
           <p className="mt-6 inline-flex items-center gap-2 text-xs text-white/55">
             <ShieldCheck className="size-4" />
-            Your plan is confirmed in writing before you pay.
+            Your plan is confirmed in writing before you pay. Pesapal payments are processed on our secure store.
           </p>
         </div>
       </section>

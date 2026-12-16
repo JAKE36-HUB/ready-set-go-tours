@@ -7,13 +7,15 @@ import { Phone, Mail, MapPin, Clock, ArrowRight, Heart, ChevronRight, ShieldChec
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { COMPANY, NAV_ITEMS, SOCIAL_LINKS, CONTACT_INFO, PLAN_SAFARI_ROUTE, whatsappLink } from "@/lib/constants"
+import { COMPANY, NAV_ITEMS, SOCIAL_LINKS, CONTACT_INFO, PLAN_SAFARI_ROUTE, PESAPAL_PAYMENT_URL, whatsappLink } from "@/lib/constants"
 import { HOLIDAY_THEME_ENABLED } from "@/lib/holiday"
 import { FOOTER_GUIDE_LINKS } from "@/lib/footerLinks"
 import { LOGO_CREDENTIALS } from "@/lib/trustCredentials"
 import { getClientSessionId } from "@/lib/session"
 
-const footerColumns = [
+type FooterLink = { label: string; href: string; external?: boolean }
+
+const footerColumns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Quick Links",
     links: [...NAV_ITEMS.map((item) => ({ label: item.label, href: item.href }))],
@@ -36,6 +38,7 @@ const footerColumns = [
     links: [
       ...FOOTER_GUIDE_LINKS,
       { label: "Lipa Mdogo Mdogo (Instalments)", href: "/lipa-mdogo-mdogo" },
+      { label: "Pay with Pesapal", href: PESAPAL_PAYMENT_URL, external: true },
       { label: "All Travel Guides", href: "/travel-guide" },
       { label: "FAQ", href: "/faq" },
     ],
@@ -160,14 +163,26 @@ export function Footer() {
               <ul className="space-y-3">
                 {column.links.map((link) => (
                   <li key={`${link.label}-${link.href}`}>
-                    <Link
-                      href={link.href}
-                      prefetch={false}
-                      className="group flex items-center gap-1.5 text-sm text-white/55 transition-colors duration-200 hover:text-[#F7CE84]"
-                    >
-                      <ChevronRight className="h-3 w-3 -ml-0 text-accent/0 transition-all duration-200 group-hover:ml-0 group-hover:text-accent" />
-                      {link.label}
-                    </Link>
+                    {link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center gap-1.5 text-sm text-white/55 transition-colors duration-200 hover:text-[#F7CE84]"
+                      >
+                        <ChevronRight className="h-3 w-3 -ml-0 text-accent/0 transition-all duration-200 group-hover:ml-0 group-hover:text-accent" />
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        prefetch={false}
+                        className="group flex items-center gap-1.5 text-sm text-white/55 transition-colors duration-200 hover:text-[#F7CE84]"
+                      >
+                        <ChevronRight className="h-3 w-3 -ml-0 text-accent/0 transition-all duration-200 group-hover:ml-0 group-hover:text-accent" />
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

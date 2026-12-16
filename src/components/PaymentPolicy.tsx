@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ShieldCheck, Wallet, CalendarClock, RotateCcw, BadgePercent } from "lucide-react";
+import { ShieldCheck, Wallet, CalendarClock, RotateCcw, BadgePercent, CreditCard } from "lucide-react";
 
-import { PAYMENT_POLICY } from "@/lib/constants";
+import { PAYMENT_POLICY, PESAPAL_PAYMENT_URL } from "@/lib/constants";
 import { PAYMENT_PLAN_PATH } from "@/lib/payment-plans";
 
 export function PaymentPolicy() {
@@ -43,6 +43,18 @@ export function PaymentPolicy() {
           </span>
         </li>
       </ul>
+      <a
+        href={PESAPAL_PAYMENT_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+      >
+        <CreditCard className="size-4" />
+        Pay with Pesapal
+      </a>
+      <p className="mt-2 text-center text-xs text-muted-foreground">
+        Secure online payment via Pesapal
+      </p>
     </div>
   );
 }

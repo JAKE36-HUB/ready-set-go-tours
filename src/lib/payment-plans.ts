@@ -82,7 +82,7 @@ export const PAYMENT_PLAN_FAQS = [
   },
   {
     q: "How do I make the payments?",
-    a: "Instalments can be paid by M-Pesa, bank transfer or card. We send the payment details and a written schedule with your booking confirmation, and we issue a receipt for every payment.",
+    a: "Instalments can be paid by M-Pesa, bank transfer or card through our secure Pesapal payment page (https://store.pesapal.com/readysetgotoursandtravel). We send the payment details and a written schedule with your booking confirmation, and we issue a receipt for every payment.",
   },
   {
     q: "Can I pay in Kenyan shillings?",

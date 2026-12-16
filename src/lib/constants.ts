@@ -1333,6 +1333,8 @@ export const SITE_STATS = {
   conservationProjects: "12",
 } as const;
 
+export const PESAPAL_PAYMENT_URL = "https://store.pesapal.com/readysetgotoursandtravel";
+
 export const PAYMENT_POLICY = {
   depositPercent: "30%",
   depositNote: "confirms your booking",
