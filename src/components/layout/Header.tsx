@@ -53,6 +53,13 @@ export function Header() {
   const handleNavClick = (href: string) => {
     const query = href.split("?")[1]
     setSearch(query ? `?${query}` : "")
+    // Close any open desktop dropdown immediately (pathname may stay the same
+    // when only the ?country= / ?type= query changes).
+    if (closeTimer.current) {
+      window.clearTimeout(closeTimer.current)
+      closeTimer.current = null
+    }
+    setActiveDropdown(null)
   }
 
   // Give the pointer a short grace period when it leaves a nav item, so moving
@@ -189,7 +196,7 @@ export function Header() {
                         <Link
                           href={item.href}
                           prefetch={false}
-                          onClick={() => setActiveDropdown(null)}
+                          onClick={() => handleNavClick(item.href)}
                           className="rounded-full py-2 pl-3.5 pr-1 text-[13px] font-medium"
                           aria-current={isActive ? "page" : undefined}
                         >
@@ -278,6 +285,7 @@ export function Header() {
                                   <Link
                                     href={PLAN_SAFARI_ROUTE}
                                     prefetch={false}
+                                    onClick={() => handleNavClick(PLAN_SAFARI_ROUTE)}
                                     className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90"
                                   >
                                     Help me choose <ArrowRight className="size-3.5" />
@@ -297,6 +305,7 @@ export function Header() {
                                       key={`${child.href}-${child.label}`}
                                       href={child.href}
                                       prefetch={false}
+                                      onClick={() => handleNavClick(child.href)}
                                       className={cn(
                                         "block rounded-xl px-3 py-3 transition-all duration-150",
                                         isChildActive
@@ -323,6 +332,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       prefetch={false}
+                      onClick={() => handleNavClick(item.href)}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
                         "nav-underline rounded-full px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
@@ -510,7 +520,10 @@ function MobileNavContent({
                     <Link
                       href={item.href}
                       prefetch={false}
-                      onClick={onClose}
+                      onClick={() => {
+                        onNavClick(item.href)
+                        onClose()
+                      }}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
                         "flex min-h-[52px] flex-1 items-center px-4 text-[15px] font-medium",
@@ -580,7 +593,10 @@ function MobileNavContent({
                                 key={`${child.href}-${child.label}`}
                                 href={child.href}
                                 prefetch={false}
-                                onClick={onClose}
+                                onClick={() => {
+                                  onNavClick(child.href)
+                                  onClose()
+                                }}
                                 className={cn(
                                   "flex min-h-[52px] items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors",
                                   pathname === child.href.split("?")[0]
@@ -607,7 +623,10 @@ function MobileNavContent({
                 <Link
                   href={item.href}
                   prefetch={false}
-                  onClick={onClose}
+                  onClick={() => {
+                    onNavClick(item.href)
+                    onClose()
+                  }}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "flex min-h-[52px] items-center rounded-2xl px-4 text-[15px] font-medium transition-all duration-150",

@@ -1,8 +1,9 @@
 ﻿"use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import AnimatedSection from "@/components/AnimatedSection";
 import { PLAN_SAFARI_ROUTE, whatsappLink, whatsappPackageLink } from "@/lib/constants";
@@ -105,6 +106,13 @@ function normalizeCountry(value?: string): "All" | Country {
   return "All";
 }
 
+function countryToParam(country: "All" | Country): string | null {
+  if (country === "Kenya") return "kenya";
+  if (country === "Tanzania") return "tanzania";
+  if (country === "Kenya & Tanzania") return "kenya-tanzania";
+  return null;
+}
+
 function durationDays(duration: string): number {
   const match = duration.match(/(\d+)/);
   return match ? Number(match[1]) : 999;
@@ -144,6 +152,41 @@ export default function PackagesBrowser({
   });
   const [sortBy, setSortBy] = useState<string>("recommended");
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const urlCountry = searchParams.get("country");
+  const urlType = searchParams.get("type");
+
+  // Keep the filter buttons in sync with the URL. Navigating from the header
+  // menu (e.g. Private safaris -> ?type=safari) only changes the query string,
+  // so this component is not remounted and its initial state would otherwise
+  // stay on the previous filter.
+  useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setActiveCountry(normalizeCountry(urlCountry ?? undefined));
+    setActiveCategory(urlType ? urlType.toLowerCase() : "All");
+    setVisibleCount(PAGE_SIZE);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [urlCountry, urlType]);
+
+  // Update the URL when a filter button is clicked so the view can be shared
+  // or refreshed without losing the selected destination and trip style.
+  const syncUrl = (country: "All" | Country, category: string) => {
+    const params = new URLSearchParams(window.location.search);
+    const countryParam = countryToParam(country);
+    if (countryParam) params.set("country", countryParam);
+    else params.delete("country");
+
+    if (category && category !== "All") params.set("type", category.toLowerCase());
+    else params.delete("type");
+
+    const query = params.toString();
+    window.history.replaceState(null, "", `${pathname}${query ? `?${query}` : ""}`);
+    // Native replaceState does not emit popstate, which the header listens to
+    // for its active-link state.
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  };
 
   const enriched = useMemo(
     () =>
@@ -277,6 +320,7 @@ export default function PackagesBrowser({
                           setActiveCountry(option.value);
                           setActiveCategory("All");
                           setVisibleCount(PAGE_SIZE);
+                          syncUrl(option.value, "All");
                         }}
                         className={`text-left rounded-2xl border px-4 py-4 transition-all ${
                           active
@@ -308,6 +352,7 @@ export default function PackagesBrowser({
                         onClick={() => {
                           setActiveCategory(option.value);
                           setVisibleCount(PAGE_SIZE);
+                          syncUrl(activeCountry, option.value);
                         }}
                         className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all border ${
                           active
@@ -475,7 +520,12 @@ export default function PackagesBrowser({
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <button
                   type="button"
-                  onClick={() => { setActiveCountry("All"); setActiveCategory("All"); setVisibleCount(PAGE_SIZE); }}
+                  onClick={() => {
+                    setActiveCountry("All");
+                    setActiveCategory("All");
+                    setVisibleCount(PAGE_SIZE);
+                    syncUrl("All", "All");
+                  }}
                   className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground"
                 >
                   Show all safaris
