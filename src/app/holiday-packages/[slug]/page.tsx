@@ -33,6 +33,7 @@ function splitPackageNotes(notes: string | null | undefined): { ratesLines: stri
 import { parseSeasonPricing, stripSeasonRates } from "@/lib/season-pricing";
 import { inferPackageCountry } from "@/lib/package-country";
 import { displayPackageName } from "@/lib/package-name";
+import { displayPackageImage } from "@/lib/package-image";
 import { isPackageHidden } from "@/lib/hidden-packages";
 import { SeasonPricePanel } from "@/components/SeasonPricing";
 
@@ -66,6 +67,7 @@ async function getPackage(slug: string) {
       return {
         ...data,
         name: displayPackageName(data.slug, data.name),
+        image: displayPackageImage(data.slug, data.image),
         priceKES: data.price_kes ?? null,
       };
     }
@@ -187,7 +189,7 @@ async function getSimilarPackages(pkg: {
     return scored.slice(0, 3).map(({ row, country: rowCountry }) => ({
       name: row.name,
       slug: row.slug,
-      image: row.image,
+      image: displayPackageImage(row.slug, row.image),
       price: row.price,
       duration: row.duration,
       description: row.description,

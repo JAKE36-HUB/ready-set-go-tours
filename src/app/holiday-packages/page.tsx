@@ -3,6 +3,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { getSupabase } from "@/lib/supabase";
 import { displayPackageName } from "@/lib/package-name";
+import { displayPackageImage } from "@/lib/package-image";
 import { isPackageHidden } from "@/lib/hidden-packages";
 import PackagesBrowser, { type PackageCard } from "@/components/PackagesBrowser";
 
@@ -30,6 +31,7 @@ export default async function HolidayPackagesPage({
       packages = data.filter((p) => !isPackageHidden(p.slug)).map((p) => ({
         ...p,
         name: displayPackageName(p.slug, p.name),
+        image: displayPackageImage(p.slug, p.image),
         priceKES: p.price_kes,
         // Only the short keyword lists are needed on listing cards; keeping
         // them trimmed also keeps the page payload small.

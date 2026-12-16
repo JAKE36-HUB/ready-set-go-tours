@@ -37,6 +37,13 @@ const QUICK_REPLIES = [
   "Get a quote",
 ]
 
+// The chat teaser waits a varied amount of time before appearing and then
+// stays quiet for a while so it does not feel like a repetitive pop-up.
+const TEASER_STORAGE_KEY = "rsgt_chat_teaser_last_seen"
+const TEASER_COOLDOWN_MS = 12 * 60 * 60 * 1000
+const TEASER_MIN_DELAY_MS = 12_000
+const TEASER_MAX_DELAY_MS = 40_000
+
 function ensureSessionId(): string {
   try {
     const existing = localStorage.getItem("rsgt_session_id")
@@ -141,7 +148,7 @@ export function AiChat() {
   const [loading, setLoading] = useState(false)
   const [takenOver, setTakenOver] = useState(false)
   const [hydrated, setHydrated] = useState(false)
-  const [teaser, setTeaser] = useState(true)
+  const [teaser, setTeaser] = useState(false)
   const [showQuoteForm, setShowQuoteForm] = useState(false)
   const [quoteSubmitting, setQuoteSubmitting] = useState(false)
   const [quoteDone, setQuoteDone] = useState(false)
@@ -225,6 +232,29 @@ export function AiChat() {
 
   useEffect(() => {
     if (open) inputRef.current?.focus()
+  }, [open])
+
+  const dismissTeaser = useCallback(() => {
+    setTeaser(false)
+    try {
+      localStorage.setItem(TEASER_STORAGE_KEY, String(Date.now()))
+    } catch {}
+  }, [])
+
+  useEffect(() => {
+    if (open) return
+    try {
+      const lastSeen = Number(localStorage.getItem(TEASER_STORAGE_KEY) || 0)
+      if (lastSeen && Date.now() - lastSeen < TEASER_COOLDOWN_MS) return
+    } catch {}
+    const delay = TEASER_MIN_DELAY_MS + Math.random() * (TEASER_MAX_DELAY_MS - TEASER_MIN_DELAY_MS)
+    const timer = window.setTimeout(() => {
+      setTeaser(true)
+      try {
+        localStorage.setItem(TEASER_STORAGE_KEY, String(Date.now()))
+      } catch {}
+    }, delay)
+    return () => window.clearTimeout(timer)
   }, [open])
 
   const lastMessage = messages[messages.length - 1]
@@ -402,7 +432,7 @@ export function AiChat() {
                 <span className="block h-1 bg-gradient-to-r from-[#F5A623] via-[#F7CE84] to-[#F5A623]" />
                 <div className="relative px-5 pt-5 pb-5">
                   <button
-                    onClick={() => setTeaser(false)}
+                    onClick={dismissTeaser}
                     className="absolute top-4 right-4 w-6 h-6 rounded-full text-[#FBFCFE]/40 hover:text-[#FBFCFE] hover:bg-white/5 flex items-center justify-center transition-colors"
                     aria-label="Dismiss"
                   >
@@ -417,8 +447,8 @@ export function AiChat() {
                   </p>
                   <button
                     onClick={() => {
+                      dismissTeaser()
                       setOpen(true)
-                      setTeaser(false)
                     }}
                     className="mt-4 w-full h-10 rounded-full bg-accent text-white text-xs font-bold tracking-wide shadow-lg shadow-black/25 hover:bg-accent/90 hover:scale-[1.02] transition-all"
                   >
@@ -430,7 +460,10 @@ export function AiChat() {
           </AnimatePresence>
 
           <button
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              dismissTeaser()
+              setOpen(true)
+            }}
             className="floating-chat-launcher fixed bottom-24 right-4 sm:right-6 z-40 group flex items-center gap-2.5"
             aria-label="Open safari chat"
           >
