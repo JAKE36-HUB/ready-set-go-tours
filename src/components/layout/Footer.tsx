@@ -22,11 +22,13 @@ const footerColumns = [
     title: "Popular Safaris",
     links: [
       { label: "All Safaris", href: "/holiday-packages" },
-      { label: "Kenya Safaris", href: "/kenya-tours" },
-      { label: "Tanzania Safaris", href: "/tanzania-tours" },
-      { label: "Honeymoon Packages", href: "/honeymoon-packages" },
-      { label: "Deals", href: "/deals" },
-      { label: "Beach Holidays", href: "/beach-holidays" },
+      { label: "Kenya safaris", href: "/holiday-packages?country=kenya" },
+      { label: "Tanzania safaris", href: "/holiday-packages?country=tanzania" },
+      { label: "Kenya & Tanzania", href: "/holiday-packages?country=kenya-tanzania" },
+      { label: "Group safaris", href: "/holiday-packages?type=group" },
+      { label: "Luxury safaris", href: "/holiday-packages?type=luxury" },
+      { label: "Honeymoon packages", href: "/honeymoon-packages" },
+      { label: "Safari deals", href: "/deals" },
     ],
   },
   {
@@ -157,9 +159,10 @@ export function Footer() {
               </h2>
               <ul className="space-y-3">
                 {column.links.map((link) => (
-                  <li key={link.href}>
+                  <li key={`${link.label}-${link.href}`}>
                     <Link
                       href={link.href}
+                      prefetch={false}
                       className="group flex items-center gap-1.5 text-sm text-white/55 transition-colors duration-200 hover:text-[#F7CE84]"
                     >
                       <ChevronRight className="h-3 w-3 -ml-0 text-accent/0 transition-all duration-200 group-hover:ml-0 group-hover:text-accent" />

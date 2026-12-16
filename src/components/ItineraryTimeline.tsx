@@ -117,21 +117,19 @@ export function OptionalActivitiesCard({
               <span className="text-muted-foreground">{a.name}</span>
               {a.price_text ? (
                 <span className="text-muted-foreground whitespace-nowrap">{a.price_text}</span>
-              ) : (
-                <span className="text-muted-foreground whitespace-nowrap">Price on request</span>
-              )}
+              ) : null}
             </li>
           ))}
         </ul>
         <p className="mt-4 text-xs text-muted-foreground/80">
-          Prices are per person and subject to availability. Bookable on request.
+          Ask us for availability and rates for optional activities.
         </p>
       </div>
     </AnimatedSection>
   );
 }
 
-export function PackageNotesCard({ notes }: { notes: string }) {
+export function PackageNotesCard({ notes }: { notes: string | null | undefined }) {
   if (!notes) return null;
   const sections = notes
     .split(/\n\s*\n/)

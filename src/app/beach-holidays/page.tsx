@@ -144,7 +144,7 @@ export default function BeachHolidaysPage() {
                     </div>
 
                     <div className="mb-4">
-                      <span className="text-2xl font-bold text-foreground">Price on request</span>
+                      <span className="text-sm font-medium text-muted-foreground">Tailored to your dates</span>
                     </div>
 
                     <div className="space-y-2">

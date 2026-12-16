@@ -6,6 +6,7 @@ export interface ItineraryDay {
   accommodation?: string
   activities?: string[]
   highlights?: string[]
+  optionalActivities?: string[]
 }
 
 export interface OptionalActivity {

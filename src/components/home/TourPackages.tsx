@@ -66,7 +66,7 @@ export function TourPackages({ onReserve }: { onReserve?: (name: string) => void
                 </div>
                 <div className="p-6">
                   <div className="mb-3">
-                    <span className="text-xl font-bold text-slate-900 dark:text-white">Price on request</span>
+                    <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Plan your dates</span>
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                     {pkg.name}

@@ -259,7 +259,7 @@ export const luxuryKenyaSections: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: "Commonly added on request: hot-air balloon flights, walking safaris, night game drives, Maasai cultural visits, horse riding, and extensions to the coast or Zanzibar. The important point is that two itineraries carrying the same name can include quite different things, so it is worth checking the inclusions line by line rather than assuming.",
+    text: "Common extras can include hot-air balloon flights, walking safaris, night game drives, Maasai cultural visits, horse riding, and extensions to the coast or Zanzibar. The important point is that two itineraries carrying the same name can include quite different things, so it is worth checking the inclusions line by line rather than assuming.",
   },
 
   { type: "h2", text: "Why Travel With Ready Set Go Tours & Travel?" },

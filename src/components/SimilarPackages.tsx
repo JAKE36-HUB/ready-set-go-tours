@@ -62,9 +62,6 @@ export default function SimilarPackages({
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <div className="absolute bottom-3 right-3 rounded-2xl bg-[#06101C]/70 px-3 py-1.5 text-white ring-1 ring-white/15 backdrop-blur">
-                  <span className="text-xs font-semibold leading-none">Price on request</span>
-                </div>
               </div>
               <div className="flex flex-col flex-1 p-5">
                 <h3 className="font-display text-lg font-medium text-foreground mb-2 leading-snug">

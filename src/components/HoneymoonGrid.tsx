@@ -128,7 +128,7 @@ export default function HoneymoonGrid({ packages }: { packages: HoneymoonCard[] 
                       </p>
 
                       <div className="mb-6">
-                        <div className="text-2xl font-semibold text-foreground">Price on request</div>
+                        <div className="text-sm font-medium text-muted-foreground">Plan your dates</div>
                       </div>
 
                       <div className="mb-6">

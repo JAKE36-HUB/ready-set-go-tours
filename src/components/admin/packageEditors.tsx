@@ -175,7 +175,7 @@ export function OptionalActivitiesEditor({ value, onChange }: {
           <Input value={a.name} onChange={(e) => update(i, { name: e.target.value })} placeholder="e.g. Hot air balloon safari" className="h-9" />
           <Input type="number" value={a.price ?? ""} onChange={(e) => update(i, { price: e.target.value ? Number(e.target.value) : null })}
             placeholder="Price USD" className="h-9" />
-          <Input value={a.price_text || ""} onChange={(e) => update(i, { price_text: e.target.value })} placeholder="On request" className="h-9" />
+          <Input value={a.price_text || ""} onChange={(e) => update(i, { price_text: e.target.value })} placeholder="Optional price note" className="h-9" />
           <Button type="button" variant="ghost" size="icon" className="h-9 w-9 hover:text-red-500" onClick={() => remove(i)}>
             <X className="w-4 h-4" />
           </Button>

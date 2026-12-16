@@ -66,8 +66,12 @@ export function PackageOfTheDay({ frequency = "day" }: { frequency?: "day" | "we
     const key = `rsgt_fod_${frequency}`
     const cached = cachedPick(key)
     if (cached) {
+      // sessionStorage is client-only, so the cached pick can only be
+      // applied after mount (applying it during render broke hydration).
+      /* eslint-disable react-hooks/set-state-in-effect */
       setResp(cached)
       setLoaded(true)
+      /* eslint-enable react-hooks/set-state-in-effect */
       return
     }
 

@@ -1,20 +1,19 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import AnimatedSection from "@/components/AnimatedSection";
-import { PLAN_SAFARI_ROUTE } from "@/lib/constants";
+import { PLAN_SAFARI_ROUTE, whatsappLink, whatsappPackageLink } from "@/lib/constants";
 import { parseSeasonPricing, stripSeasonRates } from "@/lib/season-pricing";
-import { SeasonPriceRows } from "@/components/SeasonPricing";
-import { Clock, Bed, Utensils, Car, ArrowUpDown, ArrowRight, MapPin } from "lucide-react";
+import { Clock, Bed, Utensils, Car, ArrowUpDown, ArrowRight, MapPin, MessageCircle, HeartHandshake } from "lucide-react";
 
 const SORT_OPTIONS = [
-  { value: "price-asc", label: "Price: Low to High" },
-  { value: "price-desc", label: "Price: High to Low" },
-  { value: "duration", label: "Duration" },
-  { value: "name", label: "Name" },
+  { value: "recommended", label: "Recommended" },
+  { value: "duration-short", label: "Duration: Short to Long" },
+  { value: "duration-long", label: "Duration: Long to Short" },
+  { value: "name", label: "Name: A to Z" },
 ] as const;
 
 // Render cards in batches so a long catalogue doesn't create all its DOM and
@@ -32,11 +31,11 @@ const TYPE_LABEL: Record<string, string> = {
 
 type Country = "Kenya" | "Tanzania" | "Kenya & Tanzania";
 
-const COUNTRY_OPTIONS: Array<{ value: "All" | Country; label: string }> = [
-  { value: "All", label: "All Safaris" },
-  { value: "Kenya", label: "Kenya Safaris" },
-  { value: "Tanzania", label: "Tanzania Safaris" },
-  { value: "Kenya & Tanzania", label: "Kenya & Tanzania" },
+const COUNTRY_OPTIONS: Array<{ value: "All" | Country; label: string; helper: string }> = [
+  { value: "All", label: "All destinations", helper: "See everything" },
+  { value: "Kenya", label: "Kenya", helper: "Masai Mara, Amboseli & more" },
+  { value: "Tanzania", label: "Tanzania", helper: "Serengeti, Ngorongoro & more" },
+  { value: "Kenya & Tanzania", label: "Kenya & Tanzania", helper: "Best of both" },
 ];
 
 function inferCountry(pkg: Pick<PackageCard, "name" | "slug" | "description">): Country {
@@ -88,12 +87,12 @@ function inferCountry(pkg: Pick<PackageCard, "name" | "slug" | "description">): 
 
 function categoryLabel(type: string): string {
   const t = type.toLowerCase();
-  if (t === "group") return "Group Safaris";
-  if (t === "luxury") return "Luxury Safaris";
-  if (t === "safari") return "Private Safaris";
-  if (t === "mountain") return "Mountain Treks";
-  if (t === "beach") return "Beach Holidays";
-  if (t === "cultural") return "Cultural Tours";
+  if (t === "group") return "Group joining safaris";
+  if (t === "luxury") return "Luxury safaris";
+  if (t === "safari") return "Private safaris";
+  if (t === "mountain") return "Mountain treks";
+  if (t === "beach") return "Beach holidays";
+  if (t === "cultural") return "Cultural tours";
   return TYPE_LABEL[type.toLowerCase()] || "Safaris";
 }
 
@@ -104,6 +103,11 @@ function normalizeCountry(value?: string): "All" | Country {
   if (v === "tanzania") return "Tanzania";
   if (v === "kenya-tanzania" || v === "kenya & tanzania" || v === "combo" || v === "multi") return "Kenya & Tanzania";
   return "All";
+}
+
+function durationDays(duration: string): number {
+  const match = duration.match(/(\d+)/);
+  return match ? Number(match[1]) : 999;
 }
 
 export interface PackageCard {
@@ -138,7 +142,7 @@ export default function PackagesBrowser({
     if (!initialType) return "All";
     return initialType.toLowerCase();
   });
-  const [sortBy, setSortBy] = useState<string>("price-asc");
+  const [sortBy, setSortBy] = useState<string>("recommended");
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
   const enriched = useMemo(
@@ -178,7 +182,7 @@ export default function PackagesBrowser({
       const ib = order.indexOf(b);
       return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
     });
-    return [{ value: "All", label: "All Categories" }, ...types.map((t) => ({ value: t, label: categoryLabel(t) }))];
+    return [{ value: "All", label: "All trip styles" }, ...types.map((t) => ({ value: t, label: categoryLabel(t) }))];
   }, [visibleByCountry]);
 
   // Reset category when it no longer exists for the selected country
@@ -192,16 +196,18 @@ export default function PackagesBrowser({
     }
 
     switch (sortBy) {
-      case "price-asc":
-        pkgs.sort((a, b) => (a.season?.fromPrice ?? a.price) - (b.season?.fromPrice ?? b.price));
+      case "duration-short":
+        pkgs.sort((a, b) => durationDays(a.duration) - durationDays(b.duration));
         break;
-      case "price-desc":
-        pkgs.sort((a, b) => (b.season?.fromPrice ?? b.price) - (a.season?.fromPrice ?? a.price));
-        break;
-      case "duration":
-        pkgs.sort((a, b) => parseInt(a.duration) - parseInt(b.duration));
+      case "duration-long":
+        pkgs.sort((a, b) => durationDays(b.duration) - durationDays(a.duration));
         break;
       case "name":
+        pkgs.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+      case "recommended":
+      default:
+        // Keep stable curated order (name order from source) for predictability.
         pkgs.sort((a, b) => a.name.localeCompare(b.name));
         break;
     }
@@ -216,13 +222,48 @@ export default function PackagesBrowser({
 
   return (
     <>
-      <section className="py-16 px-6">
+      <section className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <AnimatedSection>
-            <div className="flex flex-col gap-5 mb-10">
+            <div className="mb-8 rounded-[1.75rem] border border-primary/10 bg-primary/[0.04] p-5 sm:p-6">
+              <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                <div className="max-w-2xl">
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                    <HeartHandshake className="size-4" />
+                    Easy to choose
+                  </p>
+                  <h2 className="font-display text-2xl sm:text-3xl font-normal text-foreground">Find a safari that feels right for you</h2>
+                  <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    Start with the destination, then pick a trip style. Every safari can be tailored to your dates, budget, and travel pace. If you are unsure, open any safari and we&apos;ll help you plan it.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-3 md:shrink-0">
+                  <Link
+                    prefetch={false}
+                    href={PLAN_SAFARI_ROUTE}
+                    className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+                  >
+                    Help me choose
+                  </Link>
+                  <a
+                    href={whatsappLink("Hello Ready Set Go Safaris, I'm not sure which safari to choose. Please help me pick the best option.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground transition hover:border-primary/40 hover:bg-primary/5"
+                  >
+                    <MessageCircle className="size-4 text-[#25D366]" />
+                    Ask on WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </AnimatedSection>
+
+          <AnimatedSection>
+            <div className="flex flex-col gap-6 mb-10">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Browse by destination</p>
-                <div className="flex flex-wrap gap-2" role="tablist" aria-label="Safari destination">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">1. Where would you like to go?</p>
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" role="tablist" aria-label="Safari destination">
                   {COUNTRY_OPTIONS.map((option) => {
                     const count = countryCounts[option.value] ?? 0;
                     if (option.value !== "All" && count === 0) return null;
@@ -237,14 +278,19 @@ export default function PackagesBrowser({
                           setActiveCategory("All");
                           setVisibleCount(PAGE_SIZE);
                         }}
-                        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all border ${
+                        className={`text-left rounded-2xl border px-4 py-4 transition-all ${
                           active
-                            ? "gradient-primary text-white border-transparent shadow-premium"
-                            : "bg-card border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                            ? "border-primary bg-primary text-primary-foreground shadow-premium"
+                            : "bg-card border-border text-foreground hover:border-primary/40 hover:bg-primary/[0.03]"
                         }`}
                       >
-                        <span>{option.label}</span>
-                        <span className={`text-[11px] ${active ? "text-white/75" : "text-muted-foreground/70"}`}>{count}</span>
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <span className="block text-sm font-semibold">{option.label}</span>
+                            <span className={`mt-1 block text-xs ${active ? "text-primary-foreground/75" : "text-muted-foreground"}`}>{option.helper}</span>
+                          </div>
+                          <span className={`inline-flex min-w-7 items-center justify-center rounded-full px-2 py-1 text-[11px] font-semibold ${active ? "bg-white/15 text-white" : "bg-muted text-muted-foreground"}`}>{count}</span>
+                        </div>
                       </button>
                     );
                   })}
@@ -252,9 +298,7 @@ export default function PackagesBrowser({
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-3">
-                  {activeCountry === "All" ? "Safari categories" : `${activeCountryLabel} categories`}
-                </p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-3">2. What kind of trip do you want?</p>
                 <div className="flex flex-wrap gap-2" aria-label="Safari category">
                   {categoryOptions.map((option) => {
                     const active = effectiveCategory === option.value;
@@ -265,7 +309,7 @@ export default function PackagesBrowser({
                           setActiveCategory(option.value);
                           setVisibleCount(PAGE_SIZE);
                         }}
-                        className={`px-4 py-2 rounded-full text-sm font-medium transition-all border ${
+                        className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all border ${
                           active
                             ? "bg-primary/10 text-primary border-primary/30"
                             : "bg-card border-border text-muted-foreground hover:border-primary/30 hover:text-foreground"
@@ -278,23 +322,25 @@ export default function PackagesBrowser({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-4 flex-wrap">
+              <div className="flex items-center justify-between gap-4 flex-wrap rounded-2xl bg-muted/30 px-4 py-3">
                 <p className="text-sm text-muted-foreground">
                   Showing <span className="font-semibold text-foreground">{visible.length}</span>
                   {hasMore ? <> of <span className="font-semibold text-foreground">{filtered.length}</span></> : null}{" "}
                   {filtered.length === 1 ? "safari" : "safaris"}
-                  {activeCountry !== "All" ? <> in <span className="font-medium text-foreground">{activeCountry}</span></> : null}
+                  {activeCountry !== "All" ? <> in <span className="font-medium text-foreground">{activeCountryLabel}</span></> : null}
                   {effectiveCategory !== "All" ? <> · <span className="font-medium text-foreground">{categoryLabel(effectiveCategory)}</span></> : null}
                 </p>
                 <div className="flex items-center gap-2">
                   <ArrowUpDown className="size-4 text-muted-foreground" />
+                  <label className="text-sm text-muted-foreground" htmlFor="package-sort">Sort by</label>
                   <select
+                    id="package-sort"
                     value={sortBy}
                     onChange={(e) => {
                       setSortBy(e.target.value);
                       setVisibleCount(PAGE_SIZE);
                     }}
-                    className="text-sm bg-card border border-border rounded-lg px-3 py-1.5 outline-none focus:border-primary"
+                    className="text-sm bg-card border border-border rounded-lg px-3 py-2 outline-none focus:border-primary"
                     aria-label="Sort packages"
                   >
                     {SORT_OPTIONS.map((opt) => (
@@ -313,76 +359,93 @@ export default function PackagesBrowser({
             {visible.map((pkg, i) => (
               <AnimatedSection key={pkg.id} delay={i * 0.05}>
                 <div className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover">
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <Image
-                      src={pkg.image}
-                      alt={pkg.name}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
-                    <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                      <Badge className="border-0 bg-background/90 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur hover:bg-background/90">
-                        {TYPE_LABEL[pkg.type] || "Safari"}
-                      </Badge>
+                  <Link prefetch={false} href={`/holiday-packages/${pkg.slug}`} className="block" aria-label={`View details for ${pkg.name}`}>
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <Image
+                        src={pkg.image}
+                        alt={pkg.name}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                      <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+                        <Badge className="border-0 bg-background/92 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur hover:bg-background/92">
+                          {TYPE_LABEL[pkg.type] || "Safari"}
+                        </Badge>
+                      </div>
+                      <div className="absolute top-3 right-3">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#06101C]/55 px-2.5 py-1 text-[10px] font-medium text-white ring-1 ring-white/15 backdrop-blur">
+                          <MapPin className="size-3 text-[#F7CE84]" />
+                          {pkg.country}
+                        </span>
+                      </div>
+                      <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3">
+                        <div className="rounded-2xl bg-[#06101C]/55 px-3 py-2 text-white ring-1 ring-white/15 backdrop-blur">
+                          <p className="text-[10px] uppercase tracking-[0.14em] text-white/70">Duration</p>
+                          <p className="text-sm font-semibold leading-tight">{pkg.duration}</p>
+                        </div>
+                      </div>
                     </div>
-                    <div className="absolute top-3 right-3">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#06101C]/55 px-2.5 py-1 text-[10px] font-medium text-white ring-1 ring-white/15 backdrop-blur">
-                        <MapPin className="size-3 text-[#F7CE84]" />
-                        {pkg.country}
-                      </span>
-                    </div>
-                    <div className="absolute bottom-3 right-3 rounded-2xl bg-[#06101C]/70 px-3 py-2 text-white ring-1 ring-white/15 backdrop-blur">
-                      <span className="text-sm font-semibold leading-none">Price on request</span>
-                    </div>
-                  </div>
+                  </Link>
 
-                  <div className="flex flex-col flex-1 p-6">
+                  <div className="flex flex-col flex-1 p-5 sm:p-6">
                     <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
                       {pkg.country} · {categoryLabel(pkg.category)}
                     </p>
-                    <h3 className="mb-3 font-display text-xl font-normal leading-snug text-foreground">
-                      {pkg.name}
+                    <h3 className="mb-2 font-display text-xl font-normal leading-snug text-foreground">
+                      <Link prefetch={false} href={`/holiday-packages/${pkg.slug}`} className="hover:text-primary transition-colors">
+                        {pkg.name}
+                      </Link>
                     </h3>
-                    <p className="text-sm text-muted-foreground line-clamp-2 mb-5 flex-1">
+                    <p className="text-sm text-muted-foreground line-clamp-2 mb-4 flex-1">
                       {stripSeasonRates(pkg.description)}
                     </p>
 
-                    <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 mb-6">
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <Clock className="size-3.5 shrink-0 text-accent" />
-                        {pkg.duration}
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <Bed className="size-3.5 shrink-0 text-accent" />
-                        <span className="line-clamp-1">{pkg.accommodation}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <Utensils className="size-3.5 shrink-0 text-accent" />
-                        {pkg.meals}
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <Car className="size-3.5 shrink-0 text-accent" />
-                        {pkg.transport}
+                    <div className="mb-5 rounded-2xl bg-muted/35 p-4">
+                      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">At a glance</p>
+                      <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                          <Clock className="size-3.5 shrink-0 text-accent" />
+                          <span>{pkg.duration}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                          <Bed className="size-3.5 shrink-0 text-accent" />
+                          <span className="line-clamp-1">{pkg.accommodation || "Comfortable stays"}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                          <Utensils className="size-3.5 shrink-0 text-accent" />
+                          <span className="line-clamp-1">{pkg.meals || "Meals as per itinerary"}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                          <Car className="size-3.5 shrink-0 text-accent" />
+                          <span className="line-clamp-1">{pkg.transport || "Transport included"}</span>
+                        </div>
                       </div>
                     </div>
 
-                    <p className="mb-4 text-sm font-medium text-foreground">Price on request</p>
+                    <p className="mb-4 text-xs text-muted-foreground">
+                      Tailored quote based on your dates, group size, and accommodation style.
+                    </p>
 
-                    <div className="flex gap-3 border-t border-border pt-2">
+                    <div className="flex gap-3 border-t border-border pt-4">
                       <Link
+                        prefetch={false}
                         href={`/holiday-packages/${pkg.slug}`}
-                        className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-medium text-foreground transition-all duration-300 hover:border-primary/40 hover:bg-primary/5"
+                        className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
                       >
-                        View Safari <ArrowRight className="size-4" />
+                        View details <ArrowRight className="size-4" />
                       </Link>
-                      <Link
-                        href={PLAN_SAFARI_ROUTE}
-                        className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
+                      <a
+                        href={whatsappPackageLink(pkg.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground transition-all duration-300 hover:border-[#25D366]/40 hover:bg-[#25D366]/5"
+                        aria-label={`Ask about ${pkg.name} on WhatsApp`}
                       >
-                        Plan This Safari
-                      </Link>
+                        <MessageCircle className="size-4 text-[#25D366]" />
+                        <span className="hidden sm:inline">WhatsApp</span>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -397,16 +460,30 @@ export default function PackagesBrowser({
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card px-8 text-sm font-semibold text-foreground transition-all duration-300 hover:border-primary/40 hover:bg-primary/5"
               >
-                Load more safaris <ArrowRight className="size-4" />
+                Show more safaris <ArrowRight className="size-4" />
               </button>
+              <p className="mt-3 text-xs text-muted-foreground">You can also ask us to recommend the best safari for your dates and budget.</p>
             </div>
           )}
 
           {filtered.length === 0 && (
-            <div className="text-center py-20">
-              <p className="text-muted-foreground text-lg">
-                No safaris found for this selection. Try a different country or category.
+            <div className="text-center py-16 px-6 rounded-[1.75rem] border border-border bg-card">
+              <p className="font-display text-2xl text-foreground mb-2">No safaris match this filter yet</p>
+              <p className="text-muted-foreground text-base mb-6 max-w-md mx-auto">
+                Try a different destination or trip style. You can also tell us what you want and we&apos;ll recommend the right safari.
               </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <button
+                  type="button"
+                  onClick={() => { setActiveCountry("All"); setActiveCategory("All"); setVisibleCount(PAGE_SIZE); }}
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground"
+                >
+                  Show all safaris
+                </button>
+                <Link prefetch={false} href={PLAN_SAFARI_ROUTE} className="inline-flex h-11 items-center justify-center rounded-full border border-border px-6 text-sm font-medium text-foreground hover:bg-muted/40">
+                  Help me choose
+                </Link>
+              </div>
             </div>
           )}
         </div>

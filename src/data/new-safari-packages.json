@@ -182,11 +182,11 @@
     ],
     "optionalActivities": [
       { "name": "Hot air balloon safari in the Maasai Mara", "price": 500, "price_text": "USD 500 per person" },
-      { "name": "Maasai village visit", "price": null, "price_text": "On request" },
-      { "name": "Boat ride and Crescent Island walk at Lake Naivasha", "price": null, "price_text": "On request" },
-      { "name": "Bicycle hire at Hell's Gate National Park", "price": null, "price_text": "On request" }
+      { "name": "Maasai village visit", "price": null },
+      { "name": "Boat ride and Crescent Island walk at Lake Naivasha", "price": null },
+      { "name": "Bicycle hire at Hell's Gate National Park", "price": null }
     ],
-    "notes": "Rates & seasons\nFrom $3,950 per person sharing. Solo travellers and single supplements are quoted on request. Festive-season dates may carry a supplement.\n\nGroup trek, private safari\nDays 1 to 4 are a group-joining Mount Kenya trek with a shared mountain crew and huts. The bush safari from Day 5 is private, with your own driver-guide and vehicle.\n\nGetting there\nMount Kenya is roughly a 3 to 4 hour drive from Nairobi. Summit conditions vary by season, so the route and timings are confirmed by your guide on arrival."
+    "notes": "Rates & seasons\nFrom $3,950 per person sharing. Solo travellers and single supplements are quoted separately. Festive-season dates may carry a supplement.\n\nGroup trek, private safari\nDays 1 to 4 are a group-joining Mount Kenya trek with a shared mountain crew and huts. The bush safari from Day 5 is private, with your own driver-guide and vehicle.\n\nGetting there\nMount Kenya is roughly a 3 to 4 hour drive from Nairobi. Summit conditions vary by season, so the route and timings are confirmed by your guide on arrival."
   },
   {
     "name": "8 Days Kenya Signature Safari",
@@ -306,10 +306,10 @@
       }
     ],
     "optionalActivities": [
-      { "name": "Hot air balloon safari in the Maasai Mara", "price": null, "price_text": "On request" },
-      { "name": "Samburu village visit", "price": null, "price_text": "On request" }
+      { "name": "Hot air balloon safari in the Maasai Mara", "price": null },
+      { "name": "Samburu village visit", "price": null }
     ],
-    "notes": "Rates & seasons\nFrom $4,350 per person sharing. Solo travellers and single supplements are quoted on request. Festive-season dates may carry a supplement.\n\nGetting there\nThe drive from Nairobi to Ol Pejeta takes about 3 to 4 hours. The transfer from Buffalo Springs to the Maasai Mara is a full driving day, so an early start is recommended.\n\nBest time to travel\nWildlife viewing is good year-round. The Great Migration is usually in the Maasai Mara between July and October."
+    "notes": "Rates & seasons\nFrom $4,350 per person sharing. Solo travellers and single supplements are quoted separately. Festive-season dates may carry a supplement.\n\nGetting there\nThe drive from Nairobi to Ol Pejeta takes about 3 to 4 hours. The transfer from Buffalo Springs to the Maasai Mara is a full driving day, so an early start is recommended.\n\nBest time to travel\nWildlife viewing is good year-round. The Great Migration is usually in the Maasai Mara between July and October."
   },
   {
     "name": "3 Days Serengeti Fly-In Safari from Zanzibar",
@@ -371,9 +371,9 @@
       }
     ],
     "optionalActivities": [
-      { "name": "Hot air balloon safari over the Serengeti", "price": null, "price_text": "On request" }
+      { "name": "Hot air balloon safari over the Serengeti", "price": null }
     ],
-    "notes": "Rates & seasons\nFrom $2,300 per person sharing. Solo travellers and single supplements are quoted on request.\n\nFlights\nLight-aircraft transfers between Zanzibar and the Serengeti are included. Luggage is limited to 15 kg per person in soft bags.\n\nBest time to travel\nGame viewing is excellent year-round. The migration is usually in the central and northern Serengeti between June and October."
+    "notes": "Rates & seasons\nFrom $2,300 per person sharing. Solo travellers and single supplements are quoted separately.\n\nFlights\nLight-aircraft transfers between Zanzibar and the Serengeti are included. Luggage is limited to 15 kg per person in soft bags.\n\nBest time to travel\nGame viewing is excellent year-round. The migration is usually in the central and northern Serengeti between June and October."
   },
   {
     "name": "10 Days Seven Wonders Luxury Safari",
@@ -501,11 +501,11 @@
       }
     ],
     "optionalActivities": [
-      { "name": "Hot air balloon safari over the Serengeti", "price": null, "price_text": "On request" },
-      { "name": "Olduvai Gorge museum visit", "price": null, "price_text": "On request" },
-      { "name": "Hadzabe cultural visit at Lake Eyasi", "price": null, "price_text": "On request" }
+      { "name": "Hot air balloon safari over the Serengeti", "price": null },
+      { "name": "Olduvai Gorge museum visit", "price": null },
+      { "name": "Hadzabe cultural visit at Lake Eyasi", "price": null }
     ],
-    "notes": "Rates & seasons\nFrom $4,950 per person sharing. Solo travellers and single supplements are quoted on request. Festive-season dates may carry a supplement.\n\nDriving distances\nThis circuit covers a lot of ground, with some long transfer days between Lake Natron, the Serengeti and the Ngorongoro highlands. Early starts are recommended.\n\nBest time to travel\nThe Serengeti and Ngorongoro are excellent year-round. The calving season in the southern plains usually falls between January and March."
+    "notes": "Rates & seasons\nFrom $4,950 per person sharing. Solo travellers and single supplements are quoted separately. Festive-season dates may carry a supplement.\n\nDriving distances\nThis circuit covers a lot of ground, with some long transfer days between Lake Natron, the Serengeti and the Ngorongoro highlands. Early starts are recommended.\n\nBest time to travel\nThe Serengeti and Ngorongoro are excellent year-round. The calving season in the southern plains usually falls between January and March."
   },
   {
     "name": "6 Days Active Safari with Empakai Crater Hike",
@@ -597,10 +597,10 @@
       }
     ],
     "optionalActivities": [
-      { "name": "Hot air balloon safari over the Serengeti", "price": null, "price_text": "On request" },
-      { "name": "Olduvai Gorge museum visit", "price": null, "price_text": "On request" }
+      { "name": "Hot air balloon safari over the Serengeti", "price": null },
+      { "name": "Olduvai Gorge museum visit", "price": null }
     ],
-    "notes": "Rates & seasons\nFrom $3,910 per person sharing. Solo travellers and single supplements are quoted on request.\n\nEmpakai hike\nA reasonable level of fitness is needed for the crater hike, which takes several hours on uneven ground. Sturdy shoes, sun protection and a light rain jacket are recommended.\n\nBest time to travel\nThe hike is possible for most of the year, though the trail can be slippery during the long rains in April and May."
+    "notes": "Rates & seasons\nFrom $3,910 per person sharing. Solo travellers and single supplements are quoted separately.\n\nEmpakai hike\nA reasonable level of fitness is needed for the crater hike, which takes several hours on uneven ground. Sturdy shoes, sun protection and a light rain jacket are recommended.\n\nBest time to travel\nThe hike is possible for most of the year, though the trail can be slippery during the long rains in April and May."
   },
   {
     "name": "5 Days Great Calving Season Safari",
@@ -683,11 +683,11 @@
       }
     ],
     "optionalActivities": [
-      { "name": "Hot air balloon safari over the Serengeti", "price": null, "price_text": "On request" },
-      { "name": "Olduvai Gorge museum visit", "price": null, "price_text": "On request" },
-      { "name": "Maasai village visit", "price": null, "price_text": "On request" }
+      { "name": "Hot air balloon safari over the Serengeti", "price": null },
+      { "name": "Olduvai Gorge museum visit", "price": null },
+      { "name": "Maasai village visit", "price": null }
     ],
-    "notes": "Rates & seasons\nFrom $2,420 per person sharing. Solo travellers and single supplements are quoted on request.\n\nCalving season\nThe calving season usually runs from January to March, when the herds gather on the southern Serengeti plains around Ndutu. Exact timing varies with the rains.\n\nGetting there\nThe drive from Arusha to Ndutu takes about 5 to 6 hours, with a picnic lunch en route."
+    "notes": "Rates & seasons\nFrom $2,420 per person sharing. Solo travellers and single supplements are quoted separately.\n\nCalving season\nThe calving season usually runs from January to March, when the herds gather on the southern Serengeti plains around Ndutu. Exact timing varies with the rains.\n\nGetting there\nThe drive from Arusha to Ndutu takes about 5 to 6 hours, with a picnic lunch en route."
   },
   {
     "name": "3 Days Materuni, Tarangire & Ngorongoro Safari",
@@ -752,9 +752,9 @@
       }
     ],
     "optionalActivities": [
-      { "name": "Maasai village visit", "price": null, "price_text": "On request" }
+      { "name": "Maasai village visit", "price": null }
     ],
-    "notes": "Rates & seasons\nFrom $1,450 per person sharing. Solo travellers and single supplements are quoted on request.\n\nLong day on day 3\nDay 3 combines the crater game drive with the return drive to Moshi, so an early start is essential. If you prefer a more relaxed pace, add an extra night near Ngorongoro.\n\nBest time to travel\nThe crater and Tarangire are excellent year-round, with the driest months from June to October particularly good for game viewing."
+    "notes": "Rates & seasons\nFrom $1,450 per person sharing. Solo travellers and single supplements are quoted separately.\n\nLong day on day 3\nDay 3 combines the crater game drive with the return drive to Moshi, so an early start is essential. If you prefer a more relaxed pace, add an extra night near Ngorongoro.\n\nBest time to travel\nThe crater and Tarangire are excellent year-round, with the driest months from June to October particularly good for game viewing."
   },
   {
     "name": "7 Days Tanzania Calving Safari",
@@ -855,10 +855,10 @@
       }
     ],
     "optionalActivities": [
-      { "name": "Hot air balloon safari over the Serengeti", "price": null, "price_text": "On request" },
-      { "name": "Olduvai Gorge museum visit", "price": null, "price_text": "On request" },
-      { "name": "Maasai village visit", "price": null, "price_text": "On request" }
+      { "name": "Hot air balloon safari over the Serengeti", "price": null },
+      { "name": "Olduvai Gorge museum visit", "price": null },
+      { "name": "Maasai village visit", "price": null }
     ],
-    "notes": "Rates & seasons\nFrom $3,250 per person sharing. Solo travellers and single supplements are quoted on request.\n\nCalving season\nThe calving season usually runs from January to March, when the herds gather on the southern Serengeti plains around Ndutu. Exact timing varies with the rains.\n\nGetting there\nThe drive from Tarangire to Ndutu takes most of the day, with a picnic lunch en route."
+    "notes": "Rates & seasons\nFrom $3,250 per person sharing. Solo travellers and single supplements are quoted separately.\n\nCalving season\nThe calving season usually runs from January to March, when the herds gather on the southern Serengeti plains around Ndutu. Exact timing varies with the rains.\n\nGetting there\nThe drive from Tarangire to Ndutu takes most of the day, with a picnic lunch en route."
   }
 ]

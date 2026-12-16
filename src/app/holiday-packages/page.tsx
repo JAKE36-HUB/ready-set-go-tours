@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import AnimatedSection from "@/components/AnimatedSection";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { getSupabase } from "@/lib/supabase";
@@ -56,12 +56,12 @@ export default async function HolidayPackagesPage({
         <div className="absolute inset-0 bg-gradient-to-b from-[#06101C]/65 via-[#06101C]/40 to-[#06101C]/80" />
         <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
           <AnimatedSection direction="none">
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#F7CE84]">Holiday Packages</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#F7CE84]">Safari Packages</span>
             <h1 className="mb-5 mt-4 font-display text-4xl font-normal leading-tight text-white sm:text-5xl lg:text-6xl">
-              Safaris worth planning a trip around
+              Find a safari you&apos;ll love
             </h1>
-            <p className="mx-auto max-w-xl text-lg text-white/70">
-              Curated safari, beach, and adventure packages — each one fully customisable to the way you travel.
+            <p className="mx-auto max-w-2xl text-lg text-white/75">
+              Browse our Kenya and Tanzania safaris, compare options easily, and ask us to tailor any trip to your dates and budget.
             </p>
           </AnimatedSection>
         </div>

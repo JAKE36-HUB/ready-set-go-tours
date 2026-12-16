@@ -80,9 +80,7 @@ export function FeaturedSafaris() {
                     {inferCountry(pkg.name, pkg.slug)}
                   </span>
                 </div>
-                <div className="absolute bottom-3 right-3 rounded-2xl bg-[#06101C]/70 px-3 py-2 text-white ring-1 ring-white/15 backdrop-blur">
-                  <span className="text-sm font-semibold leading-none">Price on request</span>
-                </div>
+
               </div>
 
               <div className="flex flex-1 flex-col p-6">

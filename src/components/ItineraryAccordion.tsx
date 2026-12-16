@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Utensils, Hotel, Compass, Sparkles, ChevronDown } from "lucide-react";
@@ -19,11 +19,12 @@ export default function ItineraryAccordion({
 
   return (
     <div>
-      <h2 className="font-display text-2xl font-medium text-foreground mb-2">
-        Day-by-Day Itinerary
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">Your trip plan</p>
+      <h2 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-2">
+        Day-by-day itinerary
       </h2>
-      <p className="text-muted-foreground mb-8">
-        Tap a day to see the full programme.
+      <p className="text-muted-foreground mb-6">
+        Here&apos;s what a typical trip looks like. Tap a day to see the details. We can adjust this plan to match your pace and interests.
       </p>
 
       <div className="space-y-3">
@@ -37,18 +38,28 @@ export default function ItineraryAccordion({
               <button
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
+                className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-muted/30"
                 aria-expanded={isOpen}
-                className="w-full flex items-center gap-3 p-4 sm:p-5 text-left hover:bg-foreground/[0.02] transition-colors"
               >
-                <span className="inline-flex items-center rounded-full bg-primary/10 text-primary px-3 py-1 text-xs font-semibold shrink-0">
-                  {d.day || `Day ${i + 1}`}
+                <span
+                  className={cn(
+                    "flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors",
+                    isOpen ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+                  )}
+                >
+                  {d.day}
                 </span>
-                <span className="font-display text-base sm:text-lg font-medium text-foreground leading-snug flex-1">
-                  {d.title}
-                </span>
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                    Day {d.day}
+                  </span>
+                  <span className="block font-medium text-foreground leading-snug">
+                    {d.title || `Day ${d.day}`}
+                  </span>
+                </div>
                 <ChevronDown
                   className={cn(
-                    "size-5 text-muted-foreground shrink-0 transition-transform duration-300",
+                    "size-5 shrink-0 text-muted-foreground transition-transform duration-200",
                     isOpen && "rotate-180"
                   )}
                 />
@@ -56,44 +67,29 @@ export default function ItineraryAccordion({
 
               <div
                 className={cn(
-                  "grid transition-all duration-300 ease-out",
-                  isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  "grid transition-[grid-template-rows] duration-200 ease-out",
+                  isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                 )}
               >
                 <div className="overflow-hidden">
-                  <div className="px-4 sm:px-5 pb-5">
+                  <div className="px-5 pb-5 pt-1 pl-[4.75rem]">
                     {d.description && (
-                      <p className="text-muted-foreground leading-relaxed text-[15px] whitespace-pre-line">
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                         {d.description}
                       </p>
                     )}
 
-                    {(d.meals || d.accommodation) && (
-                      <div className="flex flex-wrap gap-2 mt-4">
-                        {d.meals && (
-                          <span className="inline-flex items-center gap-1.5 text-xs bg-card ring-1 ring-foreground/10 text-foreground px-3 py-1.5 rounded-full">
-                            <Utensils className="size-3.5 text-primary" />
-                            {d.meals}
-                          </span>
-                        )}
-                        {d.accommodation && (
-                          <span className="inline-flex items-center gap-1.5 text-xs bg-card ring-1 ring-foreground/10 text-foreground px-3 py-1.5 rounded-full">
-                            <Hotel className="size-3.5 text-primary" />
-                            {d.accommodation}
-                          </span>
-                        )}
-                      </div>
-                    )}
-
                     {d.activities && d.activities.length > 0 && (
-                      <div className="mt-4 pt-4 border-t border-foreground/5">
+                      <div className="mb-4">
+                        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                          <Compass className="size-3.5" /> What you&apos;ll do
+                        </p>
                         <div className="flex flex-wrap gap-2">
                           {d.activities.map((a) => (
                             <span
                               key={a}
-                              className="inline-flex items-center gap-1.5 text-xs bg-card ring-1 ring-foreground/10 text-muted-foreground px-3 py-1.5 rounded-full"
+                              className="inline-flex items-center gap-1 text-xs bg-muted/60 ring-1 ring-foreground/5 text-foreground px-2.5 py-1 rounded-full"
                             >
-                              <Compass className="size-3.5 text-primary" />
                               {a}
                             </span>
                           ))}
@@ -101,19 +97,33 @@ export default function ItineraryAccordion({
                       </div>
                     )}
 
-                    {d.highlights && d.highlights.length > 0 && (
-                      <div className="mt-3">
-                        <div className="flex flex-wrap gap-1.5">
-                          {d.highlights.map((h) => (
-                            <span
-                              key={h}
-                              className="inline-flex items-center gap-1 text-[11px] text-primary/90"
-                            >
-                              <Sparkles className="size-3" />
-                              {h}
-                            </span>
+                    {(d.meals || d.accommodation) && (
+                      <div className="flex flex-wrap gap-x-5 gap-y-2 pt-3 border-t border-border text-sm text-muted-foreground">
+                        {d.meals && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <Utensils className="size-3.5 text-primary" /> Meals: {d.meals}
+                          </span>
+                        )}
+                        {d.accommodation && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <Hotel className="size-3.5 text-primary" /> Stay: {d.accommodation}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    {d.optionalActivities && d.optionalActivities.length > 0 && (
+                      <div className="mt-4 rounded-xl bg-muted/40 ring-1 ring-foreground/5 px-4 py-3">
+                        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                          <Sparkles className="size-3.5" /> Optional extras
+                        </p>
+                        <ul className="space-y-1.5">
+                          {d.optionalActivities.map((o) => (
+                            <li key={o} className="text-xs text-muted-foreground leading-relaxed">
+                              {o}
+                            </li>
                           ))}
-                        </div>
+                        </ul>
                       </div>
                     )}
                   </div>

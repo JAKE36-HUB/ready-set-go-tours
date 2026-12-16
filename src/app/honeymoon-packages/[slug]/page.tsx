@@ -166,7 +166,7 @@ export default async function HoneymoonDetailPage({
       <section className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="text-2xl font-bold text-foreground">Price on request</span>
+            <span className="text-lg font-semibold text-foreground">Tailored to your dates</span>
           </div>
           <div className="flex items-center gap-3">
             <a

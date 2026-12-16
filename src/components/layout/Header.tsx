@@ -5,7 +5,7 @@ import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Compass, Menu, Search, Phone, Moon, Sun, ChevronDown, X, MessageCircle } from "lucide-react"
+import { Compass, Menu, Search, Phone, Moon, Sun, ChevronDown, X, MessageCircle, ArrowRight, HeartHandshake } from "lucide-react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
@@ -171,12 +171,12 @@ export function Header() {
                 >
                   {hasChildren ? (
                     <>
-                      <button
-                        onClick={() => openDropdown(item.href)}
-                        aria-expanded={activeDropdown === item.href}
-                        aria-haspopup="true"
+                      {/* The label itself navigates (e.g. Safaris -> all safaris);
+                          the chevron only opens the helper menu. This stops the
+                          common confusion where clicking "Safaris" does nothing. */}
+                      <div
                         className={cn(
-                          "nav-underline flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
+                          "nav-underline flex items-center rounded-full transition-all duration-200",
                           isActive
                             ? transparent
                               ? "bg-white text-primary"
@@ -186,73 +186,130 @@ export function Header() {
                               : "text-foreground/70 hover:bg-primary/10 hover:text-foreground"
                         )}
                       >
-                        {item.label}
-                        <ChevronDown
-                          className={cn(
-                            "w-3.5 h-3.5 transition-transform duration-200",
-                            activeDropdown === item.href && "rotate-180"
-                          )}
-                        />
-                      </button>
+                        <Link
+                          href={item.href}
+                          prefetch={false}
+                          onClick={() => setActiveDropdown(null)}
+                          className="rounded-full py-2 pl-3.5 pr-1 text-[13px] font-medium"
+                          aria-current={isActive ? "page" : undefined}
+                        >
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            activeDropdown === item.href
+                              ? setActiveDropdown(null)
+                              : openDropdown(item.href)
+                          }
+                          aria-expanded={activeDropdown === item.href}
+                          aria-haspopup="true"
+                          aria-label={`${item.label} menu — show options`}
+                          className="cursor-pointer rounded-full py-2 pl-1 pr-2.5"
+                        >
+                          <ChevronDown
+                            className={cn(
+                              "w-3.5 h-3.5 transition-transform duration-200",
+                              activeDropdown === item.href && "rotate-180"
+                            )}
+                          />
+                        </button>
+                      </div>
                       {activeDropdown === item.href && (
                         item.groups ? (
-                          <div className="dropdown-in absolute top-full left-0 pt-2">
-                            <div className="w-[680px] max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-card p-4 shadow-card">
+                          <div className="dropdown-in absolute left-0 top-full pt-3 xl:left-1/2 xl:-translate-x-1/2">
+                            <div className="w-[720px] max-w-[calc(100vw-2rem)] rounded-3xl border border-border bg-card p-5 shadow-card">
+                              <p className="mb-4 flex items-start gap-2 rounded-2xl bg-primary/[0.06] px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+                                <HeartHandshake className="mt-0.5 size-4 shrink-0 text-primary" />
+                                <span>
+                                  <span className="font-medium text-foreground">New to safaris?</span>{" "}
+                                  Start with a destination, then choose how you like to travel.
+                                  You can change both on the next page — or tap{" "}
+                                  <span className="font-medium text-foreground">All safaris</span> to browse everything.
+                                </span>
+                              </p>
                               <div className="grid grid-cols-3 gap-5">
                                 {item.groups.map((group) => (
                                   <div key={group.label}>
-                                    <Link
-                                      href={group.href}
-                                      onClick={() => handleNavClick(group.href)}
-                                      className={cn(
-                                        "mb-2 block rounded-lg px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors",
-                                        isNavLinkActive(group.href)
-                                          ? "bg-accent/15 text-accent"
-                                          : "text-accent hover:bg-accent/10"
-                                      )}
-                                    >
-                                      {group.label}
-                                    </Link>
-                                    <div className="space-y-0.5">
+                                    <p className="px-2 text-sm font-semibold text-foreground">{group.label}</p>
+                                    {group.helper ? (
+                                      <p className="px-2 pb-1 pt-0.5 text-xs leading-relaxed text-muted-foreground">{group.helper}</p>
+                                    ) : null}
+                                    <div className="mt-1 space-y-1">
                                       {group.children.map((child) => (
                                         <Link
-                                          key={child.href}
+                                          key={`${child.href}-${child.label}`}
                                           href={child.href}
+                                          prefetch={false}
                                           onClick={() => handleNavClick(child.href)}
                                           className={cn(
-                                            "block rounded-lg px-2.5 py-2.5 text-sm font-medium transition-all duration-150",
+                                            "group block rounded-xl px-3 py-2.5 transition-all duration-150",
                                             isNavLinkActive(child.href)
                                               ? "bg-primary/10 text-primary"
-                                              : "text-foreground/75 hover:bg-muted hover:text-foreground"
+                                              : "text-foreground hover:bg-primary/[0.06]"
                                           )}
                                         >
-                                          {child.label}
+                                          <span className="flex items-center justify-between gap-2 text-sm font-medium">
+                                            {child.label}
+                                            <ArrowRight className="size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+                                          </span>
+                                          {child.description ? (
+                                            <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                                              {child.description}
+                                            </span>
+                                          ) : null}
                                         </Link>
                                       ))}
                                     </div>
                                   </div>
                                 ))}
                               </div>
+                              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/50 px-4 py-3 text-sm">
+                                <span className="text-muted-foreground">Still deciding? We&apos;ll help you pick.</span>
+                                <span className="flex flex-wrap items-center gap-2">
+                                  <Link
+                                    href="/holiday-packages"
+                                    prefetch={false}
+                                    onClick={() => handleNavClick("/holiday-packages")}
+                                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground transition hover:border-primary/40 hover:text-primary"
+                                  >
+                                    Browse all safaris
+                                  </Link>
+                                  <Link
+                                    href={PLAN_SAFARI_ROUTE}
+                                    prefetch={false}
+                                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90"
+                                  >
+                                    Help me choose <ArrowRight className="size-3.5" />
+                                  </Link>
+                                </span>
+                              </div>
                             </div>
                           </div>
                         ) : (
                           <div className="dropdown-in absolute top-full left-0 pt-2">
-                            <div className="w-60 rounded-2xl border border-border bg-card shadow-card overflow-hidden">
+                            <div className="w-72 rounded-2xl border border-border bg-card shadow-card overflow-hidden">
                               <div className="p-1.5">
                                 {item.children!.map((child) => {
-                                  const isChildActive = pathname === child.href
+                                  const isChildActive = isNavLinkActive(child.href) || pathname === child.href.split("?")[0]
                                   return (
                                     <Link
-                                      key={child.href}
+                                      key={`${child.href}-${child.label}`}
                                       href={child.href}
+                                      prefetch={false}
                                       className={cn(
-                                        "flex items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-150",
+                                        "block rounded-xl px-3 py-3 transition-all duration-150",
                                         isChildActive
                                           ? "bg-primary/10 text-primary"
                                           : "text-foreground/75 hover:bg-muted hover:text-foreground"
                                       )}
                                     >
-                                      {child.label}
+                                      <span className="text-sm font-medium">{child.label}</span>
+                                      {"description" in child && child.description ? (
+                                        <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                                          {child.description}
+                                        </span>
+                                      ) : null}
                                     </Link>
                                   )
                                 })}
@@ -265,6 +322,8 @@ export function Header() {
                   ) : (
                     <Link
                       href={item.href}
+                      prefetch={false}
+                      aria-current={isActive ? "page" : undefined}
                       className={cn(
                         "nav-underline rounded-full px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
                         isActive
@@ -377,8 +436,12 @@ function MobileNavContent({
   isNavLinkActive: (href: string) => boolean
   onNavClick: (href: string) => void
 }) {
-  const [expandedItems, setExpandedItems] = useState<string[]>([])
   const pathname = usePathname()
+  // Open the Safaris section automatically when the visitor is already
+  // browsing safaris, so they don't have to hunt for the filters again.
+  const [expandedItems, setExpandedItems] = useState<string[]>(() =>
+    pathname.startsWith("/holiday-packages") ? ["/holiday-packages"] : []
+  )
 
   const toggleExpanded = (href: string) => {
     setExpandedItems((prev) =>
@@ -408,18 +471,23 @@ function MobileNavContent({
         </SheetClose>
       </div>
 
-      <div className="px-4 pt-4">
+      <div className="px-4 pt-4 space-y-3">
         <button
           type="button"
           onClick={onSearch}
-          className="flex w-full items-center gap-3 rounded-xl border border-border bg-muted/50 px-3.5 py-3 text-left text-sm text-muted-foreground transition-colors hover:border-primary/30 hover:bg-muted hover:text-foreground"
+          className="flex min-h-12 w-full items-center gap-3 rounded-2xl border border-border bg-muted/50 px-4 text-left text-sm text-muted-foreground transition-colors hover:border-primary/30 hover:bg-muted hover:text-foreground"
         >
           <Search className="size-4 shrink-0" />
-          <span className="flex-1">Search safaris, destinations, guides…</span>
-          <kbd className="hidden rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] sm:inline-block">
-            Ctrl K
-          </kbd>
+          <span className="flex-1">Search safaris, destinations &amp; guides…</span>
         </button>
+        <p className="flex items-start gap-2 rounded-2xl bg-primary/[0.06] px-3.5 py-3 text-[13px] leading-relaxed text-muted-foreground">
+          <HeartHandshake className="mt-0.5 size-4 shrink-0 text-primary" />
+          <span>
+            <span className="font-medium text-foreground">Not sure where to start?</span>{" "}
+            Tap <span className="font-medium text-foreground">Safaris</span> to browse everything,
+            or use <span className="font-medium text-foreground">Plan My Safari</span> below and we&apos;ll recommend one.
+          </span>
+        </p>
       </div>
 
       <nav className="flex-1 overflow-y-auto p-4 space-y-1">
@@ -432,61 +500,76 @@ function MobileNavContent({
             <div key={item.href}>
               {hasChildren ? (
                 <>
-                  <button
-                    onClick={() => toggleExpanded(item.href)}
+                  {/* Label navigates; chevron expands. Big 52px+ tap targets. */}
+                  <div
                     className={cn(
-                      "flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition-all duration-150",
-                      isActive
-                        ? "bg-primary/10 text-primary"
-                        : "text-foreground/75 hover:bg-muted hover:text-foreground"
+                      "flex items-stretch rounded-2xl transition-colors",
+                      isActive ? "bg-primary/10" : "hover:bg-muted"
                     )}
                   >
-                    {item.label}
-                    <ChevronDown
+                    <Link
+                      href={item.href}
+                      prefetch={false}
+                      onClick={onClose}
+                      aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "w-4 h-4 transition-transform duration-200",
-                        isExpanded && "rotate-180"
+                        "flex min-h-[52px] flex-1 items-center px-4 text-[15px] font-medium",
+                        isActive ? "text-primary" : "text-foreground"
                       )}
-                    />
-                  </button>
+                    >
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => toggleExpanded(item.href)}
+                      aria-expanded={isExpanded}
+                      aria-label={isExpanded ? `Hide ${item.label} options` : `Show ${item.label} options`}
+                      className="flex min-h-[52px] w-12 cursor-pointer items-center justify-center text-muted-foreground"
+                    >
+                      <ChevronDown
+                        className={cn(
+                          "w-5 h-5 transition-transform duration-200",
+                          isExpanded && "rotate-180"
+                        )}
+                      />
+                    </button>
+                  </div>
                   {isExpanded && (
                     <div className="dropdown-in overflow-hidden">
-                      <div className="ml-3 mt-1 space-y-3 border-l-2 border-primary/20 pl-3">
+                      <div className="mt-2 space-y-4 px-1 pb-2">
                         {item.groups
                           ? item.groups.map((group) => (
                               <div key={group.label}>
-                                <Link
-                                  href={group.href}
-                                  onClick={() => {
-                                    onNavClick(group.href)
-                                    onClose()
-                                  }}
-                                  className={cn(
-                                    "mb-1 block rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors",
-                                    isNavLinkActive(group.href)
-                                      ? "bg-accent/15 text-accent"
-                                      : "text-accent"
-                                  )}
-                                >
-                                  {group.label}
-                                </Link>
-                                <div className="space-y-0.5">
+                                <p className="px-2 text-sm font-semibold text-foreground">{group.label}</p>
+                                {group.helper ? (
+                                  <p className="px-2 pb-1.5 pt-0.5 text-xs leading-relaxed text-muted-foreground">{group.helper}</p>
+                                ) : null}
+                                <div className="space-y-1.5">
                                   {group.children.map((child) => (
                                     <Link
-                                      key={child.href}
+                                      key={`${child.href}-${child.label}`}
                                       href={child.href}
+                                      prefetch={false}
                                       onClick={() => {
                                         onNavClick(child.href)
                                         onClose()
                                       }}
                                       className={cn(
-                                        "block rounded-xl px-3 py-2 text-sm transition-all duration-150",
+                                        "flex min-h-[52px] items-center justify-between gap-3 rounded-2xl border px-4 py-3 transition-colors",
                                         isNavLinkActive(child.href)
-                                          ? "bg-primary/10 font-medium text-primary"
-                                          : "text-foreground/65 hover:bg-muted hover:text-foreground"
+                                          ? "border-primary/30 bg-primary/10 text-primary"
+                                          : "border-border bg-card text-foreground hover:border-primary/30 hover:bg-primary/[0.04]"
                                       )}
                                     >
-                                      {child.label}
+                                      <span>
+                                        <span className="block text-sm font-medium leading-snug">{child.label}</span>
+                                        {child.description ? (
+                                          <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                                            {child.description}
+                                          </span>
+                                        ) : null}
+                                      </span>
+                                      <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
                                     </Link>
                                   ))}
                                 </div>
@@ -494,17 +577,26 @@ function MobileNavContent({
                             ))
                           : item.children!.map((child) => (
                               <Link
-                                key={child.href}
+                                key={`${child.href}-${child.label}`}
                                 href={child.href}
+                                prefetch={false}
                                 onClick={onClose}
                                 className={cn(
-                                  "block rounded-xl px-3 py-2.5 text-sm transition-all duration-150",
-                                  pathname === child.href
-                                    ? "bg-primary/10 font-medium text-primary"
-                                    : "text-foreground/65 hover:bg-muted hover:text-foreground"
+                                  "flex min-h-[52px] items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors",
+                                  pathname === child.href.split("?")[0]
+                                    ? "border-primary/30 bg-primary/10 font-medium text-primary"
+                                    : "border-border bg-card text-foreground/75 hover:border-primary/30 hover:text-foreground"
                                 )}
                               >
-                                {child.label}
+                                <span>
+                                  <span className="block font-medium leading-snug">{child.label}</span>
+                                  {"description" in child && child.description ? (
+                                    <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                                      {child.description}
+                                    </span>
+                                  ) : null}
+                                </span>
+                                <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
                               </Link>
                             ))}
                       </div>
@@ -514,9 +606,11 @@ function MobileNavContent({
               ) : (
                 <Link
                   href={item.href}
+                  prefetch={false}
                   onClick={onClose}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-150",
+                    "flex min-h-[52px] items-center rounded-2xl px-4 text-[15px] font-medium transition-all duration-150",
                     isActive
                       ? "bg-primary/10 text-primary"
                       : "text-foreground/75 hover:bg-muted hover:text-foreground"

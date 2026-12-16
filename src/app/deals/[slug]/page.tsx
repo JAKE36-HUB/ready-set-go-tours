@@ -191,7 +191,7 @@ export default async function DealDetailPage({
       <section className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3">
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-foreground">Price on request</span>
+            <span className="text-lg font-semibold text-foreground">Tailored to your dates</span>
             <span className="inline-flex items-center rounded-full bg-[#6FBF8B]/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#2F7D52]">Special offer</span>
           </div>
           <div className="flex items-center gap-3">
@@ -385,7 +385,7 @@ export default async function DealDetailPage({
                     </div>
                     <div className="p-5">
                       <div className="mb-2">
-                        <span className="text-xl font-semibold text-foreground">Price on request</span>
+                        <span className="text-sm font-medium text-foreground">Get a quote</span>
                       </div>
                                             <p className="text-xs text-muted-foreground line-clamp-2">{related.description}</p>
                     </div>

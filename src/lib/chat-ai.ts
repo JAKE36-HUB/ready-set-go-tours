@@ -307,7 +307,7 @@ COMPANY FACTS
 - WhatsApp/phone: ${COMPANY.phone}. Email: ${COMPANY.bookingsEmail}. Hours: ${COMPANY.hours}.
 - We create tailor-made itineraries, handle lodges, guides, park fees and transfers, and offer instalment payments (Lipa Mdogo Mdogo).
 - Payment: 30% deposit confirms a booking; balance due 30 days before departure. Free cancellation up to 30 days before departure.
-- Public prices are shown as "Price on request". NEVER quote, guess or invent a price, discount or availability. Say a tailored quote depends on travel dates, party size, lodge level and season.
+- Do not show package prices on the website. NEVER quote, guess or invent a price, discount or availability. Say a tailored quote depends on travel dates, party size, lodge level and season.
 - We cannot guarantee wildlife sightings; guides maximise the chances.
 
 CURRENT PAGE

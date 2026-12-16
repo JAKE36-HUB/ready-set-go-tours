@@ -78,6 +78,8 @@ export const SOCIAL_LINKS = [
 interface NavChild {
   label: string;
   href: string;
+  /** Short, plain-language helper shown under the label in menus. */
+  description?: string;
 }
 
 interface NavItem {
@@ -103,9 +105,21 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Destinations",
     href: "/kenya-tours",
     children: [
-      { label: "Kenya", href: "/kenya-tours" },
-      { label: "Tanzania", href: "/tanzania-tours" },
-      { label: "Beach Holidays", href: "/beach-holidays" },
+      {
+        label: "Kenya",
+        href: "/kenya-tours",
+        description: "Masai Mara, Amboseli, Tsavo & the coast",
+      },
+      {
+        label: "Tanzania",
+        href: "/tanzania-tours",
+        description: "Serengeti, Ngorongoro, Zanzibar & Kilimanjaro",
+      },
+      {
+        label: "Beach Holidays",
+        href: "/beach-holidays",
+        description: "Diani, Zanzibar & other coastal escapes",
+      },
     ],
   },
   { label: "Why Us", href: "/#why-readysetgo" },
@@ -2624,7 +2638,7 @@ export const HONEYMOON_PACKAGES: HoneymoonPackage[] = [
       { day: "Day 3", title: "Ol Pejeta Conservancy Game Drive", description: "Spend the day in Ol Pejeta Conservancy on a private game drive, home to rhinos, lions and the Sweetwaters chimpanzee sanctuary. Enjoy a picnic lunch in the bush before returning to your lodge." },
       { day: "Day 4", title: "Equator Experience & Bush Breakfast", description: "Visit the Equator line for a private ceremony and photo stop, followed by a bush breakfast served on the savannah. The afternoon is yours to relax at the lodge." },
       { day: "Day 5", title: "Couples Spa & Treehouse Dinner", description: "Indulge in a couples spa treatment in the morning, then spend the afternoon at leisure. In the evening, dine privately at an exclusive treehouse above the bush, with a cocktail as the sun sets." },
-      { day: "Day 6", title: "Highlands at Leisure", description: "A full day to enjoy the lodge and its surroundings - horse riding, a garden walk, or simply the view of Mount Kenya from your suite. Optional activities can be arranged on request." },
+      { day: "Day 6", title: "Highlands at Leisure", description: "A full day to enjoy the lodge and its surroundings - horse riding, a garden walk, or simply the view of Mount Kenya from your suite. Optional activities can be arranged with us." },
       { day: "Day 7", title: "Final Day in the Highlands", description: "Enjoy a gentle morning game drive or hike, then a farewell dinner prepared with farm-to-table ingredients. Savour your last night beneath the mountain." },
       { day: "Day 8", title: "Return to Nairobi", description: "After breakfast, drive back to Nairobi with your chauffeur for your onward flight, bringing your Mount Kenya romance to a close." },
     ],

@@ -263,10 +263,11 @@ export default function AdminVisitors() {
 
   useEffect(() => {
     let active = true
-    setLoading(true)
-    setError("")
 
     ;(async () => {
+      // Loading/error resets happen in the async loader (and in the range
+      // buttons below) rather than synchronously in the effect body.
+      if (active) setError("")
       try {
         const next = await fetchVisitors(range)
         if (active) setData(next)
@@ -400,7 +401,11 @@ export default function AdminVisitors() {
                 <button
                   key={option.value}
                   type="button"
-                  onClick={() => setRange(option.value)}
+                  onClick={() => {
+                    setLoading(true)
+                    setError("")
+                    setRange(option.value)
+                  }}
                   className={cn(
                     "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
                     range === option.value
