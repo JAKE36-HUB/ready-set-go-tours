@@ -240,12 +240,12 @@ export function Header() {
                       {activeDropdown === item.href && (
                         item.groups ? (
                           <div className="fixed left-1/2 top-[4.5rem] z-50 w-[calc(100vw-2rem)] max-w-[780px] -translate-x-1/2 pt-3 sm:top-20">
-                            <div className="dropdown-in overflow-hidden rounded-[1.75rem] border border-border/70 bg-card shadow-[0_30px_80px_-28px_rgba(11,42,74,0.55)] ring-1 ring-black/[0.03]">
+                            <div className="dropdown-in max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-[1.75rem] border border-border/70 bg-card shadow-[0_30px_80px_-28px_rgba(11,42,74,0.55)] ring-1 ring-black/[0.03]">
                               <div
                                 aria-hidden="true"
                                 className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary"
                               />
-                              <p className="flex items-start gap-3 border-b border-border/60 bg-gradient-to-br from-primary/[0.08] via-accent/[0.07] to-transparent px-6 py-4 text-sm leading-relaxed text-muted-foreground">
+                              <p className="flex items-start gap-3 border-b border-border/60 bg-gradient-to-br from-primary/[0.08] via-accent/[0.07] to-transparent px-5 py-3.5 text-sm leading-relaxed text-muted-foreground">
                                 <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B2A4A] to-[#1E5284] text-white shadow-[0_8px_18px_-8px_rgba(11,42,74,0.7)]">
                                   <HeartHandshake className="size-4" />
                                 </span>
@@ -256,7 +256,7 @@ export function Header() {
                                   <span className="font-medium text-foreground">All safaris</span> to browse everything.
                                 </span>
                               </p>
-                              <div className="grid grid-cols-3 gap-5 p-5 sm:gap-6 sm:p-6">
+                              <div className="grid grid-cols-3 gap-4 p-4 sm:gap-5 sm:p-5">
                                 {item.groups.map((group, groupIndex) => (
                                   <div key={group.label} className="min-w-0">
                                     <p className="flex items-center gap-2 px-2 text-sm font-semibold text-foreground">
@@ -274,7 +274,7 @@ export function Header() {
                                     {group.helper ? (
                                       <p className="px-2 pb-1.5 pt-1 text-xs leading-relaxed text-muted-foreground">{group.helper}</p>
                                     ) : null}
-                                    <div className="mt-1 space-y-1.5">
+                                    <div className="mt-1 space-y-1">
                                       {group.children.map((child) => (
                                         <Link
                                           key={`${child.href}-${child.label}`}
@@ -282,7 +282,7 @@ export function Header() {
                                           prefetch={false}
                                           onClick={() => handleNavClick(child.href)}
                                           className={cn(
-                                            "group/item relative flex items-start justify-between gap-2 rounded-2xl border px-3 py-2.5 transition-all duration-200",
+                                            "group/item relative flex items-start justify-between gap-2 rounded-2xl border px-3 py-2 transition-all duration-200",
                                             isNavLinkActive(child.href)
                                               ? "border-primary/25 bg-gradient-to-r from-primary/[0.12] to-accent/[0.09] text-primary shadow-[0_8px_20px_-14px_rgba(11,42,74,0.5)]"
                                               : "border-transparent text-foreground hover:translate-x-0.5 hover:border-primary/15 hover:bg-primary/[0.05]"
@@ -315,7 +315,7 @@ export function Header() {
                                   </div>
                                 ))}
                               </div>
-                              <div className="mx-5 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-gradient-to-r from-muted/70 via-muted/40 to-accent/[0.08] px-4 py-3 text-sm">
+                              <div className="mx-4 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-gradient-to-r from-muted/70 via-muted/40 to-accent/[0.08] px-3.5 py-2.5 text-sm">
                                 <span className="flex items-center gap-2 text-muted-foreground">
                                   <Sparkles className="size-3.5 shrink-0 text-accent" />
                                   Still deciding? We&apos;ll help you pick.
