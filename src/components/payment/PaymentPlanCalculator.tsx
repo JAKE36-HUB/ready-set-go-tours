@@ -8,6 +8,7 @@ import { whatsappLink } from "@/lib/constants";
 
 const MIN_BUDGET = 500;
 const MAX_BUDGET = 20_000;
+const DEFAULT_BUDGET = 3_500;
 const PRESETS = [2_000, 3_500, 5_000, 7_500];
 
 const usd = new Intl.NumberFormat("en-US", {
@@ -17,18 +18,57 @@ const usd = new Intl.NumberFormat("en-US", {
 });
 
 const money = (value: number) => usd.format(Math.round(value));
+const clampBudget = (value: number) =>
+  Math.max(MIN_BUDGET, Math.min(MAX_BUDGET, Math.round(value)));
 
 export function PaymentPlanCalculator() {
-  const [budget, setBudget] = useState(3_500);
+  // Keep the numeric budget and the text shown in the field separate so the
+  // field can be cleared while typing (no forced "0" to delete first) and so
+  // out-of-range values do not silently disagree with the estimate.
+  const [budget, setBudget] = useState(DEFAULT_BUDGET);
+  const [budgetInput, setBudgetInput] = useState(String(DEFAULT_BUDGET));
   const [months, setMonths] = useState<number>(6);
 
   const plan = useMemo(() => {
-    const total = Math.max(MIN_BUDGET, Math.min(MAX_BUDGET, budget || MIN_BUDGET));
+    const total = clampBudget(budget || MIN_BUDGET);
     const deposit = Math.round(total * PAYMENT_PLAN_DEPOSIT_RATE);
     const balance = Math.max(0, total - deposit);
     const monthly = Math.ceil(balance / months);
     return { total, deposit, balance, monthly };
   }, [budget, months]);
+
+  const numericInput = budgetInput === "" ? null : Number(budgetInput);
+  const budgetInvalid =
+    numericInput !== null && (numericInput < MIN_BUDGET || numericInput > MAX_BUDGET);
+  const budgetHelp =
+    numericInput === null
+      ? `Enter a budget between ${money(MIN_BUDGET)} and ${money(MAX_BUDGET)}, or use the slider.`
+      : numericInput < MIN_BUDGET
+        ? `Minimum package budget is ${money(MIN_BUDGET)}.`
+        : numericInput > MAX_BUDGET
+          ? `Maximum package budget is ${money(MAX_BUDGET)}.`
+          : `Between ${money(MIN_BUDGET)} and ${money(MAX_BUDGET)} per person.`;
+
+  const handleBudgetInput = (raw: string) => {
+    // Digits only, no leading zeroes, capped to the maximum's digit length.
+    const digits = raw.replace(/[^\d]/g, "").replace(/^0+(?=\d)/, "").slice(0, 6);
+    setBudgetInput(digits);
+    if (!digits) return;
+    const value = Number(digits);
+    if (value >= MIN_BUDGET && value <= MAX_BUDGET) setBudget(value);
+  };
+
+  const commitBudgetInput = () => {
+    const parsed = budgetInput === "" ? NaN : Number(budgetInput);
+    const next = Number.isFinite(parsed) && parsed > 0 ? clampBudget(parsed) : budget;
+    setBudget(next);
+    setBudgetInput(String(next));
+  };
+
+  const selectBudget = (value: number) => {
+    setBudget(value);
+    setBudgetInput(String(value));
+  };
 
   const message =
     `Hello Ready Set Go Safaris, I'd like a Lipa Mdogo Mdogo plan for a package budget of about ` +
@@ -58,25 +98,40 @@ export function PaymentPlanCalculator() {
             </span>
             <input
               id="safari-budget"
-              type="number"
-              min={MIN_BUDGET}
-              max={MAX_BUDGET}
-              step={100}
-              value={budget}
-              onChange={(event) => setBudget(Number(event.target.value) || 0)}
-              onBlur={() =>
-                setBudget((value) => Math.max(MIN_BUDGET, Math.min(MAX_BUDGET, value || MIN_BUDGET)))
-              }
-              className="h-12 w-full rounded-xl border border-input bg-background pl-8 pr-4 text-base font-semibold text-foreground outline-none transition-colors focus:border-accent focus:ring-3 focus:ring-accent/20"
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              value={budgetInput}
+              onChange={(event) => handleBudgetInput(event.target.value)}
+              onBlur={commitBudgetInput}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") event.currentTarget.blur();
+              }}
+              placeholder={String(DEFAULT_BUDGET)}
+              aria-invalid={budgetInvalid || undefined}
+              aria-describedby="safari-budget-help"
+              className={`h-12 w-full rounded-xl border bg-background pl-8 pr-4 text-base font-semibold text-foreground outline-none transition-colors focus:ring-3 focus:ring-accent/20 ${
+                budgetInvalid
+                  ? "border-destructive focus:border-destructive"
+                  : "border-input focus:border-accent"
+              }`}
             />
           </div>
+          <p
+            id="safari-budget-help"
+            className={`mt-2 text-xs ${
+              budgetInvalid ? "text-destructive" : "text-muted-foreground"
+            }`}
+          >
+            {budgetHelp}
+          </p>
           <input
             type="range"
             min={MIN_BUDGET}
             max={MAX_BUDGET}
             step={100}
             value={plan.total}
-            onChange={(event) => setBudget(Number(event.target.value))}
+            onChange={(event) => selectBudget(Number(event.target.value))}
             aria-label="Package budget"
             className="mt-4 w-full accent-[#F5A623]"
           />
@@ -113,7 +168,7 @@ export function PaymentPlanCalculator() {
               <button
                 key={preset}
                 type="button"
-                onClick={() => setBudget(preset)}
+                onClick={() => selectBudget(preset)}
                 className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                   plan.total === preset
                     ? "border-primary/30 bg-primary/10 text-primary"
