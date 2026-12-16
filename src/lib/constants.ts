@@ -94,8 +94,8 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/holiday-packages",
     children: [
       { label: "All Safaris", href: "/holiday-packages" },
+      { label: "Private Safaris", href: "/holiday-packages?type=safari" },
       { label: "Group Safaris", href: "/holiday-packages?type=group" },
-      { label: "Luxury Safaris", href: "/holiday-packages?type=luxury" },
       { label: "Mountain Treks", href: "/mountain-trekking" },
       { label: "Deals", href: "/deals" },
     ],

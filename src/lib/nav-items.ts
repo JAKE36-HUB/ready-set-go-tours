@@ -75,11 +75,6 @@ const SAFARIS_GROUPS: NavGroup[] = [
         description: "Travel with other guests — friendly and great value",
       },
       {
-        label: "Luxury safaris",
-        href: "/holiday-packages?type=luxury",
-        description: "Premium lodges, extra comfort & personal service",
-      },
-      {
         label: "Mountain treks",
         href: "/holiday-packages?type=mountain",
         description: "Kilimanjaro & Mount Kenya climbs with expert guides",
@@ -126,7 +121,6 @@ const SAFARIS_ITEM: NavItem = {
     { label: "Kenya & Tanzania", href: "/holiday-packages?country=kenya-tanzania" },
     { label: "Private Safaris", href: "/holiday-packages?type=safari" },
     { label: "Group Safaris", href: "/holiday-packages?type=group" },
-    { label: "Luxury Safaris", href: "/holiday-packages?type=luxury" },
     { label: "Mountain Treks", href: "/holiday-packages?type=mountain" },
     { label: "Beach Holidays", href: "/holiday-packages?type=beach" },
     { label: "Deals", href: "/deals" },

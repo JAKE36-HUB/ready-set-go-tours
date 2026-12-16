@@ -26,7 +26,7 @@ const footerColumns = [
       { label: "Tanzania safaris", href: "/holiday-packages?country=tanzania" },
       { label: "Kenya & Tanzania", href: "/holiday-packages?country=kenya-tanzania" },
       { label: "Group safaris", href: "/holiday-packages?type=group" },
-      { label: "Luxury safaris", href: "/holiday-packages?type=luxury" },
+      { label: "Private safaris", href: "/holiday-packages?type=safari" },
       { label: "Honeymoon packages", href: "/honeymoon-packages" },
       { label: "Safari deals", href: "/deals" },
     ],

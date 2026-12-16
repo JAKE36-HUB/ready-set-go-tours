@@ -24,7 +24,6 @@ const PAGE_SIZE = 12;
 const TYPE_LABEL: Record<string, string> = {
   safari: "Safari",
   group: "Group Safari",
-  luxury: "Luxury Safari",
   mountain: "Mountain Trek",
   beach: "Beach",
   cultural: "Cultural",
@@ -86,15 +85,26 @@ function inferCountry(pkg: Pick<PackageCard, "name" | "slug" | "description">): 
   return "Kenya";
 }
 
+// Luxury packages are shown inside the Private safaris category (there is no
+// separate Luxury filter or menu item).
+function toCategory(value: string): string {
+  const v = value.toLowerCase().trim();
+  return v === "luxury" ? "safari" : v;
+}
+
+function normalizeCategory(value?: string | null): string {
+  if (!value) return "All";
+  return toCategory(value);
+}
+
 function categoryLabel(type: string): string {
-  const t = type.toLowerCase();
+  const t = toCategory(type);
   if (t === "group") return "Group joining safaris";
-  if (t === "luxury") return "Luxury safaris";
   if (t === "safari") return "Private safaris";
   if (t === "mountain") return "Mountain treks";
   if (t === "beach") return "Beach holidays";
   if (t === "cultural") return "Cultural tours";
-  return TYPE_LABEL[type.toLowerCase()] || "Safaris";
+  return TYPE_LABEL[t] || "Safaris";
 }
 
 function normalizeCountry(value?: string): "All" | Country {
@@ -146,10 +156,7 @@ export default function PackagesBrowser({
   initialCountry?: string;
 }) {
   const [activeCountry, setActiveCountry] = useState<"All" | Country>(normalizeCountry(initialCountry));
-  const [activeCategory, setActiveCategory] = useState<string>(() => {
-    if (!initialType) return "All";
-    return initialType.toLowerCase();
-  });
+  const [activeCategory, setActiveCategory] = useState<string>(() => normalizeCategory(initialType));
   const [sortBy, setSortBy] = useState<string>("recommended");
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
@@ -165,7 +172,7 @@ export default function PackagesBrowser({
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     setActiveCountry(normalizeCountry(urlCountry ?? undefined));
-    setActiveCategory(urlType ? urlType.toLowerCase() : "All");
+    setActiveCategory(normalizeCategory(urlType));
     setVisibleCount(PAGE_SIZE);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [urlCountry, urlType]);
@@ -178,7 +185,7 @@ export default function PackagesBrowser({
     if (countryParam) params.set("country", countryParam);
     else params.delete("country");
 
-    if (category && category !== "All") params.set("type", category.toLowerCase());
+    if (category && category !== "All") params.set("type", toCategory(category));
     else params.delete("type");
 
     const query = params.toString();
@@ -195,7 +202,7 @@ export default function PackagesBrowser({
         return {
           ...p,
           country,
-          category: p.type.toLowerCase(),
+          category: toCategory(p.type),
           season: parseSeasonPricing({
             notes: p.notes,
             description: p.description,
@@ -219,7 +226,7 @@ export default function PackagesBrowser({
 
   const categoryOptions = useMemo(() => {
     const types = Array.from(new Set(visibleByCountry.map((p) => p.category)));
-    const order = ["group", "safari", "luxury", "mountain", "beach", "cultural"];
+    const order = ["group", "safari", "mountain", "beach", "cultural"];
     types.sort((a, b) => {
       const ia = order.indexOf(a);
       const ib = order.indexOf(b);
@@ -416,7 +423,7 @@ export default function PackagesBrowser({
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                       <div className="absolute top-3 left-3 flex flex-wrap gap-2">
                         <Badge className="border-0 bg-background/92 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur hover:bg-background/92">
-                          {TYPE_LABEL[pkg.type] || "Safari"}
+                          {TYPE_LABEL[pkg.category] || "Safari"}
                         </Badge>
                       </div>
                       <div className="absolute top-3 right-3">

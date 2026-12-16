@@ -20,7 +20,7 @@ const FEATURED_SLUGS = [
 const typeLabel: Record<string, string> = {
   safari: "Safari",
   group: "Group Safari",
-  luxury: "Luxury",
+  luxury: "Safari",
   mountain: "Trek",
   beach: "Beach",
   cultural: "Cultural",

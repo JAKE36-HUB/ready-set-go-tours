@@ -62,11 +62,15 @@ async function getPackage(slug: string) {
 const TYPE_LABEL: Record<string, string> = {
   safari: "Safari",
   group: "Group Safari",
-  luxury: "Luxury Safari",
   mountain: "Mountain Trek",
   beach: "Beach Holiday",
   cultural: "Cultural Tour",
 };
+
+function typeLabelFor(type: string): string {
+  const t = type.toLowerCase();
+  return TYPE_LABEL[t === "luxury" ? "safari" : t] || "Safari";
+}
 
 function inferCountry(pkg: { name: string; slug: string; description: string }): string {
   const text = `${pkg.slug} ${pkg.name} ${pkg.description}`.toLowerCase();
@@ -143,7 +147,7 @@ export default async function HolidayPackagePage({ params }: Props) {
   const pkg = await getPackage(slug);
   if (!pkg) notFound();
 
-  const typeLabel = TYPE_LABEL[pkg.type] || "Safari";
+  const typeLabel = typeLabelFor(pkg.type);
   const noun = pkg.type === "beach" ? "Holiday" : "Safari";
   const { ratesLines, otherNotes } = splitPackageNotes(pkg.notes);
   const seasonPricing = parseSeasonPricing({ notes: pkg.notes, description: pkg.description, price: pkg.price });
