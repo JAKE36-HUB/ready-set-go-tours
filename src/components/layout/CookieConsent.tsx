@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { X, Cookie } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { useCookieNoticeFlag } from "@/lib/use-floating-dock"
 
 const COOKIE_CONSENT_KEY = "readysetgo-cookie-consent"
 
@@ -18,6 +19,8 @@ export function CookieConsent() {
     }
   }, [])
 
+  useCookieNoticeFlag(visible)
+
   const accept = () => {
     localStorage.setItem(COOKIE_CONSENT_KEY, "accepted")
     setVisible(false)
@@ -30,7 +33,11 @@ export function CookieConsent() {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-50 p-4 sm:p-6 transition-all duration-300 ease-out ${
+      role="region"
+      aria-label="Cookie notice"
+      aria-hidden={!visible}
+      inert={!visible}
+      className={`floating-cookie fixed bottom-0 left-0 right-0 z-[70] px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 transition-all duration-300 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none"
       }`}
     >

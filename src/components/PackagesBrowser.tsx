@@ -8,10 +8,12 @@ import { Badge } from "@/components/ui/badge";
 import AnimatedSection from "@/components/AnimatedSection";
 import { PLAN_SAFARI_ROUTE, whatsappLink, whatsappPackageLink } from "@/lib/constants";
 import { parseSeasonPricing, stripSeasonRates } from "@/lib/season-pricing";
-import { Clock, Bed, Utensils, Car, ArrowUpDown, ArrowRight, MapPin, MessageCircle, HeartHandshake, Check, Sparkles } from "lucide-react";
+import { Clock, Bed, Utensils, Car, ArrowUpDown, ArrowRight, MapPin, MessageCircle, HeartHandshake, Check, Sparkles, Search, X } from "lucide-react";
 
 const SORT_OPTIONS = [
   { value: "recommended", label: "Recommended" },
+  { value: "price-low", label: "Price: Low to High" },
+  { value: "price-high", label: "Price: High to Low" },
   { value: "duration-short", label: "Duration: Short to Long" },
   { value: "duration-long", label: "Duration: Long to Short" },
   { value: "name", label: "Name: A to Z" },
@@ -167,6 +169,7 @@ export default function PackagesBrowser({
 }) {
   const [activeCountry, setActiveCountry] = useState<"All" | Country>(normalizeCountry(initialCountry));
   const [activeCategory, setActiveCategory] = useState<string>(() => normalizeCategory(initialType));
+  const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState<string>("recommended");
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
@@ -183,6 +186,7 @@ export default function PackagesBrowser({
     /* eslint-disable react-hooks/set-state-in-effect */
     setActiveCountry(normalizeCountry(urlCountry ?? undefined));
     setActiveCategory(normalizeCategory(urlType));
+    setQuery("");
     setVisibleCount(PAGE_SIZE);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [urlCountry, urlType]);
@@ -256,7 +260,36 @@ export default function PackagesBrowser({
       pkgs = pkgs.filter((p) => p.category === effectiveCategory.toLowerCase());
     }
 
+    const needle = query.trim().toLowerCase();
+    if (needle) {
+      pkgs = pkgs.filter((p) => {
+        const haystack = [
+          p.name,
+          p.description,
+          p.country,
+          p.duration,
+          p.accommodation,
+          p.type,
+          categoryLabel(p.type),
+          ...(p.keywords ?? []),
+          ...(p.highlights ?? []),
+          ...(p.activities ?? []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(needle);
+      });
+    }
+
+    const priceOf = (p: (typeof pkgs)[number]) => p.season?.fromPrice ?? p.price;
+
     switch (sortBy) {
+      case "price-low":
+        pkgs.sort((a, b) => priceOf(a) - priceOf(b) || a.name.localeCompare(b.name));
+        break;
+      case "price-high":
+        pkgs.sort((a, b) => priceOf(b) - priceOf(a) || a.name.localeCompare(b.name));
+        break;
       case "duration-short":
         pkgs.sort((a, b) => durationDays(a.duration) - durationDays(b.duration));
         break;
@@ -274,12 +307,41 @@ export default function PackagesBrowser({
     }
 
     return pkgs;
-  }, [visibleByCountry, effectiveCategory, sortBy]);
+  }, [visibleByCountry, effectiveCategory, query, sortBy]);
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
   const hasMore = filtered.length > visible.length;
+  const remainingCount = Math.max(0, filtered.length - visible.length);
 
   const activeCountryLabel = COUNTRY_OPTIONS.find((c) => c.value === activeCountry)?.label ?? "Safaris";
+  const activeSortLabel = SORT_OPTIONS.find((option) => option.value === sortBy)?.label ?? "Recommended";
+  const trimmedQuery = query.trim();
+  const hasActiveFilters =
+    activeCountry !== "All" ||
+    effectiveCategory !== "All" ||
+    trimmedQuery !== "" ||
+    sortBy !== "recommended";
+
+  const clearAllFilters = () => {
+    setActiveCountry("All");
+    setActiveCategory("All");
+    setQuery("");
+    setSortBy("recommended");
+    setVisibleCount(PAGE_SIZE);
+    syncUrl("All", "All");
+  };
+
+  const removeCountryFilter = () => {
+    setActiveCountry("All");
+    setVisibleCount(PAGE_SIZE);
+    syncUrl("All", effectiveCategory);
+  };
+
+  const removeCategoryFilter = () => {
+    setActiveCategory("All");
+    setVisibleCount(PAGE_SIZE);
+    syncUrl(activeCountry, "All");
+  };
 
   return (
     <>
@@ -323,8 +385,109 @@ export default function PackagesBrowser({
           <AnimatedSection>
             <div className="flex flex-col gap-6 mb-10">
               <div>
+                <label htmlFor="package-search" className="mb-3 block text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                  Search safaris
+                </label>
+                <div className="relative max-w-2xl">
+                  <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+                  <input
+                    id="package-search"
+                    type="search"
+                    value={query}
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                      setVisibleCount(PAGE_SIZE);
+                    }}
+                    placeholder="Search by destination, highlight, trip style or duration..."
+                    className="h-12 w-full rounded-2xl border border-border bg-card pl-11 pr-11 text-sm text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                    autoComplete="off"
+                  />
+                  {query ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        setVisibleCount(PAGE_SIZE);
+                      }}
+                      className="absolute right-3 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                      aria-label="Clear safari search"
+                    >
+                      <X className="size-4" />
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+
+              {hasActiveFilters ? (
+                <div className="rounded-2xl border border-primary/15 bg-card/80 p-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                      Active filters
+                    </span>
+                    {trimmedQuery ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQuery("");
+                          setVisibleCount(PAGE_SIZE);
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.06] px-3 py-1.5 text-xs font-medium text-foreground transition hover:border-primary/40 hover:bg-primary/10"
+                        aria-label={`Remove search filter ${trimmedQuery}`}
+                      >
+                        Search: &ldquo;{trimmedQuery}&rdquo;
+                        <X className="size-3.5 text-muted-foreground" />
+                      </button>
+                    ) : null}
+                    {activeCountry !== "All" ? (
+                      <button
+                        type="button"
+                        onClick={removeCountryFilter}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.06] px-3 py-1.5 text-xs font-medium text-foreground transition hover:border-primary/40 hover:bg-primary/10"
+                        aria-label={`Remove destination filter ${activeCountryLabel}`}
+                      >
+                        {activeCountryLabel}
+                        <X className="size-3.5 text-muted-foreground" />
+                      </button>
+                    ) : null}
+                    {effectiveCategory !== "All" ? (
+                      <button
+                        type="button"
+                        onClick={removeCategoryFilter}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.06] px-3 py-1.5 text-xs font-medium text-foreground transition hover:border-primary/40 hover:bg-primary/10"
+                        aria-label={`Remove trip style filter ${categoryLabel(effectiveCategory)}`}
+                      >
+                        {categoryLabel(effectiveCategory)}
+                        <X className="size-3.5 text-muted-foreground" />
+                      </button>
+                    ) : null}
+                    {sortBy !== "recommended" ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSortBy("recommended");
+                          setVisibleCount(PAGE_SIZE);
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.06] px-3 py-1.5 text-xs font-medium text-foreground transition hover:border-primary/40 hover:bg-primary/10"
+                        aria-label={`Reset sort to recommended instead of ${activeSortLabel}`}
+                      >
+                        Sort: {activeSortLabel}
+                        <X className="size-3.5 text-muted-foreground" />
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={clearAllFilters}
+                      className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary/[0.07]"
+                    >
+                      Clear all filters
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+
+              <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">1. Where would you like to go?</p>
-                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" role="tablist" aria-label="Safari destination">
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" role="group" aria-label="Safari destination">
                   {COUNTRY_OPTIONS.map((option) => {
                     const count = countryCounts[option.value] ?? 0;
                     if (option.value !== "All" && count === 0) return null;
@@ -332,11 +495,12 @@ export default function PackagesBrowser({
                     return (
                       <button
                         key={option.value}
-                        role="tab"
-                        aria-selected={active}
+                        type="button"
+                        aria-pressed={active}
                         onClick={() => {
                           setActiveCountry(option.value);
                           setActiveCategory("All");
+                          setQuery("");
                           setVisibleCount(PAGE_SIZE);
                           syncUrl(option.value, "All");
                         }}
@@ -370,8 +534,11 @@ export default function PackagesBrowser({
                     return (
                       <button
                         key={option.value}
+                        type="button"
+                        aria-pressed={active}
                         onClick={() => {
                           setActiveCategory(option.value);
+                          setQuery("");
                           setVisibleCount(PAGE_SIZE);
                           syncUrl(activeCountry, option.value);
                         }}
@@ -390,15 +557,16 @@ export default function PackagesBrowser({
               </div>
 
               <div className="flex items-center justify-between gap-4 flex-wrap rounded-2xl bg-muted/30 px-4 py-3">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
                   Showing <span className="font-semibold text-foreground">{visible.length}</span>
                   {hasMore ? <> of <span className="font-semibold text-foreground">{filtered.length}</span></> : null}{" "}
                   {filtered.length === 1 ? "safari" : "safaris"}
                   {activeCountry !== "All" ? <> in <span className="font-medium text-foreground">{activeCountryLabel}</span></> : null}
                   {effectiveCategory !== "All" ? <> · <span className="font-medium text-foreground">{categoryLabel(effectiveCategory)}</span></> : null}
+                  {trimmedQuery ? <> matching <span className="font-medium text-foreground">&ldquo;{trimmedQuery}&rdquo;</span></> : null}
                 </p>
                 <div className="flex items-center gap-2">
-                  <ArrowUpDown className="size-4 text-muted-foreground" />
+                  <ArrowUpDown className="size-4 text-muted-foreground" aria-hidden="true" />
                   <label className="text-sm text-muted-foreground" htmlFor="package-sort">Sort by</label>
                   <select
                     id="package-sort"
@@ -553,7 +721,9 @@ export default function PackagesBrowser({
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card px-8 text-sm font-semibold text-foreground transition-all duration-300 hover:border-primary/40 hover:bg-primary/5"
               >
-                Show more safaris <ArrowRight className="size-4" />
+                Show {Math.min(PAGE_SIZE, remainingCount)} more {remainingCount === 1 ? "safari" : "safaris"}
+                <span className="font-normal text-muted-foreground">({remainingCount} remaining)</span>
+                <ArrowRight className="size-4" aria-hidden="true" />
               </button>
               <p className="mt-3 text-xs text-muted-foreground">You can also ask us to recommend the best safari for your dates and budget.</p>
             </div>
@@ -561,22 +731,19 @@ export default function PackagesBrowser({
 
           {filtered.length === 0 && (
             <div className="text-center py-16 px-6 rounded-[1.75rem] border border-border bg-card">
-              <p className="font-display text-2xl text-foreground mb-2">No safaris match this filter yet</p>
+              <p className="font-display text-2xl text-foreground mb-2">
+                {trimmedQuery ? <>No safaris match &ldquo;{trimmedQuery}&rdquo;</> : "No safaris match this filter yet"}
+              </p>
               <p className="text-muted-foreground text-base mb-6 max-w-md mx-auto">
-                Try a different destination or trip style. You can also tell us what you want and we&apos;ll recommend the right safari.
+                Try a different search, destination or trip style. You can also tell us what you want and we&apos;ll recommend the right safari.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <button
                   type="button"
-                  onClick={() => {
-                    setActiveCountry("All");
-                    setActiveCategory("All");
-                    setVisibleCount(PAGE_SIZE);
-                    syncUrl("All", "All");
-                  }}
+                  onClick={clearAllFilters}
                   className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground"
                 >
-                  Show all safaris
+                  Clear filters &amp; show all safaris
                 </button>
                 <Link prefetch={false} href={PLAN_SAFARI_ROUTE} className="inline-flex h-11 items-center justify-center rounded-full border border-border px-6 text-sm font-medium text-foreground hover:bg-muted/40">
                   Help me choose

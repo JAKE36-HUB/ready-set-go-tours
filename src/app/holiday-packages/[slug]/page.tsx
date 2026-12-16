@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { COMPANY, PLAN_SAFARI_ROUTE, whatsappPackageLink } from "@/lib/constants";
+import { PAYMENT_POLICY, PLAN_SAFARI_ROUTE, whatsappPackageLink } from "@/lib/constants";
 import { getSupabase } from "@/lib/supabase";
 import { buildMetaDescription, tourMetaTitle } from "@/lib/seo";
 import { TourPackageJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import {
-  Clock, Check, X, ArrowLeft, BadgeDollarSign,
+  Clock, ArrowLeft, BadgeDollarSign,
   Hotel, Utensils, Car, Compass, MessageCircle, ArrowRight, CalendarHeart, Wallet, Sparkles,
+  MapPin, ShieldCheck, BadgePercent,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -17,6 +17,8 @@ import { OptionalActivitiesCard, PackageNotesCard } from "@/components/Itinerary
 import ItineraryAccordion from "@/components/ItineraryAccordion";
 import PackageSectionNav from "@/components/PackageSectionNav";
 import PackageStickyCTA from "@/components/PackageStickyCTA";
+import PackageGallery from "@/components/PackageGallery";
+import { CollapsibleCheckList, CollapsibleHighlights } from "@/components/PackageDetailsSections";
 import SimilarPackages, { type SimilarPackage } from "@/components/SimilarPackages";
 function splitPackageNotes(notes: string | null | undefined): { ratesLines: string[]; otherNotes: string | null } {
   if (!notes) return { ratesLines: [], otherNotes: null };
@@ -83,31 +85,113 @@ function inferCountry(pkg: { name: string; slug: string; description: string }):
   return "Kenya";
 }
 
+function normalizedCategory(type: string): string {
+  const value = (type || "").toLowerCase().trim();
+  return value === "luxury" ? "safari" : value;
+}
+
+function durationDays(duration: string | null | undefined): number {
+  const match = (duration || "").match(/(\d+)/);
+  return match ? Number(match[1]) : 0;
+}
+
+/**
+ * Collect all real image URLs attached to a package row. The base schema only
+ * stores one `image`, but these optional shapes let richer records render a
+ * gallery automatically without another migration.
+ */
+function extractGalleryImages(pkg: Record<string, unknown>): string[] {
+  const rawSources: unknown[] = [pkg.image];
+
+  for (const key of ["images", "gallery", "image_urls", "gallery_images"]) {
+    const value = pkg[key];
+    if (Array.isArray(value)) {
+      rawSources.push(...value);
+    } else if (typeof value === "string" && value.trim()) {
+      const text = value.trim();
+      try {
+        const parsed = JSON.parse(text);
+        if (Array.isArray(parsed)) rawSources.push(...parsed);
+        else if (typeof parsed === "string") rawSources.push(parsed);
+      } catch {
+        rawSources.push(...text.split(/[\n,]/).map((part) => part.trim()));
+      }
+    }
+  }
+
+  const urls: string[] = [];
+  for (const source of rawSources) {
+    if (typeof source === "string" && source.trim()) {
+      urls.push(source.trim());
+    } else if (source && typeof source === "object") {
+      const record = source as Record<string, unknown>;
+      const candidate = record.url ?? record.src ?? record.image;
+      if (typeof candidate === "string" && candidate.trim()) urls.push(candidate.trim());
+    }
+  }
+
+  return Array.from(new Set(urls));
+}
+
+/**
+ * Related trips are scored instead of limited to the exact same `type`:
+ * same category + same country rank first, with duration and price proximity
+ * breaking ties, then the next closest trips fill the remaining slots.
+ */
 async function getSimilarPackages(pkg: {
   slug: string;
   type: string;
   name: string;
   description: string;
+  price: number;
+  duration: string;
 }): Promise<SimilarPackage[]> {
   const country = inferCountry(pkg);
+  const category = normalizedCategory(pkg.type);
+  const currentDays = durationDays(pkg.duration);
+  const currentPrice = Number(pkg.price) || 0;
+
   try {
     const { data } = await getSupabase()
       .from("tour_packages")
-      .select("name, slug, image, price, duration, description, notes")
-      .eq("type", pkg.type)
+      .select("name, slug, image, price, duration, description, notes, type")
       .neq("slug", pkg.slug)
-      .limit(12);
-    const rows = (data ?? []) as (SimilarPackage & { name: string; slug: string; description: string })[];
-    const sameCountry = rows.filter((r) => inferCountry(r) === country);
-    const picked = (sameCountry.length >= 3 ? sameCountry : rows).slice(0, 3);
-    return picked.map(({ name, slug, image, price, duration, description, notes }) => ({
-      name,
-      slug,
-      image,
-      price,
-      duration,
-      description,
-      notes: notes ?? null,
+      .limit(80);
+    type Row = SimilarPackage & { name: string; slug: string; description: string; type: string };
+    const rows = (data ?? []) as Row[];
+
+    const scored = rows.map((row) => {
+      const rowCountry = inferCountry(row);
+      const rowCategory = normalizedCategory(row.type);
+      let score = 0;
+      if (rowCategory === category) score += 4;
+      if (rowCountry === country) score += 3;
+      if (rowCategory === category && rowCountry === country) score += 2;
+      if (row.type === pkg.type) score += 1;
+
+      const dayDifference = Math.abs(durationDays(row.duration) - currentDays);
+      const priceDifference = Math.abs((Number(row.price) || 0) - currentPrice);
+      return { row, score, dayDifference, priceDifference, country: rowCountry };
+    });
+
+    scored.sort(
+      (a, b) =>
+        b.score - a.score ||
+        a.dayDifference - b.dayDifference ||
+        a.priceDifference - b.priceDifference ||
+        a.row.name.localeCompare(b.row.name)
+    );
+
+    return scored.slice(0, 3).map(({ row, country: rowCountry }) => ({
+      name: row.name,
+      slug: row.slug,
+      image: row.image,
+      price: row.price,
+      duration: row.duration,
+      description: row.description,
+      notes: row.notes ?? null,
+      type: row.type,
+      country: rowCountry,
     }));
   } catch {
     return [];
@@ -152,17 +236,30 @@ export default async function HolidayPackagePage({ params }: Props) {
   const { ratesLines, otherNotes } = splitPackageNotes(pkg.notes);
   const seasonPricing = parseSeasonPricing({ notes: pkg.notes, description: pkg.description, price: pkg.price });
   const similar = await getSimilarPackages(pkg);
+  const galleryImages = extractGalleryImages(pkg as unknown as Record<string, unknown>);
+  const packageCountry = inferCountry(pkg);
+  const numericPrice = Number(pkg.price);
+  const fromPrice = seasonPricing?.fromPrice ?? (Number.isFinite(numericPrice) && numericPrice > 0 ? numericPrice : null);
+  const planHref = `${PLAN_SAFARI_ROUTE}?package=${encodeURIComponent(pkg.slug)}&trip=${encodeURIComponent(pkg.name)}`;
+  const freeCancellation = PAYMENT_POLICY.freeCancellation.charAt(0).toUpperCase() + PAYMENT_POLICY.freeCancellation.slice(1);
 
   return (
     <>
     <main className="min-h-screen">
       <TourPackageJsonLd
         name={pkg.name}
-        description={pkg.description}
+        description={stripSeasonRates(pkg.description) || pkg.description}
         image={pkg.image}
+        images={galleryImages}
         url={`/holiday-packages/${pkg.slug}`}
-        price={seasonPricing?.fromPrice ?? pkg.price}
+        price={fromPrice}
         duration={pkg.duration}
+        sku={pkg.slug}
+        category={typeLabel}
+        country={packageCountry}
+        accommodation={pkg.accommodation}
+        meals={pkg.meals}
+        transport={pkg.transport}
       />
       <BreadcrumbJsonLd
         items={[
@@ -174,15 +271,7 @@ export default async function HolidayPackagePage({ params }: Props) {
 
       {/* Hero */}
       <section className="relative h-[62vh] min-h-[460px] flex items-end overflow-hidden">
-        <Image
-          src={pkg.image}
-          alt={pkg.name}
-          fill
-          priority
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" />
+        <PackageGallery images={galleryImages} alt={pkg.name} priority />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pb-10 md:pb-12">
           <AnimatedSection direction="none">
             <Link
@@ -195,7 +284,7 @@ export default async function HolidayPackagePage({ params }: Props) {
             <div className="flex flex-wrap gap-2 mb-4">
               <Badge className="bg-[#F8D79A] text-[#0B2A4A] border-0 font-semibold">{typeLabel}</Badge>
               <Badge className="bg-white/15 text-white border-white/20 backdrop-blur">{pkg.duration}</Badge>
-              <Badge className="bg-white/15 text-white border-white/20 backdrop-blur">{inferCountry(pkg)}</Badge>
+              <Badge className="bg-white/15 text-white border-white/20 backdrop-blur">{packageCountry}</Badge>
             </div>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-normal text-white mb-4 max-w-4xl">
               {pkg.name}
@@ -205,7 +294,7 @@ export default async function HolidayPackagePage({ params }: Props) {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
-                href={PLAN_SAFARI_ROUTE}
+                href={planHref}
                 prefetch={false}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#F8D79A] px-6 text-sm font-semibold text-[#0B2A4A] transition hover:bg-[#FFB627]"
               >
@@ -245,6 +334,26 @@ export default async function HolidayPackagePage({ params }: Props) {
               <div className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1"><CalendarHeart className="size-4 text-primary" /> Good to know</div>
               <p className="text-sm text-muted-foreground">This trip can be customized to suit you.</p>
             </div>
+          </div>
+
+          {/* Trust badges */}
+          <div className="mt-5 flex flex-wrap items-center gap-2.5" aria-label="Why book with Ready Set Go Safaris">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-xs font-medium text-muted-foreground">
+              <MapPin className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+              Nairobi-based local team
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-xs font-medium text-muted-foreground">
+              <Clock className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+              Personal reply within 24 hours
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-xs font-medium text-muted-foreground">
+              <ShieldCheck className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+              {freeCancellation}
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-xs font-medium text-muted-foreground">
+              <BadgePercent className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+              0% interest payment plans available
+            </span>
           </div>
         </div>
       </section>
@@ -303,23 +412,7 @@ export default async function HolidayPackagePage({ params }: Props) {
                     Why people love it
                   </p>
                   <h2 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">Trip highlights</h2>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {pkg.highlights.map((h: string) => (
-                      <div
-                        key={h}
-                        className="group/highlight relative flex items-start gap-3 overflow-hidden rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/[0.12] via-card to-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-accent to-primary"
-                        />
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/20 text-primary ring-1 ring-accent/35 transition-colors duration-300 group-hover/highlight:bg-accent/30">
-                          <Sparkles className="size-4" />
-                        </span>
-                        <span className="pt-1 text-sm font-semibold leading-snug text-foreground">{h}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <CollapsibleHighlights highlights={pkg.highlights} />
                 </AnimatedSection>
               </div>
 
@@ -389,14 +482,7 @@ export default async function HolidayPackagePage({ params }: Props) {
                   <div className="rounded-2xl bg-card ring-1 ring-foreground/10 p-6">
                     <h3 className="font-semibold text-foreground mb-1">What&apos;s included</h3>
                     <p className="text-xs text-muted-foreground mb-4">So you know exactly what to expect.</p>
-                    <ul className="space-y-3">
-                      {pkg.included.map((item: string) => (
-                        <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
-                          <Check className="size-4 text-primary shrink-0 mt-0.5" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                    <CollapsibleCheckList items={pkg.included} variant="included" initialCount={5} />
                   </div>
                 </AnimatedSection>
               </div>
@@ -405,14 +491,7 @@ export default async function HolidayPackagePage({ params }: Props) {
                 <div className="rounded-2xl bg-card ring-1 ring-foreground/10 p-6">
                   <h3 className="font-semibold text-foreground mb-1">Not included</h3>
                   <p className="text-xs text-muted-foreground mb-4">Usually arranged separately.</p>
-                  <ul className="space-y-3">
-                    {pkg.excluded.map((item: string) => (
-                      <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
-                        <X className="mt-0.5 size-4 shrink-0 text-muted-foreground/60" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                  <CollapsibleCheckList items={pkg.excluded} variant="excluded" initialCount={4} />
                 </div>
               </AnimatedSection>
 
@@ -431,7 +510,7 @@ export default async function HolidayPackagePage({ params }: Props) {
                   </p>
                   <div className="space-y-3">
                     <Link
-                      href={PLAN_SAFARI_ROUTE}
+                      href={planHref}
                       prefetch={false}
                       className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F8D79A] font-semibold text-[#0B2A4A] transition-all hover:bg-[#FFB627]"
                     >
@@ -463,11 +542,8 @@ export default async function HolidayPackagePage({ params }: Props) {
 
     <PackageStickyCTA
       name={pkg.name}
-      price={0}
-      priceKES={pkg.priceKES}
+      slug={pkg.slug}
       noun={noun}
-      fromPrice={seasonPricing?.hasComparison ? seasonPricing.fromPrice : null}
-      seasonLabel={seasonPricing?.hasComparison ? "low season" : null}
     />
     </>
   );

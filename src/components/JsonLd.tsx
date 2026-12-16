@@ -33,35 +33,61 @@ export function TourPackageJsonLd({
   name,
   description,
   image,
+  images,
   price,
   duration,
   url,
+  sku,
+  category,
+  country,
+  accommodation,
+  meals,
+  transport,
 }: {
   name: string;
   description: string;
   image: string;
+  images?: string[];
   price?: number | null;
   duration: string;
   url: string;
+  sku?: string;
+  category?: string;
+  country?: string;
+  accommodation?: string | null;
+  meals?: string | null;
+  transport?: string | null;
 }) {
   const pageUrl = absoluteUrl(url);
+  const imageList = Array.from(new Set([image, ...(images ?? [])].filter(Boolean))).map((src) =>
+    absoluteUrl(src)
+  );
+  const properties: { name: string; value: string }[] = [{ name: "Duration", value: duration }];
+  if (category) properties.push({ name: "Trip type", value: category });
+  if (country) properties.push({ name: "Destination", value: country });
+  if (accommodation) properties.push({ name: "Accommodation", value: accommodation });
+  if (meals) properties.push({ name: "Meals", value: meals });
+  if (transport) properties.push({ name: "Transport", value: transport });
+
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
     name,
     description,
-    image: [absoluteUrl(image)],
+    image: imageList,
     url: pageUrl,
     brand: {
       "@type": "Brand",
       name: "Ready Set Go Safaris",
     },
-    additionalProperty: {
+    additionalProperty: properties.map((prop) => ({
       "@type": "PropertyValue",
-      name: "Duration",
-      value: duration,
-    },
+      name: prop.name,
+      value: prop.value,
+    })),
   };
+  if (sku) schema.sku = sku;
+  if (category) schema.category = category;
   if (price != null && price > 0) {
     schema.offers = {
       "@type": "Offer",
@@ -152,6 +178,62 @@ export function FaqJsonLd({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
     <script
       id="faq-jsonld"
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+/**
+ * Review / AggregateRating markup built only from the testimonials actually
+ * published on the page. Ratings and review counts are calculated from those
+ * visible items rather than hard-coded or inflated.
+ */
+export function ReviewsJsonLd({
+  testimonials,
+}: {
+  testimonials: { name: string; text: string; rating: number; location?: string }[];
+}) {
+  const valid = testimonials.filter((t) => Number.isFinite(t.rating) && t.rating > 0 && t.rating <= 5);
+  if (!valid.length) return null;
+
+  const average = valid.reduce((sum, t) => sum + t.rating, 0) / valid.length;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "@id": ORGANIZATION_ID,
+    name: "Ready Set Go Safaris",
+    url: SITE_URL,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: average.toFixed(1),
+      reviewCount: valid.length,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: valid.map((t) => ({
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: t.name,
+      },
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: t.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+      reviewBody: t.text,
+      itemReviewed: {
+        "@type": "TravelAgency",
+        "@id": ORGANIZATION_ID,
+        name: "Ready Set Go Safaris",
+      },
+    })),
+  };
+  return (
+    <script
+      id="reviews-jsonld"
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />

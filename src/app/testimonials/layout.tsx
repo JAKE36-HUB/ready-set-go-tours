@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { TESTIMONIALS } from "@/lib/constants";
+import { BreadcrumbJsonLd, ReviewsJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Testimonials & Reviews",
@@ -37,6 +38,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         { name: "Home", item: "/" },
         { name: "Testimonials", item: "/testimonials" },
       ]} />
+      <ReviewsJsonLd
+        testimonials={TESTIMONIALS.map((t) => ({
+          name: t.name,
+          text: t.text,
+          rating: t.rating,
+          location: t.location,
+        }))}
+      />
       {children}
     </>
   );

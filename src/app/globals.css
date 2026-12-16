@@ -423,6 +423,106 @@
   }
 }
 
+/* Keyboard focus ring that stays visible on both light and navy surfaces. */
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  transform: translateY(-160%);
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.7rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px -12px rgba(11, 42, 74, 0.65);
+  transition: transform 180ms ease-out;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Floating widget coordination. On phones and small tablets the fixed booking
+   dock takes priority; standalone launchers step aside and scroll-to-top sits
+   above the dock instead of colliding with it. */
+html[data-cookie-notice="true"] .floating-whatsapp,
+html[data-cookie-notice="true"] .floating-scroll-top,
+html[data-cookie-notice="true"] .floating-chat-launcher,
+html[data-cookie-notice="true"] .floating-chat-teaser {
+  display: none !important;
+}
+
+@media (max-width: 1023px) {
+  html[data-mobile-cta="package"] .floating-whatsapp,
+  html[data-mobile-cta="package"] .floating-chat-launcher,
+  html[data-mobile-cta="package"] .floating-chat-teaser {
+    display: none !important;
+  }
+  html[data-mobile-cta="package"] .floating-scroll-top {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html[data-mobile-cta="package"] .floating-chat-panel {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(100dvh - 9rem) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  html[data-mobile-cta="home"] .floating-whatsapp,
+  html[data-mobile-cta="home"] .floating-chat-launcher,
+  html[data-mobile-cta="home"] .floating-chat-teaser {
+    display: none !important;
+  }
+  html[data-mobile-cta="home"] .floating-scroll-top {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html[data-mobile-cta="home"] .floating-chat-panel {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(100dvh - 9rem) !important;
+  }
+}
+
+/* Planner step transition – CSS-only so the planner stays light on mobile. */
+@keyframes planner-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.planner-step {
+  animation: planner-step-in 260ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .planner-step {
+    animation: none;
+  }
+}
+
+/* Trim non-essential looping motion on phones to keep scrolling smooth. */
+@media (max-width: 640px) {
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+  .hero-rise {
+    animation-duration: 420ms;
+  }
+  .hero-fade {
+    animation-duration: 360ms;
+    animation-delay: 240ms;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -437,5 +537,9 @@
   }
   .holiday-snow {
     display: none !important;
+  }
+  .floating-mobile-dock,
+  .floating-chat-panel {
+    transition: none !important;
   }
 }

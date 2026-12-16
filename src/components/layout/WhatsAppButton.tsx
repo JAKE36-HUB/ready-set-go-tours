@@ -37,7 +37,7 @@ export function WhatsAppButton() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 group">
+    <div className="floating-whatsapp fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 group">
       <a
         href={whatsappUrl}
         target="_blank"

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { motion } from "framer-motion"
 import { Clock, ArrowRight, Sparkles } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -111,12 +110,7 @@ export function PackageOfTheDay({ frequency = "day" }: { frequency?: "day" | "we
 
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="relative overflow-hidden rounded-[1.75rem] border border-border/60"
-      >
+      <div className="page-enter relative overflow-hidden rounded-[1.75rem] border border-border/60">
         <Image
           src={pkg.image}
           alt={pkg.name}
@@ -181,7 +175,7 @@ export function PackageOfTheDay({ frequency = "day" }: { frequency?: "day" | "we
             </Link>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

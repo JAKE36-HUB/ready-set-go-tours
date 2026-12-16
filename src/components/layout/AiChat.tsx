@@ -397,7 +397,7 @@ export function AiChat() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.96 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
-                className="fixed bottom-44 right-4 sm:right-6 z-40 w-[calc(100vw-3rem)] max-w-[300px] sm:w-72 overflow-hidden rounded-2xl bg-[#06101C] shadow-2xl shadow-black/40 ring-1 ring-white/10"
+                className="floating-chat-teaser fixed bottom-44 left-4 right-4 z-40 w-auto sm:left-auto sm:right-6 sm:w-72 overflow-hidden rounded-2xl bg-[#06101C] shadow-2xl shadow-black/40 ring-1 ring-white/10"
               >
                 <span className="block h-1 bg-gradient-to-r from-[#F5A623] via-[#F7CE84] to-[#F5A623]" />
                 <div className="relative px-5 pt-5 pb-5">
@@ -431,7 +431,7 @@ export function AiChat() {
 
           <button
             onClick={() => setOpen(true)}
-            className="fixed bottom-24 right-4 sm:right-6 z-40 group flex items-center gap-2.5"
+            className="floating-chat-launcher fixed bottom-24 right-4 sm:right-6 z-40 group flex items-center gap-2.5"
             aria-label="Open safari chat"
           >
             <span className="hidden sm:inline-flex items-center h-11 pl-4 pr-5 rounded-2xl bg-[#06101C] shadow-xl shadow-black/20 ring-1 ring-white/10 text-sm font-semibold text-[#FBFCFE] group-hover:ring-accent/60 transition-all">
@@ -456,7 +456,9 @@ export function AiChat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed bottom-24 right-6 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[620px] max-h-[calc(100vh-150px)] bg-card rounded-3xl shadow-2xl shadow-black/20 ring-1 ring-border flex flex-col overflow-hidden"
+            role="dialog"
+            aria-label="Safari chat assistant"
+            className="floating-chat-panel fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 z-[60] w-auto sm:w-[380px] sm:max-w-[calc(100vw-2rem)] h-[620px] max-h-[calc(100dvh-150px)] bg-card rounded-3xl shadow-2xl shadow-black/20 ring-1 ring-border flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="relative shrink-0 overflow-hidden px-4 pt-4 pb-3 bg-[#06101C]">

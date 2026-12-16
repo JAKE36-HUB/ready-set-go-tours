@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FAQ_ITEMS } from "@/lib/constants";
-import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { PAYMENT_PLAN_FAQS } from "@/lib/payment-plans";
+import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "FAQ | Safari Travel Guide",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     url: "https://www.readysetgosafaris.com/faq",
     title: "FAQ | Ready Set Go Tours & Travel",
     description:
-      "Everything you need to know about planning your East African safari — from visas and vaccinations to packing and accommodation.",
+      "Everything you need to know about planning your East African safari – from visas and vaccinations to packing and accommodation.",
     type: "website",
     images: [
       {
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "FAQ | Ready Set Go Tours & Travel",
-    description: "Everything you need to know about planning your East African safari — from visas and vaccinations to packing and accommodation.",
+    description: "Everything you need to know about planning your East African safari – from visas and vaccinations to packing and accommodation.",
     images: ["/opengraph-image"],
   },
   alternates: {
@@ -33,18 +34,10 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ_ITEMS.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
+  const faqs = [
+    ...FAQ_ITEMS.map((item) => ({ q: item.question, a: item.answer })),
+    ...PAYMENT_PLAN_FAQS.map((item) => ({ q: item.q, a: item.a })),
+  ];
 
   return (
     <>
@@ -52,11 +45,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         { name: "Home", item: "/" },
         { name: "FAQ", item: "/faq" },
       ]} />
-      <script
-        id="faq-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <FaqJsonLd faqs={faqs} />
       {children}
     </>
   );

@@ -75,9 +75,9 @@ export default function FAQPage() {
           {/* Search */}
           <AnimatedSection>
             <div className="relative mb-8">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" aria-hidden="true" />
               <input
-                type="text"
+                type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search questions..."
@@ -89,26 +89,36 @@ export default function FAQPage() {
 
           {/* Category Tabs */}
           <AnimatedSection>
-            <div className="flex flex-wrap gap-2 mb-10">
-              {Object.keys(FAQ_CATEGORIES).map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => { setActiveCategory(cat); setSearch(""); }}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    activeCategory === cat && !search
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                      : "bg-muted text-muted-foreground hover:bg-muted/80"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter questions by category">
+              {Object.keys(FAQ_CATEGORIES).map((cat) => {
+                const isActive = activeCategory === cat && !search;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => { setActiveCategory(cat); setSearch(""); }}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                      isActive
+                        ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                        : "bg-muted text-muted-foreground hover:bg-muted/80"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
           </AnimatedSection>
 
           {/* Accordion */}
           <AnimatedSection>
             <h2 className="sr-only">Frequently asked questions</h2>
+            <p className="sr-only" role="status" aria-live="polite">
+              {search.trim()
+                ? `${items.length} ${items.length === 1 ? "question" : "questions"} match your search`
+                : `${items.length} ${items.length === 1 ? "question" : "questions"} in ${activeCategory}`}
+            </p>
             {items.length > 0 ? (
               <Accordion className="rounded-2xl bg-card p-2 ring-1 ring-border">
                 {items.map((item) => (

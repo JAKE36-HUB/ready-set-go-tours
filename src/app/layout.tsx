@@ -209,9 +209,14 @@ export default function RootLayout({
           </Script>
         )}
         <ThemeProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
           <HolidaySnow />
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <Footer />
           <ClientWidgets />
         </ThemeProvider>

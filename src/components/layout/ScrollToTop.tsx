@@ -23,7 +23,7 @@ export function ScrollToTop() {
   return (
     <div
       className={cn(
-        "fixed bottom-6 left-6 z-40 transition-all duration-300 ease-out",
+        "floating-scroll-top fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 transition-all duration-300 ease-out",
         visible ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-50 translate-y-5 pointer-events-none"
       )}
     >
