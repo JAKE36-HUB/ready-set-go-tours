@@ -5,7 +5,7 @@ import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Compass, Menu, Search, Phone, Moon, Sun, ChevronDown, X, MessageCircle, ArrowRight, HeartHandshake } from "lucide-react"
+import { Compass, Menu, Search, Phone, Moon, Sun, ChevronDown, X, MessageCircle, ArrowRight, HeartHandshake, MapPin, Sparkles } from "lucide-react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
@@ -119,6 +119,21 @@ export function Header() {
 
   const whatsappUrl = whatsappLink()
 
+  // Shared pill treatment for desktop nav items. Highlighted items get a rich
+  // navy gradient with a soft shadow (or a crisp white pill over the
+  // transparent homepage header) instead of a flat block with an underline.
+  const navPillClass = (highlighted: boolean) =>
+    cn(
+      "relative flex items-center rounded-full transition-all duration-300",
+      highlighted
+        ? transparent
+          ? "bg-white/95 text-primary shadow-[0_12px_30px_-12px_rgba(0,0,0,0.55)] ring-1 ring-white/60"
+          : "bg-[linear-gradient(135deg,#0B2A4A_0%,#16426C_55%,#1E5284_100%)] text-white shadow-[0_12px_26px_-12px_rgba(11,42,74,0.8)] ring-1 ring-white/15"
+        : transparent
+          ? "text-white/85 hover:bg-white/15 hover:text-white"
+          : "text-foreground/75 hover:bg-primary/[0.07] hover:text-primary"
+    )
+
   return (
     <>
       <header
@@ -181,23 +196,12 @@ export function Header() {
                       {/* The label itself navigates (e.g. Safaris -> all safaris);
                           the chevron only opens the helper menu. This stops the
                           common confusion where clicking "Safaris" does nothing. */}
-                      <div
-                        className={cn(
-                          "nav-underline flex items-center rounded-full transition-all duration-200",
-                          isActive
-                            ? transparent
-                              ? "bg-white text-primary"
-                              : "bg-primary text-primary-foreground"
-                            : transparent
-                              ? "text-white/80 hover:bg-white/10 hover:text-white"
-                              : "text-foreground/70 hover:bg-primary/10 hover:text-foreground"
-                        )}
-                      >
+                      <div className={navPillClass(isActive || activeDropdown === item.href)}>
                         <Link
                           href={item.href}
                           prefetch={false}
                           onClick={() => handleNavClick(item.href)}
-                          className="rounded-full py-2 pl-3.5 pr-1 text-[13px] font-medium"
+                          className="relative z-10 rounded-l-full py-2 pl-4 pr-1.5 text-[13px] font-semibold tracking-[0.01em]"
                           aria-current={isActive ? "page" : undefined}
                         >
                           {item.label}
@@ -212,22 +216,39 @@ export function Header() {
                           aria-expanded={activeDropdown === item.href}
                           aria-haspopup="true"
                           aria-label={`${item.label} menu — show options`}
-                          className="cursor-pointer rounded-full py-2 pl-1 pr-2.5"
+                          className="group/chev relative z-10 cursor-pointer rounded-r-full py-2 pl-0.5 pr-3.5"
                         >
-                          <ChevronDown
+                          <span
                             className={cn(
-                              "w-3.5 h-3.5 transition-transform duration-200",
-                              activeDropdown === item.href && "rotate-180"
+                              "flex size-5 items-center justify-center rounded-full transition-all duration-300",
+                              activeDropdown === item.href
+                                ? "bg-white/15 text-current"
+                                : transparent
+                                  ? "bg-white/10 text-current group-hover/chev:bg-white/20"
+                                  : "bg-black/[0.05] text-current group-hover/chev:bg-primary/10"
                             )}
-                          />
+                          >
+                            <ChevronDown
+                              className={cn(
+                                "size-3.5 transition-transform duration-300",
+                                activeDropdown === item.href && "rotate-180"
+                              )}
+                            />
+                          </span>
                         </button>
                       </div>
                       {activeDropdown === item.href && (
                         item.groups ? (
-                          <div className="dropdown-in absolute left-0 top-full pt-3 xl:left-1/2 xl:-translate-x-1/2">
-                            <div className="w-[720px] max-w-[calc(100vw-2rem)] rounded-3xl border border-border bg-card p-5 shadow-card">
-                              <p className="mb-4 flex items-start gap-2 rounded-2xl bg-primary/[0.06] px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-                                <HeartHandshake className="mt-0.5 size-4 shrink-0 text-primary" />
+                          <div className="fixed left-1/2 top-[4.5rem] z-50 w-[calc(100vw-2rem)] max-w-[780px] -translate-x-1/2 pt-3 sm:top-20">
+                            <div className="dropdown-in overflow-hidden rounded-[1.75rem] border border-border/70 bg-card shadow-[0_30px_80px_-28px_rgba(11,42,74,0.55)] ring-1 ring-black/[0.03]">
+                              <div
+                                aria-hidden="true"
+                                className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary"
+                              />
+                              <p className="flex items-start gap-3 border-b border-border/60 bg-gradient-to-br from-primary/[0.08] via-accent/[0.07] to-transparent px-6 py-4 text-sm leading-relaxed text-muted-foreground">
+                                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B2A4A] to-[#1E5284] text-white shadow-[0_8px_18px_-8px_rgba(11,42,74,0.7)]">
+                                  <HeartHandshake className="size-4" />
+                                </span>
                                 <span>
                                   <span className="font-medium text-foreground">New to safaris?</span>{" "}
                                   Start with a destination, then choose how you like to travel.
@@ -235,14 +256,25 @@ export function Header() {
                                   <span className="font-medium text-foreground">All safaris</span> to browse everything.
                                 </span>
                               </p>
-                              <div className="grid grid-cols-3 gap-5">
-                                {item.groups.map((group) => (
-                                  <div key={group.label}>
-                                    <p className="px-2 text-sm font-semibold text-foreground">{group.label}</p>
+                              <div className="grid grid-cols-3 gap-5 p-5 sm:gap-6 sm:p-6">
+                                {item.groups.map((group, groupIndex) => (
+                                  <div key={group.label} className="min-w-0">
+                                    <p className="flex items-center gap-2 px-2 text-sm font-semibold text-foreground">
+                                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                        {groupIndex === 0 ? (
+                                          <MapPin className="size-3.5" />
+                                        ) : groupIndex === 1 ? (
+                                          <Sparkles className="size-3.5" />
+                                        ) : (
+                                          <HeartHandshake className="size-3.5" />
+                                        )}
+                                      </span>
+                                      {group.label}
+                                    </p>
                                     {group.helper ? (
-                                      <p className="px-2 pb-1 pt-0.5 text-xs leading-relaxed text-muted-foreground">{group.helper}</p>
+                                      <p className="px-2 pb-1.5 pt-1 text-xs leading-relaxed text-muted-foreground">{group.helper}</p>
                                     ) : null}
-                                    <div className="mt-1 space-y-1">
+                                    <div className="mt-1 space-y-1.5">
                                       {group.children.map((child) => (
                                         <Link
                                           key={`${child.href}-${child.label}`}
@@ -250,35 +282,50 @@ export function Header() {
                                           prefetch={false}
                                           onClick={() => handleNavClick(child.href)}
                                           className={cn(
-                                            "group block rounded-xl px-3 py-2.5 transition-all duration-150",
+                                            "group/item relative flex items-start justify-between gap-2 rounded-2xl border px-3 py-2.5 transition-all duration-200",
                                             isNavLinkActive(child.href)
-                                              ? "bg-primary/10 text-primary"
-                                              : "text-foreground hover:bg-primary/[0.06]"
+                                              ? "border-primary/25 bg-gradient-to-r from-primary/[0.12] to-accent/[0.09] text-primary shadow-[0_8px_20px_-14px_rgba(11,42,74,0.5)]"
+                                              : "border-transparent text-foreground hover:translate-x-0.5 hover:border-primary/15 hover:bg-primary/[0.05]"
                                           )}
                                         >
-                                          <span className="flex items-center justify-between gap-2 text-sm font-medium">
-                                            {child.label}
-                                            <ArrowRight className="size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
-                                          </span>
-                                          {child.description ? (
-                                            <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
-                                              {child.description}
+                                          <span className="min-w-0">
+                                            <span className="flex items-center gap-2 text-[13.5px] font-semibold leading-snug">
+                                              {child.label}
+                                              {isNavLinkActive(child.href) ? (
+                                                <span className="size-1.5 shrink-0 rounded-full bg-accent" />
+                                              ) : null}
                                             </span>
-                                          ) : null}
+                                            {child.description ? (
+                                              <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                                                {child.description}
+                                              </span>
+                                            ) : null}
+                                          </span>
+                                          <ArrowRight
+                                            className={cn(
+                                              "mt-0.5 size-3.5 shrink-0 transition-all duration-200",
+                                              isNavLinkActive(child.href)
+                                                ? "text-primary"
+                                                : "text-primary/60 opacity-0 group-hover/item:translate-x-0.5 group-hover/item:opacity-100"
+                                            )}
+                                          />
                                         </Link>
                                       ))}
                                     </div>
                                   </div>
                                 ))}
                               </div>
-                              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/50 px-4 py-3 text-sm">
-                                <span className="text-muted-foreground">Still deciding? We&apos;ll help you pick.</span>
+                              <div className="mx-5 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-gradient-to-r from-muted/70 via-muted/40 to-accent/[0.08] px-4 py-3 text-sm">
+                                <span className="flex items-center gap-2 text-muted-foreground">
+                                  <Sparkles className="size-3.5 shrink-0 text-accent" />
+                                  Still deciding? We&apos;ll help you pick.
+                                </span>
                                 <span className="flex flex-wrap items-center gap-2">
                                   <Link
                                     href="/holiday-packages"
                                     prefetch={false}
                                     onClick={() => handleNavClick("/holiday-packages")}
-                                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground transition hover:border-primary/40 hover:text-primary"
+                                    className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
                                   >
                                     Browse all safaris
                                   </Link>
@@ -286,7 +333,7 @@ export function Header() {
                                     href={PLAN_SAFARI_ROUTE}
                                     prefetch={false}
                                     onClick={() => handleNavClick(PLAN_SAFARI_ROUTE)}
-                                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90"
+                                    className="inline-flex items-center gap-1.5 rounded-full bg-[linear-gradient(135deg,#0B2A4A,#1E5284)] px-3.5 py-1.5 text-xs font-semibold text-primary-foreground shadow-[0_6px_16px_-8px_rgba(11,42,74,0.8)] transition-all hover:-translate-y-0.5 hover:brightness-110"
                                   >
                                     Help me choose <ArrowRight className="size-3.5" />
                                   </Link>
@@ -295,9 +342,13 @@ export function Header() {
                             </div>
                           </div>
                         ) : (
-                          <div className="dropdown-in absolute top-full left-0 pt-2">
-                            <div className="w-72 rounded-2xl border border-border bg-card shadow-card overflow-hidden">
-                              <div className="p-1.5">
+                          <div className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3">
+                            <div className="dropdown-in w-80 overflow-hidden rounded-[1.5rem] border border-border/70 bg-card shadow-[0_24px_60px_-24px_rgba(11,42,74,0.5)] ring-1 ring-black/[0.03]">
+                              <div
+                                aria-hidden="true"
+                                className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary"
+                              />
+                              <div className="p-2">
                                 {item.children!.map((child) => {
                                   const isChildActive = isNavLinkActive(child.href) || pathname === child.href.split("?")[0]
                                   return (
@@ -307,10 +358,10 @@ export function Header() {
                                       prefetch={false}
                                       onClick={() => handleNavClick(child.href)}
                                       className={cn(
-                                        "block rounded-xl px-3 py-3 transition-all duration-150",
+                                        "group/item block rounded-2xl px-3.5 py-3 transition-all duration-200",
                                         isChildActive
-                                          ? "bg-primary/10 text-primary"
-                                          : "text-foreground/75 hover:bg-muted hover:text-foreground"
+                                          ? "bg-gradient-to-r from-primary/[0.12] to-accent/[0.09] text-primary"
+                                          : "text-foreground/75 hover:translate-x-0.5 hover:bg-primary/[0.05] hover:text-foreground"
                                       )}
                                     >
                                       <span className="text-sm font-medium">{child.label}</span>
@@ -334,16 +385,7 @@ export function Header() {
                       prefetch={false}
                       onClick={() => handleNavClick(item.href)}
                       aria-current={isActive ? "page" : undefined}
-                      className={cn(
-                        "nav-underline rounded-full px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
-                        isActive
-                          ? transparent
-                            ? "bg-white text-primary"
-                            : "bg-primary text-primary-foreground"
-                          : transparent
-                            ? "text-white/80 hover:bg-white/10 hover:text-white"
-                            : "text-foreground/70 hover:bg-primary/10 hover:text-foreground"
-                      )}
+                      className={cn(navPillClass(isActive), "px-4 py-2 text-[13px] font-semibold tracking-[0.01em]")}
                     >
                       {item.label}
                     </Link>
