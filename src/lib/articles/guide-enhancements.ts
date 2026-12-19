@@ -20,6 +20,7 @@ export interface GuideEnhancement {
  */
 export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
   "best-time-to-visit-masai-mara": {
+    title: "Best Time to Visit Masai Mara: Month-by-Month Guide",
     updated: "2026-12-19",
     takeaways: [
       "July to October is best for the Great Migration and dramatic Mara River crossings.",
@@ -42,7 +43,21 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       },
       {
         type: "h2",
-        text: "Masai Mara seasons month by month",
+        text: "Best time to go to the Masai Mara: quick comparison",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Great Migration and river crossings: July to October** — the busiest, most expensive months, and the ones to book furthest ahead.",
+          "**Calving season and big cats: January to February** — clear skies, newborn herbivores and strong predator action with lower rates than the migration peak.",
+          "**Best value and fewest crowds: March to May and November** — green landscapes, afternoon showers and the lowest lodge rates of the year.",
+          "**Shoulder season sweet spot: June and late December** — mostly dry or easing weather, good game viewing and lower prices than the July–October peak.",
+          "**Best weather overall: June to October and January to February** — warm days, cool mornings and reliable game viewing.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Masai Mara seasons at a glance",
       },
       {
         type: "h3",
@@ -75,6 +90,70 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       {
         type: "p",
         text: "Short afternoon showers refresh the plains without the long wet spells of April and May. Rates drop before the Christmas peak, roads are generally passable and the Mara is full of young animals. It is a strong choice for travellers who value fewer vehicles over guaranteed migration sightings.",
+      },
+      {
+        type: "h2",
+        text: "Masai Mara month by month: what to expect",
+      },
+      { type: "h3", text: "January" },
+      {
+        type: "p",
+        text: "January is hot and mostly dry, with short green grass and excellent general game viewing. The wildebeest herds are on the southern Serengeti and Ndutu plains and predator activity is strong. It is a good month for photographers and for travellers who want fewer vehicles than in July and August.",
+      },
+      { type: "h3", text: "February" },
+      {
+        type: "p",
+        text: "February is peak calving season across the wider ecosystem, with newborn wildebeest and zebra drawing lions, cheetahs and leopards. Skies are often clear, rates are still lower than the migration peak and the reserve is relatively quiet outside half-term holidays.",
+      },
+      { type: "h3", text: "March" },
+      {
+        type: "p",
+        text: "The long rains usually begin late in March. The plains turn green, flowers appear and visitor numbers fall, while game viewing remains good. Rates drop and afternoon showers are common, so a flexible itinerary and a 4x4 are sensible.",
+      },
+      { type: "h3", text: "April" },
+      {
+        type: "p",
+        text: "April is typically the wettest month, with lush scenery and some muddy tracks. It is one of the quietest and cheapest times to visit, and photographers value the dramatic skies. Choose a lodge on a conservancy with all-weather access if you travel now.",
+      },
+      { type: "h3", text: "May" },
+      {
+        type: "p",
+        text: "The long rains ease through May and the plains are at their greenest. It is still much quieter than the summer, with low rates and good birdlife. By the end of the month the dry season is approaching and the herds begin to move north.",
+      },
+      { type: "h3", text: "June" },
+      {
+        type: "p",
+        text: "June marks the start of the dry season. Game viewing becomes easier as animals gather near water and the grass shortens, and the first wildebeest often reach the Mara by late June. It is a strong shoulder month with lower prices and fewer visitors than July and August.",
+      },
+      { type: "h3", text: "July" },
+      {
+        type: "p",
+        text: "The Great Migration arrives in the Mara ecosystem in force, and river crossings become possible depending on rainfall. July is busy and prices rise sharply, so book camps, flights and vehicles as early as you can.",
+      },
+      { type: "h3", text: "August" },
+      {
+        type: "p",
+        text: "August is peak migration season and the classic month for Mara River crossings. Wildlife viewing is exceptional, but this is also the busiest and most expensive period. Expect to reserve popular lodges nine to twelve months ahead.",
+      },
+      { type: "h3", text: "September" },
+      {
+        type: "p",
+        text: "September remains an excellent month for the migration, with large herds on the Mara plains and crossings still likely. The crowds ease slightly once the school holidays end, though rates stay at peak levels.",
+      },
+      { type: "h3", text: "October" },
+      {
+        type: "p",
+        text: "The herds are still in the Mara for much of October before beginning to move south again. Game viewing remains superb and the light is excellent for photography. Late October can offer better availability and slightly softer prices than August.",
+      },
+      { type: "h3", text: "November" },
+      {
+        type: "p",
+        text: "The short rains arrive, usually as brief afternoon or evening showers rather than all-day rain. Rates fall, vehicles thin out and the Mara is green and full of young animals. It is one of the best value months for travellers who do not need to see a river crossing.",
+      },
+      { type: "h3", text: "December" },
+      {
+        type: "p",
+        text: "Early December is a green-season bargain before the Christmas and New Year peak. The short rains usually ease, the plains are lush and resident wildlife is easy to find. From around 20 December rates and demand jump sharply, so book early if you want to travel over the holidays.",
       },
       {
         type: "h2",
@@ -111,6 +190,18 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       {
         q: "What is the weather like in the Masai Mara?",
         a: "Days are warm, typically 25–30°C, with cool mornings and evenings. The long rains fall around March to May and the short rains around November to December. June to October is the driest period and July to October is the busiest.",
+      },
+      {
+        q: "What is the best time to go to the Masai Mara?",
+        a: "For the Great Migration, go between July and October. For calving-season predator action and fewer crowds, January and February are excellent. For the best value, lush scenery and quiet game drives, choose the green season in March to May or November, or the shoulder months of June and early December.",
+      },
+      {
+        q: "Is July or August better for the Great Migration?",
+        a: "Both are excellent, but August historically offers the highest chance of dramatic Mara River crossings. July has good herds and slightly lower prices, while late July and August are the peak. Migration timing varies with rainfall each year, so build flexibility into your dates if crossings are your priority.",
+      },
+      {
+        q: "What is the cheapest time to visit the Masai Mara?",
+        a: "The long-rains months of April and May usually have the lowest lodge rates, followed by November and early March. Late June and early December are good shoulder-season values with better weather. The most expensive periods are July to October, the Christmas and New Year holidays, and the January–February calving peak.",
       },
     ],
   },
@@ -299,6 +390,39 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
         type: "p",
         text: "The classic East African trip pairs a northern-circuit safari in Tanzania — Tarangire, Serengeti and Ngorongoro — with a Zanzibar beach stay. Scheduled flights connect Arusha or Serengeti airstrips to Zanzibar in about one to two hours. A typical itinerary uses 5–7 days for safari and 4–5 nights in Zanzibar, though we tailor the balance to your dates.",
       },
+      {
+        type: "h2",
+        text: "Zanzibar Safari Packages: What's Included",
+      },
+      {
+        type: "p",
+        text: "A **Zanzibar safari package** combines mainland game viewing with a beach stay on the Spice Island in one booking. In practice that means a private 4x4 and guide on safari, park fees, lodge accommodation and meals as specified, the internal flight between the safari and Zanzibar, airport transfers and your Zanzibar resort or villa. International flights, visas, travel insurance and personal spending are usually extra.",
+      },
+      {
+        type: "ul",
+        items: [
+          "[6-Day Tanzania Northern Circuit Safari](/holiday-packages/tanzania-northern-circuit) plus 4–5 nights in Zanzibar — Tarangire, Lake Manyara, Serengeti and Ngorongoro followed by the beach.",
+          "[Zanzibar Island Holiday](/holiday-packages/zanzibar-island) — a 6-day island stay with Stone Town, spice tours, Mnemba Atoll snorkelling and Kendwa or Nungwi beaches that can be added to any safari.",
+          "[14-Day Tanzania Safari & Zanzibar Honeymoon](/honeymoon-packages/tanzania-safari-zanzibar) — a luxury honeymoon combining the Serengeti, Ngorongoro Crater, a balloon safari and a Zanzibar beach villa.",
+          "[12-Day Kenya/Tanzania Safari](/holiday-packages/kenya-tanzania-combo) — add Zanzibar at the end for a three-country East African trip.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Tanzania Safari and Zanzibar Packages: How Long to Plan",
+      },
+      {
+        type: "p",
+        text: "Most **Tanzania safari and Zanzibar packages** run for 10 to 14 days. A 10-day trip usually covers the Serengeti and Ngorongoro with four nights in Zanzibar; 12 days adds Tarangire or Lake Manyara and five beach nights; 14 days allows a slower pace with a luxury camp in the Serengeti, a full crater descent and six nights on the island. If you only have a week, choose either a focused safari or a beach holiday and save the combination for when you have more time.",
+      },
+      {
+        type: "h2",
+        text: "Zanzibar Honeymoon Packages",
+      },
+      {
+        type: "p",
+        text: "For honeymooners, Zanzibar is the classic beach finale to a Tanzania safari: private villas with pools, candlelit dinners on the sand, a sunset dhow cruise and spa treatments for two. Our [Zanzibar honeymoon packages](/honeymoon-packages/zanzibar-honeymoon) cover seven-day private-villa stays, while the [Tanzania safari and Zanzibar honeymoon](/honeymoon-packages/tanzania-safari-zanzibar) adds a week of Serengeti and Ngorongoro game viewing. You can compare every romantic option on our [honeymoon packages](/honeymoon-packages) page.",
+      },
       { type: "h2", text: "Frequently Asked Questions" },
       { type: "faq" },
     ],
@@ -306,6 +430,22 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       {
         q: "When is the best time to visit Zanzibar?",
         a: "The driest, sunniest months are June to October and January to February. March to May is the long rainy season with lower rates, and November to December brings short showers and high humidity.",
+      },
+      {
+        q: "What is a Zanzibar safari package?",
+        a: "A Zanzibar safari package combines a mainland Tanzania safari — usually Tarangire, the Serengeti and the Ngorongoro Crater — with a beach stay in Zanzibar. It typically includes a private 4x4 and guide, park fees, accommodation, the flight to Zanzibar, airport transfers and your choice of beach resort or villa.",
+      },
+      {
+        q: "How many days do you need for a Tanzania safari and Zanzibar?",
+        a: "Plan at least 10 days: five to six days on safari and four to five nights in Zanzibar. Twelve to fourteen days gives a more relaxed pace, with more time in the Serengeti and a full week on the island.",
+      },
+      {
+        q: "Which Zanzibar honeymoon package is best?",
+        a: "For a beach-only honeymoon, the 7-day Zanzibar Honeymoon Paradise with a private villa and pool is the most popular. For a safari-and-beach honeymoon, the 14-day Tanzania Safari & Zanzibar Honeymoon combines luxury Serengeti and Ngorongoro camps, a balloon safari and a Zanzibar beach stay.",
+      },
+      {
+        q: "Can I combine Zanzibar with a Kenya safari?",
+        a: "Yes. Add a Zanzibar beach stay to a Kenya safari or to our 12-day Kenya/Tanzania combo. Flights connect Nairobi, Kilimanjaro and Zanzibar, so the routing is straightforward and we arrange the flights and transfers as part of one itinerary.",
       },
       {
         q: "Which part of Zanzibar is best for swimming?",
@@ -537,14 +677,19 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       "A luxury Kenya safari means a private vehicle and guide, well-located lodges or camps and a flexible day-by-day itinerary.",
       "The Masai Mara is the classic anchor; add Amboseli, Laikipia, Samburu or the Rift Valley lakes for a more varied trip.",
       "Lodge choice matters more than a long list of activities: location and guiding determine what you actually see.",
+      "Kenya has no single official star-rating scheme for safari lodges; '5-star' is shorthand for top-tier comfort, service and location, so check what is actually included.",
+      "Indicative rates for the safari portion are roughly US$500–750 per person per day for entry-level luxury and US$900–1,500+ for top-tier camps, confirmed by a written quote.",
       "Rates depend on season, lodge tier, park fees and flights; migration season should be booked well ahead.",
     ],
   },
 
   "maasai-culture-guide": {
+    title: "Maasai Culture and Traditions: Religion, Customs & Etiquette",
     updated: "2026-12-19",
     takeaways: [
       "The Maasai are a Nilotic pastoralist community living across southern Kenya and northern Tanzania.",
+      "They are best known for cattle herding, the red shuka, intricate beadwork, age sets and the adumu jumping dance.",
+      "Traditional Maasai religion centres on a single creator god, Engai (Enkai); many Maasai today are Christian or Muslim while retaining traditional beliefs.",
       "Their culture is centred on cattle, age sets, oral storytelling, beadwork and the red shuka cloth.",
       "Ask permission before photographing people or villages, dress modestly and respect a refusal.",
       "Choose community-run or conservancy-linked cultural visits and buy crafts directly from makers where possible.",
@@ -557,11 +702,74 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       },
       {
         type: "h2",
+        text: "What are the Maasai known for?",
+      },
+      {
+        type: "p",
+        text: "The Maasai are best known for their cattle-centred pastoral way of life, their bright red shuka cloth, layered beadwork and the jumping dance (adumu) performed by moran, the young warrior age set. They are also recognised for their tall, lean build, their homes (manyatta) built from mud, sticks and grass, their close relationship with the wildlife of the Rift Valley, and their reputation as herders, trackers and, increasingly, conservationists and safari guides.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Cattle herding** — cattle are the heart of Maasai wealth, identity and diet, and are traditionally exchanged at marriage and ceremonies.",
+          "**The red shuka** — a red blanket worn wrapped around the body, now a globally recognised symbol of Maasai identity.",
+          "**Beadwork** — colourful beaded collars, necklaces and bracelets, made mostly by women and worn at ceremonies and in daily life.",
+          "**Age sets and the moran** — groups of men pass through life stages together, with young moran historically responsible for protecting livestock.",
+          "**The adumu jumping dance** — a competitive vertical jumping dance performed by moran at celebrations and ceremonies.",
+          "**Oral storytelling** — history, values and practical knowledge are passed down through stories, songs and proverbs.",
+        ],
+      },
+      {
+        type: "h2",
         text: "Who are the Maasai?",
       },
       {
         type: "p",
         text: "The Maasai are a Nilotic people whose traditional homeland stretches across the Rift Valley from Laikipia and Samburu in Kenya to the Ngorongoro area in Tanzania. They speak Maa and traditionally measure wealth in cattle, which provide milk, meat, blood and a central place in social life. Many communities live near the great wildlife reserves, making them vital partners in conservation and tourism.",
+      },
+      {
+        type: "h2",
+        text: "Maasai culture and traditions",
+      },
+      {
+        type: "p",
+        text: "Maasai culture is built around family, livestock and the land. It is not a single frozen tradition: communities across Kenya and Tanzania differ in dress, language use and ceremony, and many Maasai move between pastoral life, education, paid work and modern city life while keeping their customs.",
+      },
+      {
+        type: "h3",
+        text: "Cattle, food and daily life",
+      },
+      {
+        type: "p",
+        text: "Cattle provide milk, meat and historically blood, which was mixed with milk and drunk especially by moran and after ceremonies. Today most Maasai households also eat maize meal (ugali), vegetables, beans, rice and chapati, and many families keep shop-bought staples alongside their herds. A homestead, or boma, is a circle of mud-and-dung houses (manyatta) enclosed by a thorn fence to protect livestock at night, and daily life is divided between herding, milking, cooking, building and repairing homes, and caring for children.",
+      },
+      {
+        type: "h3",
+        text: "Clothing, beadwork and body adornment",
+      },
+      {
+        type: "p",
+        text: "The red shuka is the most visible item of Maasai dress, often worn with a walking stick and sandals. Women wear beaded collars and necklaces, and both men and women may wear beaded bracelets and earrings. Bead colours carry meanings — red, for example, is associated with bravery and cattle, while blue, white, green and orange have their own associations — and beadwork is also a source of income for many women's groups. Stretched earlobes, once common among elders, are now less widespread among younger generations.",
+      },
+      {
+        type: "h3",
+        text: "Music, dance and ceremonies",
+      },
+      {
+        type: "p",
+        text: "Music and dance are central to Maasai ceremonies, including coming-of-age rituals and celebrations. The adumu, often called the jumping dance, is performed by moran who take turns leaping while others sing and chant. Other ceremonies mark stages of life such as naming, initiation and marriage, and Christian or Muslim observances have been woven into many communities' calendars. If you are invited to watch a ceremony, follow your host's lead, stay on the edge of the circle and ask before filming.",
+      },
+      {
+        type: "h2",
+        text: "Maasai religion and beliefs",
+      },
+      {
+        type: "p",
+        text: "Traditional Maasai religion centres on a single creator god, **Engai** (also spelled Enkai), who is associated with the sky and provides rain, grass and cattle. Engai is often described as having two aspects: Engai Narok, the black or benevolent god of rain and fertility, and Engai Na-nyokie, the red or vengeful god associated with drought and hardship. Cattle are seen as a gift from Engai, which is why they hold such a central place in Maasai life.",
+      },
+      {
+        type: "p",
+        text: "Ritual leaders known as laibon (sometimes called spiritual leaders or healers) traditionally advise on ceremonies, health and community matters. Today most Maasai identify as Christian, with a significant Muslim minority, especially in coastal and Tanzanian communities, while many still take part in traditional ceremonies and consult elders or laibon. When visiting, treat these beliefs with respect: listen if someone explains them, do not dismiss them as superstition, and never treat ceremonies or prayers as a performance put on for photographs.",
       },
       {
         type: "h2",
@@ -622,6 +830,30 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       {
         q: "What is the Maasai greeting?",
         a: "Sopa is a common Maa greeting meaning hello. A friendly smile and asking your guide to help with a few words goes a long way.",
+      },
+      {
+        q: "What are the Maasai known for?",
+        a: "The Maasai are known for cattle herding, the red shuka cloth, intricate beadwork, the adumu jumping dance, their age-set system and the moran warrior tradition. They are also widely recognised for living alongside wildlife in the Rift Valley and for working as guides, trackers and conservationists.",
+      },
+      {
+        q: "What is Maasai religion?",
+        a: "Traditional Maasai religion worships a single creator god, Engai (Enkai), associated with the sky, rain and cattle, with benevolent and vengeful aspects. Ritual leaders called laibon traditionally guide ceremonies and healing. Most Maasai today are Christian and a significant minority are Muslim, while many still observe traditional ceremonies and beliefs alongside their faith.",
+      },
+      {
+        q: "What are Maasai culture and traditions?",
+        a: "Maasai culture centres on cattle, family and community. Key traditions include age sets that mark life stages, the moran warrior period, beadwork, the red shuka, oral storytelling, music and the adumu jumping dance. Many traditions are adapting to modern life while remaining an important part of Maasai identity.",
+      },
+      {
+        q: "What language do the Maasai speak?",
+        a: "The Maasai speak Maa (also called Ol Maa), a Nilotic language closely related to Samburu. Many Maasai also speak Swahili and English, particularly those working in tourism, education and conservation.",
+      },
+      {
+        q: "What do the Maasai eat?",
+        a: "Traditionally the Maasai diet centred on milk, meat and blood from cattle. Today most households also eat maize meal (ugali), vegetables, beans, rice and chapati, while milk and grilled meat remain important, especially at ceremonies and celebrations.",
+      },
+      {
+        q: "Can tourists visit a Maasai village in Kenya?",
+        a: "Yes, many community-run villages and conservancies welcome visitors. Choose a visit arranged with community consent through a reputable operator or conservancy, ask before taking photos, dress modestly, follow your host's guidance and buy crafts directly from makers where possible.",
       },
     ],
   },
@@ -694,7 +926,7 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       },
       {
         type: "p",
-        text: "Diani pairs naturally with Kenya's southern parks. You can combine Amboseli, Tsavo West and Tsavo East with a few nights on the beach, or add Diani to a longer Masai Mara itinerary with a domestic flight. Browse our [beach holidays](/beach-holidays) for coastal itineraries, or ask us to build a tailor-made trip that links Amboseli, Tsavo and Diani.",
+        text: "Diani pairs naturally with Kenya's southern parks. You can combine Amboseli, Tsavo West and Tsavo East with a few nights on the beach, or add Diani to a longer Masai Mara itinerary with a domestic flight. Browse our [beach holidays](/beach-holidays) for coastal itineraries, or ask us to build a tailor-made trip that links Amboseli, Tsavo and Diani. If you are comparing Indian Ocean coasts, our [Zanzibar travel guide](/travel-guide/zanzibar-travel-guide) covers the Spice Island's beaches and safari combinations, and our [honeymoon packages](/honeymoon-packages) compare Diani and Zanzibar stays.",
       },
       { type: "h2", text: "Frequently Asked Questions" },
       { type: "faq" },
@@ -766,7 +998,7 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       },
       {
         type: "h2",
-        text: "Amboseli vs Masai Mara comparison",
+        text: "Amboseli National Park vs Masai Mara: side-by-side comparison",
       },
       {
         type: "ul",
@@ -785,6 +1017,26 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       {
         type: "p",
         text: "Yes, and many travellers do. A 6-day itinerary can link the Mara with Lake Nakuru and Amboseli; 7 or 8 days adds Lake Naivasha and a more relaxed pace. The drive between Amboseli and the Mara takes most of a day via Nairobi, so a night in Nairobi or Naivasha can break up the journey.",
+      },
+      {
+        type: "h2",
+        text: "Amboseli to Masai Mara: how to get between them",
+      },
+      {
+        type: "p",
+        text: "Amboseli and the Masai Mara sit on opposite sides of southern Kenya, roughly 500 km apart by road. There is no direct scheduled flight between the two parks, so you have two practical options:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Fly via Nairobi:** a short flight from Amboseli airstrip to Wilson Airport takes about 45 minutes, then another light-aircraft flight from Wilson to a Mara airstrip takes around 45–60 minutes. This is the fastest and most comfortable option, and allows you to connect the same day if timings suit.",
+          "**Drive via Nairobi:** the road journey takes around 9–11 hours in total via Nairobi, so most travellers break it with a night in Nairobi or at Lake Naivasha, adding a Rift Valley stop to the itinerary.",
+          "**A common routing:** Nairobi → Amboseli (2 nights) → Lake Naivasha or Nairobi (1 night) → Masai Mara (3 nights) → Nairobi. It gives you elephants and Kilimanjaro first, then the big-cat country of the Mara.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Whichever way you travel, we book the internal flights, transfers and park fees as part of one itinerary so the connections are coordinated. Our [6-day Mara, Nakuru and Amboseli safari](/holiday-packages/mara-nakuru-amboseli-6-days-group) follows this classic combination.",
       },
       { type: "h2", text: "Frequently Asked Questions" },
       { type: "faq" },
@@ -806,10 +1058,27 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
         q: "How many days do you need to visit Amboseli and the Masai Mara?",
         a: "Plan at least six days to see both parks without rushing. Seven to eight days allows time for Lake Nakuru or Lake Naivasha as well.",
       },
+      {
+        q: "What is the difference between Amboseli National Park and the Masai Mara?",
+        a: "Amboseli is a compact park (about 392 km²) famous for large elephant herds and views of Mount Kilimanjaro, and it is closer to Nairobi. The Masai Mara is much larger (about 1,510 km² plus conservancies) and is stronger for big-cat density, the Great Migration from July to October and the widest choice of lodges and camps.",
+      },
+      {
+        q: "How do you get from Amboseli to the Masai Mara?",
+        a: "The quickest way is to fly via Nairobi Wilson Airport: about 45 minutes from Amboseli to Wilson, then roughly 45–60 minutes onward to a Mara airstrip. By road the journey is around 9–11 hours via Nairobi, so most itineraries break it with a night in Nairobi or at Lake Naivasha.",
+      },
+      {
+        q: "How far is Amboseli from the Masai Mara?",
+        a: "Amboseli and the Masai Mara are roughly 500 km apart by road, a drive of about 9–11 hours depending on traffic and the exact camps. Flying via Nairobi takes around two to two and a half hours in total including the connection.",
+      },
+      {
+        q: "Is Amboseli or the Masai Mara better for a first safari?",
+        a: "Both work well. Choose Amboseli if you have limited time, want a shorter transfer from Nairobi and prioritise elephants and Kilimanjaro views. Choose the Mara if you want the classic big-cat safari, the migration or a longer itinerary in one region. With six days or more, combining both gives the most complete first safari.",
+      },
     ],
   },
 
   "sustainable-tourism-kenya": {
+    title: "Sustainable Tourism in Kenya: Ecotourism Facts & Responsible Travel",
     updated: "2026-12-19",
     takeaways: [
       "Sustainable safaris protect wildlife and habitats, support local communities and reduce waste and carbon.",
@@ -832,11 +1101,46 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       },
       {
         type: "h2",
-        text: "Choose eco-certified accommodation",
+        text: "Ecotourism in Kenya: definition and key facts",
       },
       {
         type: "p",
-        text: "One of the most impactful decisions you can make is where you stay. Look for lodges and camps with Eco-Rating Certification from Eco-Tourism Kenya, which assesses energy, water, waste, community engagement and conservation. Properties such as Campi ya Kanzi in the Chyulu Hills and Saruni Samburu in northern Kenya are examples of sustainable luxury, using solar power, harvesting rainwater and employing local staff with fair wages and benefits. Many conservancy camps also pay community leases and conservation fees that directly protect wildlife habitat.",
+        text: "**Ecotourism in Kenya** is responsible travel to natural areas that conserves wildlife and habitats, sustains local livelihoods and involves communities in decisions about the land they live on. Kenya is one of the birthplaces of the modern ecotourism movement, and several features make its model distinctive:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Wildlife is the backbone of tourism.** Kenya's national parks, reserves, marine parks and sanctuaries protect wildlife across roughly 8% of the country's land area, while community and private conservancies add millions more hectares.",
+          "**Community conservancies matter.** Conservancies in Laikipia, Samburu, the Maasai Mara and southern Kenya lease land from communities and share tourism income, giving local people a direct stake in protecting wildlife.",
+          "**Eco-Tourism Kenya runs an eco-rating.** The Eco-Rating Certification awards Silver, Gold and Platinum levels to hotels and camps based on energy, water, waste, community engagement and conservation.",
+          "**Plastic rules are strict.** Kenya banned single-use plastic bags in 2017 and restricts single-use plastics in protected areas and beaches.",
+          "**Tourism is a major part of the economy.** Travel and tourism supports hundreds of thousands of jobs and is one of Kenya's largest sources of foreign exchange, which is why protecting the resource matters for the country as well as for wildlife.",
+          "**The sector is licensed and regulated.** Tourism businesses are licensed by the Tourism Regulatory Authority, and park rules are enforced by the Kenya Wildlife Service and county authorities.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Advantages of ecotourism in Kenya",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Protects wildlife and habitat:** tourism revenue funds rangers, anti-poaching work, conservancy leases and habitat restoration.",
+          "**Creates local jobs:** guides, trackers, camp staff, drivers, cooks, artisans and conservancy employees earn income from well-run tourism.",
+          "**Strengthens community services:** conservancy and park fees often support schools, clinics, water projects and roads near wildlife areas.",
+          "**Keeps culture alive:** community-run cultural visits and craft cooperatives can create income while supporting Maasai and other communities' traditions.",
+          "**Reduces environmental impact:** eco-rated lodges use solar power, harvest rainwater, treat waste and source food locally, lowering their footprint.",
+          "**Spreads tourism beyond the famous parks:** conservancies and less-visited parks draw visitors to areas that need income, reducing pressure on the Maasai Mara and Amboseli during peak season.",
+          "**Educates travellers:** good guides explain ecology, conservation challenges and local history, turning a holiday into lasting support for the region.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Eco-Tourism Kenya certification and eco-rated lodges",
+      },
+      {
+        type: "p",
+        text: "One of the most impactful decisions you can make is where you stay. Look for lodges and camps with **Eco-Rating Certification from Eco-Tourism Kenya (ETK)**, which assesses energy, water, waste, community engagement and conservation. Campi ya Kanzi in the Chyulu Hills and Saruni Samburu in northern Kenya are well-known examples of sustainable safari properties, using solar power, harvesting rainwater and employing local staff with fair wages and benefits. Many conservancy camps also pay community leases and conservation fees that directly protect wildlife habitat. You can ask any lodge how it is rated, how it reduces energy and water use and what it contributes to the surrounding community.",
       },
       {
         type: "h2",
@@ -903,6 +1207,60 @@ export const GUIDE_ENHANCEMENTS: Record<string, GuideEnhancement> = {
       {
         q: "How do safaris benefit local communities?",
         a: "Safaris can create jobs for guides, camp staff and drivers, support local suppliers and pay community conservancy fees that fund schools, clinics and wildlife protection. Choosing a transparent operator and buying crafts directly helps ensure the money stays local.",
+      },
+      {
+        q: "What is ecotourism in Kenya?",
+        a: "Ecotourism in Kenya is responsible travel to natural areas that protects wildlife and habitats, supports local communities and helps travellers learn about conservation. It combines eco-rated lodges and camps, community conservancies, guided wildlife viewing and cultural visits run with community consent.",
+      },
+      {
+        q: "What are the advantages of ecotourism in Kenya?",
+        a: "Ecotourism in Kenya protects wildlife and habitats, creates jobs for guides and camp staff, funds schools and clinics through conservancy fees, keeps Maasai and other cultural traditions alive through community-run tourism, and spreads income beyond the most famous parks. It also encourages lodges to use solar power, save water and cut waste.",
+      },
+      {
+        q: "What are some facts about ecotourism in Kenya?",
+        a: "Kenya's national parks, reserves and sanctuaries protect wildlife across roughly 8% of the country's land area, with conservancies adding millions more hectares. Community conservancies give local people a share of tourism income. Kenya banned single-use plastic bags in 2017, and Eco-Tourism Kenya awards Silver, Gold and Platinum eco-ratings to hotels and camps that meet its environmental and community standards.",
+      },
+      {
+        q: "Which Kenyan safari lodges are eco-certified?",
+        a: "Look for the Eco-Tourism Kenya Eco-Rating logo, with Silver, Gold and Platinum levels. Well-known sustainable properties include Campi ya Kanzi in the Chyulu Hills and Saruni Samburu in northern Kenya. Many conservancy camps also publish their conservation and community commitments, so ask any lodge directly about energy, water, waste and community projects.",
+      },
+    ],
+  },
+
+  "kenya-tanzania-safari-with-indian-food": {
+    title: "Kenya & Tanzania Safari Packages with Indian Food: Meal Guide",
+    updated: "2026-12-19",
+    takeaways: [
+      "Indian food can be arranged on Kenya and Tanzania safaris with advance notice: tell your operator at the enquiry stage and get written confirmation of what each lodge can provide.",
+      "Vegetarian, Jain and halal meals are possible at many lodges and camps, but small remote camps usually offer simpler options than large lodges with an Indian chef.",
+      "Nairobi's Parklands and Westlands have excellent Indian restaurants, and Swahili-Indian dishes such as biryani and pilau are local staples on the coast and in Zanzibar.",
+      "Ask for packed Indian lunches on long driving days, and carry sealed snacks such as khakhra, thepla and nuts for game drives.",
+      "Our 12-day Kenya/Tanzania combo can be planned around Indian, vegetarian, Jain or halal meals lodge by lodge.",
+    ],
+    faqs: [
+      {
+        q: "Can I get Indian food on a Kenya and Tanzania safari?",
+        a: "Yes, with advance notice. Most larger safari lodges and many tented camps can prepare Indian and vegetarian dishes — dal, rice, chapati, vegetable curry, paneer and fresh fruit — when your tour operator tells them before arrival. Small remote camps usually offer simpler vegetarian options, so confirm lodge by lodge in writing.",
+      },
+      {
+        q: "Can safari lodges cater for Jain food?",
+        a: "Many lodges can prepare Jain meals with advance notice, but it must be arranged specifically because traditional Jain food avoids onions, garlic and root vegetables such as potatoes and carrots. Tell your operator at the enquiry stage so each lodge can plan ingredients and confirm what it can provide.",
+      },
+      {
+        q: "Is halal food available on safari in Kenya and Tanzania?",
+        a: "Halal meat can be arranged at many lodges and camps with advance notice, and some properties are Muslim-owned. Availability varies by location, so ask your operator to confirm it for each lodge on your itinerary. Seafood and vegetarian dishes are widely available as alternatives.",
+      },
+      {
+        q: "Do safari lodges have Indian chefs?",
+        a: "Some larger lodges and city hotels employ Indian chefs, particularly those that host guests from India regularly, but many bush camps do not. Camps without a dedicated Indian chef can often still prepare simple Indian meals such as dal, rice, chapati and vegetable curry. We tell you honestly which properties have an Indian chef and which offer simpler options.",
+      },
+      {
+        q: "Can you arrange Indian food on a Kenya/Tanzania combo package?",
+        a: "Yes. On our 12-day Kenya/Tanzania combo we pass your dietary requirements to every lodge and camp, confirm in writing what each property can provide, arrange Indian meals in Nairobi and Arusha, and request packed Indian lunches for long driving days.",
+      },
+      {
+        q: "How do I book a Kenya and Tanzania safari with Indian food?",
+        a: "Send us your travel dates, group size, budget and dietary requirements through our contact page or WhatsApp. We will propose an itinerary, confirm the Indian and vegetarian meal arrangements at each lodge, and send a day-by-day written quote showing what is included.",
       },
     ],
   },

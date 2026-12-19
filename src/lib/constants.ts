@@ -13,6 +13,13 @@ import {
   luxuryKenyaFaqs,
   luxuryKenyaSections,
 } from "@/lib/articles/luxury-safari-lodges-kenya";
+import {
+  INDIAN_FOOD_H1,
+  INDIAN_FOOD_META_DESCRIPTION,
+  INDIAN_FOOD_META_TITLE,
+  indianFoodFaqs,
+  indianFoodSections,
+} from "@/lib/articles/kenya-tanzania-safari-indian-food";
 
 export const COMPANY = {
   name: "Ready Set Go Tours & Travel",
@@ -1583,6 +1590,9 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 1,
     slug: "best-time-to-visit-masai-mara",
     title: "Best Time to Visit Masai Mara: A Complete Month-by-Month Guide",
+    metaTitle: "Best Time to Visit Masai Mara: Month-by-Month Guide",
+    metaDescription:
+      "Best time to visit the Masai Mara month by month: Great Migration timing, calving season, weather, crowds and rates to help you plan your Kenya safari.",
     excerpt: "Planning your Masai Mara safari? Discover the best months for Great Migration viewing, calving season, and photography conditions.",
     content: [
       "The Masai Mara National Reserve offers exceptional wildlife viewing year-round, but the best time to visit depends entirely on what you want to see. The reserve's location in the Great Rift Valley creates distinct wet and dry seasons that dramatically influence animal behavior and concentration. Understanding these seasonal patterns is key to planning your dream safari.",
@@ -1613,6 +1623,9 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 3,
     slug: "zanzibar-travel-guide",
     title: "Zanzibar Travel Guide: Beaches, Culture & Spice Island Adventures",
+    metaTitle: "Zanzibar Travel Guide: Beaches, Safari Packages & Honeymoons",
+    metaDescription:
+      "Zanzibar travel guide: the best beaches, Stone Town, when to go, and how to combine Zanzibar safari packages and honeymoons with a Tanzania safari.",
     excerpt: "Discover the magic of Zanzibar - from Stone Town's ancient alleys to the pristine beaches of Nungwi. Your complete island guide.",
     content: [
       "Zanzibar, the Spice Island of Tanzania, is a dream destination that blends pristine tropical beaches with a rich tapestry of history and culture. Located just 40 kilometers off the Tanzanian coast, this semi-autonomous archipelago offers something for every type of traveler - from history buffs to beach lovers to adventure seekers.",
@@ -1677,8 +1690,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: 7,
     slug: "maasai-culture-guide",
-    title: "Maasai Culture: Traditions, Customs & Visiting Etiquette",
-    excerpt: "Respectful cultural tourism guide to the Maasai people - their history, traditions, and how to visit communities responsibly.",
+    title: "Maasai Culture and Traditions: Religion, Customs & Etiquette",
+    metaTitle: "Maasai Culture & Traditions: Religion, Customs & Etiquette",
+    metaDescription:
+      "Explore Maasai culture and traditions: what the Maasai are known for, religion, beadwork, age sets, food and respectful village-visit etiquette in Kenya.",
+    excerpt: "Respectful cultural tourism guide to the Maasai people - their history, traditions, religion, and how to visit communities responsibly.",
     content: [
       "The Maasai people are one of Africa's most recognizable and culturally distinct ethnic groups, with a history spanning centuries across Kenya and Tanzania. Known for their vibrant red shuka (blankets), intricate beadwork, and proud pastoralist traditions, the Maasai have maintained their cultural identity despite modernization pressures. Understanding and respecting their customs is essential for any meaningful cultural visit.",
       "When visiting a Maasai village, always ask for permission before taking photographs. The Maasai believe photographs can capture part of a person's spirit, and many elders prefer not to be photographed. If photography is allowed, a small donation or gift is customary. Dress modestly, covering shoulders and knees, and avoid public displays of affection. The traditional Maasai greeting, \"Sopa,\" is always appreciated.",
@@ -1708,6 +1724,9 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 9,
     slug: "amboseli-vs-masai-mara",
     title: "Amboseli vs Masai Mara: Which Kenyan Safari Destination Is Right for You?",
+    metaTitle: "Amboseli vs Masai Mara: Which Kenya Safari Is Right for You?",
+    metaDescription:
+      "Amboseli National Park vs Masai Mara compared: elephants, Kilimanjaro views, big cats, costs, travel time and how to combine both in one Kenya safari.",
     excerpt: "Compare Kenya's two most famous parks. Amboseli's Kilimanjaro views or Mara's Big Five density? We help you decide.",
     content: [
       "Choosing between Amboseli National Park and the Masai Mara National Reserve is one of the most common dilemmas facing safari travelers to Kenya. Both are world-class destinations, but they offer fundamentally different experiences. Your choice depends on what you want to see, when you want to travel, and what kind of landscape inspires you.",
@@ -1723,6 +1742,9 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 10,
     slug: "sustainable-tourism-kenya",
     title: "How to Travel Responsibly: Sustainable Tourism in Kenya",
+    metaTitle: "Sustainable Tourism in Kenya: Ecotourism Facts & Tips",
+    metaDescription:
+      "Ecotourism in Kenya explained: facts, advantages, Eco-Tourism Kenya certification, responsible wildlife viewing and tips for greener, more sustainable safaris.",
     excerpt: "Tips for eco-conscious travelers visiting Kenya. Support conservation, choose green lodges, and make a positive impact.",
     content: [
       "Sustainable tourism in Kenya is not just a trend - it is essential for preserving the country's extraordinary wildlife and ecosystems for future generations. As climate change and population growth put increasing pressure on natural resources, travelers have a critical role to play in supporting conservation efforts and local communities.",
@@ -1732,6 +1754,26 @@ export const BLOG_POSTS: BlogPost[] = [
     image: "/images/local/pin_02862248476996fc5de9e9aff97979ad.jpg",
     author: "Grace Akinyi",
     date: "March 22, 2024",
+    category: "Travel Tips",
+  },
+  {
+    id: 11,
+    slug: "kenya-tanzania-safari-with-indian-food",
+    title: INDIAN_FOOD_H1,
+    metaTitle: INDIAN_FOOD_META_TITLE,
+    metaDescription: INDIAN_FOOD_META_DESCRIPTION,
+    excerpt:
+      "How to plan Kenya and Tanzania safari packages with Indian food — vegetarian, Jain and halal meals at lodges, sample dishes, a 12-day itinerary and practical tips.",
+    sections: indianFoodSections,
+    faqs: indianFoodFaqs,
+    readTime: "10 min read",
+    content: [
+      "Kenya and Tanzania safari packages with Indian food are easier to arrange than many travellers expect. Larger lodges and many tented camps can prepare dal, rice, chapati, vegetable curries and paneer when they are told in advance, and Nairobi and Arusha have thriving Indian restaurant scenes.",
+      "This guide explains how to arrange vegetarian, Jain and halal meals on safari, what to expect at lodges and camps, what to pack and how our 12-day Kenya and Tanzania combo can be tailored around your diet.",
+    ],
+    image: "/images/local/pin_d21f86305bc5df0128814c1a93b7515a.jpg",
+    author: "Grace Akinyi",
+    date: "December 19, 2026",
     category: "Travel Tips",
   },
 ];

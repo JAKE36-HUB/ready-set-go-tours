@@ -7,9 +7,11 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Travel Guide & Blog",
+  title: {
+    absolute: "Kenya & Tanzania Safari Travel Guide: Tips & Guides",
+  },
   description:
-    "Expert travel tips, destination guides, and safari advice for Kenya and Tanzania. Plan your perfect East African adventure with insider knowledge.",
+    "Kenya and Tanzania safari travel guides: best time to visit the Masai Mara, Maasai culture, Zanzibar, Diani Beach, packing lists, luxury lodges and more.",
   openGraph: {
     url: "https://www.readysetgosafaris.com/travel-guide",
     title: `Travel Guide | ${COMPANY.name}`,

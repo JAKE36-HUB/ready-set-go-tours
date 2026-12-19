@@ -1,10 +1,11 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { USD_TO_KES, PLAN_SAFARI_ROUTE, whatsappPackageLink } from "@/lib/constants";
 import { getSupabase } from "@/lib/supabase";
 import { buildMetaDescription, dealMetaTitle } from "@/lib/seo";
+import { duplicateDealPackageSlug } from "@/lib/deal-package-map";
 import { TourPackageJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { Tag, Clock, Users, Gift, Percent, Star, Shield, Check, ArrowLeft, Calendar, Hotel, Utensils, MessageCircle, ArrowRight } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -16,7 +17,9 @@ export const dynamicParams = true;
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   try {
     const { data } = await getSupabase().from("deals").select("slug");
-    return (data ?? []).map((row) => ({ slug: row.slug }));
+    return (data ?? [])
+      .filter((row) => !duplicateDealPackageSlug(row.slug))
+      .map((row) => ({ slug: row.slug }));
   } catch {
     return [];
   }
@@ -32,6 +35,10 @@ function buildDescription(text: string): string {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const packageSlug = duplicateDealPackageSlug(slug);
+  if (packageSlug) {
+    return { alternates: { canonical: `/holiday-packages/${packageSlug}` } };
+  }
   let row: { title: string; description: string; image: string | null; dealPrice: number } | null = null;
   try {
     const { data } = await getSupabase()
@@ -104,6 +111,10 @@ export default async function DealDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  // Belt-and-braces: middleware normally 308s these before rendering.
+  const duplicatePackage = duplicateDealPackageSlug(slug);
+  if (duplicatePackage) permanentRedirect(`/holiday-packages/${duplicatePackage}`);
 
   let deal: DealRow | null = null;
   let related: DealRow[] = [];

@@ -11,6 +11,7 @@ import { detectEmail, detectPhone, type ChatRole } from "@/lib/chat"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
 import { displayPackageName } from "@/lib/package-name"
 import { isPackageHidden } from "@/lib/hidden-packages"
+import { dealHref } from "@/lib/deal-package-map"
 
 /**
  * Server-side brain for the website chat assistant.
@@ -134,7 +135,7 @@ function constantItems(): CatalogItem[] {
     kind: "deal" as const,
     name: item.title,
     slug: item.slug,
-    href: `/deals/${item.slug}`,
+    href: dealHref(item.slug),
     duration: item.duration,
     summary: item.description,
     highlights: [item.discount, ...(item.highlights ?? [])].filter(Boolean).slice(0, 5),

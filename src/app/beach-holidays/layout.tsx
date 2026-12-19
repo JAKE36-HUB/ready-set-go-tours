@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Beach Holidays & Coastal Getaways",
+  title: {
+    absolute: "Kenya & Tanzania Beach Holidays: Diani, Zanzibar & Lamu",
+  },
   description:
-    "Escape to pristine beaches along the Kenyan and Tanzanian coast. Diani Beach, Zanzibar, Watamu, and Lamu luxury beach holiday packages with expert planning.",
+    "Beach holiday packages in Kenya and Zanzibar: Diani Beach, Watamu, Lamu and Zanzibar resorts, with honeymoon add-ons and safari-and-beach combinations.",
   openGraph: {
     url: "https://www.readysetgosafaris.com/beach-holidays",
     title: "Beach Holidays | Ready Set Go Tours & Travel",

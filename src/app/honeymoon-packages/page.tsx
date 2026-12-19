@@ -1,13 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Heart, Quote, Star, Shield, Gift, MessageCircle, ArrowRight } from "lucide-react";
-import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { PLAN_SAFARI_ROUTE, whatsappLink } from "@/lib/constants";
 import { getSupabase } from "@/lib/supabase";
 import AnimatedSection from "@/components/AnimatedSection";
 import HoneymoonGrid, { type HoneymoonCard } from "@/components/HoneymoonGrid";
 
 export const revalidate = 3600;
+
+const HONEYMOON_FAQS = [
+  {
+    q: "Where can I find honeymoon safari packages with private villas, romantic extras and spa services?",
+    a: "We build them to order. Every honeymoon package on this page is private and tailor-made, and we regularly add private beach villas with pools, candlelit dinners on the sand, couples' spa treatments, champagne on arrival, rose-petal turndowns and room upgrades. Our 7-day Zanzibar Honeymoon Paradise is a private-villa escape, the 14-day Tanzania Safari & Zanzibar Honeymoon combines luxury Serengeti camps with a Zanzibar beach villa, and Kenya's Diani Beach honeymoon can include a private villa or resort suite. Tell us which extras matter to you and we will confirm what each property can provide in your written quote.",
+  },
+  {
+    q: "How much do honeymoon safari packages cost?",
+    a: "Costs depend on the destination, season, accommodation level and trip length. As an indicative guide, a 7-day private-villa Zanzibar honeymoon typically starts from around US$2,500–4,500 per person outside peak season, while a 14-day luxury Tanzania safari and Zanzibar honeymoon starts from around US$6,000–10,000 per person. Peak dates such as Christmas, New Year and July–August cost more. Send us your dates and budget for a personal quote.",
+  },
+  {
+    q: "What is the best honeymoon destination in East Africa?",
+    a: "It depends on the balance you want. Zanzibar and Diani Beach are best for a beach-first honeymoon with private villas and spa time. The Serengeti and Ngorongoro Crater in Tanzania and the Masai Mara in Kenya suit couples who want Big Five game drives and luxury tented camps. Many couples combine both: a week on safari followed by a week on the coast.",
+  },
+  {
+    q: "When is the best time to go on a safari and beach honeymoon?",
+    a: "June to October and January to February are the best months overall, combining dry safari weather with sunny beach days in Zanzibar and Diani. July to October is busiest and best for the Great Migration, while January to February brings calving season and fewer crowds. March to May offers lower rates and lush scenery with some rain.",
+  },
+  {
+    q: "Can we combine a Kenya safari with a Zanzibar honeymoon?",
+    a: "Yes. Combine the Masai Mara, Amboseli or Diani Beach with a Zanzibar beach stay — scheduled flights connect Nairobi and Mombasa with Zanzibar. We arrange flights, transfers, camps and beach accommodation as one itinerary, and our 12-day Kenya/Tanzania combo can be extended with Zanzibar nights.",
+  },
+];
 
 export default async function HoneymoonPage() {
   let packages: HoneymoonCard[] = [];
@@ -118,6 +141,55 @@ export default async function HoneymoonPage() {
               <p className="text-sm text-muted-foreground">Honeymoon Safari & Beach, 2025</p>
             </div>
           </AnimatedSection>
+        </div>
+      </section>
+
+      <FaqJsonLd faqs={HONEYMOON_FAQS} />
+
+      {/* Honeymoon FAQ & guides */}
+      <section className="px-6 pb-20">
+        <div className="mx-auto max-w-4xl">
+          <AnimatedSection>
+            <h2 className="mb-3 text-center font-display text-3xl font-normal text-foreground sm:text-4xl">
+              Honeymoon Safari <span className="italic text-accent">Questions</span>
+            </h2>
+            <p className="mx-auto mb-10 max-w-2xl text-center text-muted-foreground">
+              Private villas, romantic extras, spa services and the best time to travel — answered by our
+              safari specialists.
+            </p>
+          </AnimatedSection>
+          <div className="space-y-3">
+            {HONEYMOON_FAQS.map((faq) => (
+              <details
+                key={faq.q}
+                className="group rounded-2xl bg-card p-5 ring-1 ring-border open:shadow-md"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-foreground">
+                  <span>{faq.q}</span>
+                  <span className="mt-0.5 shrink-0 text-accent transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            {[
+              { href: "/honeymoon-packages/zanzibar-honeymoon", label: "Zanzibar Honeymoon" },
+              { href: "/honeymoon-packages/tanzania-safari-zanzibar", label: "Tanzania Safari & Zanzibar" },
+              { href: "/honeymoon-packages/diani-beach-honeymoon", label: "Diani Beach Honeymoon" },
+              { href: "/travel-guide/zanzibar-travel-guide", label: "Zanzibar Travel Guide" },
+              { href: "/travel-guide/diani-beach-guide", label: "Diani Beach Guide" },
+              { href: "/beach-holidays", label: "All Beach Holidays" },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex items-center gap-1.5 rounded-full bg-card px-4 py-2 text-sm font-medium text-foreground ring-1 ring-border transition-colors hover:text-accent"
+              >
+                {link.label} <ArrowRight className="size-3.5" />
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

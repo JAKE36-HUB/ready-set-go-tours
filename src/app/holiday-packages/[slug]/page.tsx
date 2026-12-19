@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { PAYMENT_POLICY, PLAN_SAFARI_ROUTE, whatsappPackageLink } from "@/lib/constants";
 import { getSupabase } from "@/lib/supabase";
 import { buildMetaDescription, tourMetaTitle } from "@/lib/seo";
-import { TourPackageJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
+import { TourPackageJsonLd, BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
+import { ArticleContent } from "@/components/ArticleContent";
+import { getPackageContent } from "@/lib/package-content";
 import {
   Clock, ArrowLeft, BadgeDollarSign,
   Hotel, Utensils, Car, Compass, MessageCircle, ArrowRight, CalendarHeart, Wallet, Sparkles,
@@ -207,8 +209,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pkg = await getPackage(slug);
   if (!pkg) return { title: "Package Not Found" };
 
-  const title = tourMetaTitle(pkg.slug, pkg.name, pkg.price);
-  const description = buildMetaDescription(pkg.description);
+  const override = getPackageContent(pkg.slug);
+  const title = override?.metaTitle ?? tourMetaTitle(pkg.slug, pkg.name, pkg.price);
+  const description = override?.metaDescription ?? buildMetaDescription(pkg.description);
 
   return {
     title,
@@ -235,6 +238,7 @@ export default async function HolidayPackagePage({ params }: Props) {
   const pkg = await getPackage(slug);
   if (!pkg) notFound();
 
+  const content = getPackageContent(pkg.slug);
   const typeLabel = typeLabelFor(pkg.type);
   const noun = pkg.type === "beach" ? "Holiday" : "Safari";
   const { ratesLines, otherNotes } = splitPackageNotes(pkg.notes);
@@ -272,6 +276,7 @@ export default async function HolidayPackagePage({ params }: Props) {
           { name: pkg.name, item: `/holiday-packages/${pkg.slug}` },
         ]}
       />
+      <FaqJsonLd faqs={content?.faqs ?? []} />
 
       {/* Hero */}
       <section className="relative h-[62vh] min-h-[460px] flex items-end overflow-hidden">
@@ -367,6 +372,7 @@ export default async function HolidayPackagePage({ params }: Props) {
           { id: "overview", label: "Overview" },
           { id: "highlights", label: "Highlights" },
           { id: "itinerary", label: "Day by Day" },
+          ...(content?.blocks?.length ? [{ id: "guide", label: "Tips & FAQs" }] : []),
           { id: "inclusions", label: "What's Included" },
         ]}
       />
@@ -382,6 +388,11 @@ export default async function HolidayPackagePage({ params }: Props) {
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">About this trip</p>
                   <h2 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">What this {noun.toLowerCase()} is like</h2>
                   <p className="text-muted-foreground leading-relaxed text-base sm:text-lg">{stripSeasonRates(pkg.description)}</p>
+                  {content?.overview?.map((paragraph) => (
+                    <p key={paragraph.slice(0, 48)} className="mt-4 text-muted-foreground leading-relaxed text-base sm:text-lg">
+                      {paragraph}
+                    </p>
+                  ))}
                   <div className="mt-6 rounded-2xl border border-primary/15 bg-primary/[0.04] p-5">
                     <div className="flex items-start gap-3">
                       <Sparkles className="size-5 text-primary shrink-0 mt-0.5" />
@@ -441,6 +452,14 @@ export default async function HolidayPackagePage({ params }: Props) {
               <div id="itinerary" className="scroll-mt-28">
                 <ItineraryAccordion itinerary={pkg.itinerary} />
               </div>
+
+              {content?.blocks?.length ? (
+                <div id="guide" className="scroll-mt-28">
+                  <AnimatedSection>
+                    <ArticleContent blocks={content.blocks} faqs={content.faqs} showCta={false} />
+                  </AnimatedSection>
+                </div>
+              ) : null}
             </div>
 
             {/* Sidebar */}

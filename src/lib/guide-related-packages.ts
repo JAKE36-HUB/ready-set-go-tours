@@ -180,4 +180,21 @@ export const GUIDE_RELATED_PACKAGES: Record<string, GuideRelatedPackage[]> = {
       blurb: "Time a Serengeti trip around the calving season.",
     },
   ],
+  "kenya-tanzania-safari-with-indian-food": [
+    {
+      name: "12 Days Kenya/Tanzania Safari",
+      href: "/holiday-packages/kenya-tanzania-combo",
+      blurb: "Mara, Serengeti and Ngorongoro with Indian meals arranged at each lodge.",
+    },
+    {
+      name: "6-Day Tanzania Northern Circuit Safari",
+      href: "/holiday-packages/tanzania-northern-circuit",
+      blurb: "Tarangire, Manyara, Serengeti and Ngorongoro, with Zanzibar add-on.",
+    },
+    {
+      name: "Zanzibar Island Holiday",
+      href: "/holiday-packages/zanzibar-island",
+      blurb: "Beach days with Swahili-Indian flavours and resort meal planning.",
+    },
+  ],
 };

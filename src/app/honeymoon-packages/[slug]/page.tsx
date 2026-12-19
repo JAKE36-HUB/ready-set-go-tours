@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { USD_TO_KES, PLAN_SAFARI_ROUTE, whatsappPackageLink, honeymoonPriceSuffix, type HoneymoonPriceBasis, type HoneymoonItineraryDay } from "@/lib/constants";
 import { getSupabase } from "@/lib/supabase";
 import { buildMetaDescription, tourMetaTitle } from "@/lib/seo";
-import { TourPackageJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
+import { TourPackageJsonLd, BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
+import { ArticleContent } from "@/components/ArticleContent";
+import { getHoneymoonContent } from "@/lib/package-content";
 import {
   Heart, Clock, MapPin, Check, ArrowLeft, Shield, Gift, Sparkles, MessageCircle, ArrowRight,
 } from "lucide-react"
@@ -45,9 +47,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   } catch {}
   if (!row) return {};
 
+  const override = getHoneymoonContent(slug);
   const base = /safari/i.test(row.name) ? row.name : `${row.name} Safari`;
-  const title = tourMetaTitle(slug, base, row.price);
-  const description = buildDescription(`${row.name}: ${row.description}`);
+  const title = override?.metaTitle ?? tourMetaTitle(slug, base, row.price);
+  const description = override?.metaDescription ?? buildDescription(`${row.name}: ${row.description}`);
 
   return {
     title: { absolute: title },
@@ -114,6 +117,8 @@ export default async function HoneymoonDetailPage({
   } catch {}
   if (!pkg) notFound();
 
+  const content = getHoneymoonContent(slug);
+
   return (
     <>
       <BreadcrumbJsonLd items={[
@@ -121,6 +126,7 @@ export default async function HoneymoonDetailPage({
         { name: "Honeymoon Packages", item: "/honeymoon-packages" },
         { name: pkg.name, item: `/honeymoon-packages/${slug}` },
       ]} />
+      <FaqJsonLd faqs={content?.faqs ?? []} />
       <TourPackageJsonLd
         name={pkg.name}
         description={pkg.description}
@@ -195,6 +201,11 @@ export default async function HoneymoonDetailPage({
               <AnimatedSection>
                 <h2 className="font-display text-2xl font-normal text-foreground mb-4">About This Package</h2>
                 <p className="text-muted-foreground leading-relaxed text-lg">{pkg.description}</p>
+                {content?.overview?.map((paragraph) => (
+                  <p key={paragraph.slice(0, 48)} className="mt-4 text-muted-foreground leading-relaxed text-lg">
+                    {paragraph}
+                  </p>
+                ))}
               </AnimatedSection>
 
               {pkg.itinerary && pkg.itinerary.length > 0 && (
@@ -224,6 +235,12 @@ export default async function HoneymoonDetailPage({
                   </ol>
                 </AnimatedSection>
               )}
+
+              {content?.blocks?.length ? (
+                <AnimatedSection>
+                  <ArticleContent blocks={content.blocks} faqs={content.faqs} showCta={false} />
+                </AnimatedSection>
+              ) : null}
 
               <AnimatedSection>
                 <h2 className="font-display text-2xl font-normal text-foreground mb-4">Highlights</h2>

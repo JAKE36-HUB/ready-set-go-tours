@@ -109,9 +109,12 @@ function CtaSection() {
 export function ArticleContent({
   blocks,
   faqs,
+  showCta = true,
 }: {
   blocks: ArticleBlock[];
   faqs?: ArticleFaq[];
+  /** Hide the article CTA when the blocks are embedded in a page with its own CTA. */
+  showCta?: boolean;
 }) {
   const toc = blocks
     .filter((b): b is Extract<ArticleBlock, { type: "h2" }> => b.type === "h2")
@@ -219,7 +222,7 @@ export function ArticleContent({
         }
       })}
 
-      <CtaSection />
+      {showCta && <CtaSection />}
     </div>
   );
 }

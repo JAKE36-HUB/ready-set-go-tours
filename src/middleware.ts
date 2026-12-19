@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase-server"
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 import { isAdminEmail } from "@/lib/admin-access"
+import { duplicateDealPackageSlug } from "@/lib/deal-package-map"
 
 // Old WordPress site URLs (still indexed by Google) → new site pages
 const WP_REDIRECTS: Record<string, string> = {
@@ -88,6 +89,17 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone()
     url.pathname = wpDest
     return NextResponse.redirect(url, 308)
+  }
+
+  // Duplicate deal URLs consolidate onto the richer holiday package page
+  if (barePath.startsWith("/deals/")) {
+    const dealSlug = barePath.slice("/deals/".length).toLowerCase()
+    const packageSlug = duplicateDealPackageSlug(dealSlug)
+    if (packageSlug) {
+      const url = request.nextUrl.clone()
+      url.pathname = `/holiday-packages/${packageSlug}`
+      return NextResponse.redirect(url, 308)
+    }
   }
 
   // Canonical lowercase paths (Google sometimes indexes capitalized URLs)

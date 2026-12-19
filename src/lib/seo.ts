@@ -99,15 +99,16 @@ export function dealMetaTitle(slug: string, fallbackName: string, _price?: numbe
 
 /** Short SERP titles for the travel guides that are long enough to get cut off. */
 const GUIDE_TITLES: Record<string, string> = {
-  "best-time-to-visit-masai-mara": "Best Time to Visit the Masai Mara (Month by Month)",
+  "best-time-to-visit-masai-mara": "Best Time to Visit Masai Mara: Month-by-Month Guide",
   "kilimanjaro-climbing-tips": "Kilimanjaro Climbing Tips for First-Time Climbers",
-  "zanzibar-travel-guide": "Zanzibar Travel Guide: Beaches, Culture & Stone Town",
+  "zanzibar-travel-guide": "Zanzibar Travel Guide: Beaches, Safari Packages & Honeymoons",
   "kenya-safari-packing-list": "Kenya Safari Packing List: What to Pack & Wear",
   "great-migration-facts": "Great Migration Facts: Nature's Greatest Spectacle",
-  "maasai-culture-guide": "Maasai Culture Guide: Traditions & Visiting Etiquette",
+  "maasai-culture-guide": "Maasai Culture & Traditions: Religion, Customs & Etiquette",
   "diani-beach-guide": "Diani Beach Guide: Kenya's Tropical Paradise",
   "amboseli-vs-masai-mara": "Amboseli vs Masai Mara: Which Safari Is Right for You?",
-  "sustainable-tourism-kenya": "Sustainable Tourism in Kenya: How to Travel Responsibly",
+  "sustainable-tourism-kenya": "Sustainable Tourism in Kenya: Ecotourism Facts & Tips",
+  "kenya-tanzania-safari-with-indian-food": "Kenya & Tanzania Safari with Indian Food: Meal Guide",
 };
 
 export function guideMetaTitle(slug: string, fallbackTitle: string, metaTitle?: string): string {

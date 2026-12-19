@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Kenya & Tanzania Safari Packages",
+  title: {
+    absolute: "Kenya & Tanzania Safari & Holiday Packages",
+  },
   description:
-    "Browse private, group, mountain, and beach holiday packages across Kenya and Tanzania — Masai Mara, Amboseli, Serengeti, Kilimanjaro. Get a free quote today.",
+    "Safari and holiday packages in Kenya and Tanzania: Masai Mara, Amboseli, Serengeti, Ngorongoro, Kilimanjaro treks, Zanzibar and beach stays. Free quote.",
   openGraph: {
     url: "https://www.readysetgosafaris.com/holiday-packages",
-    title: "Safari & Holiday Packages | Ready Set Go Tours & Travel",
-    description: "Curated safari and holiday packages for every budget and style.",
+    title: "Kenya & Tanzania Safari & Holiday Packages | Ready Set Go Safaris",
+    description: "Safari and holiday packages in Kenya and Tanzania: Masai Mara, Amboseli, Serengeti, Ngorongoro, Kilimanjaro treks, Zanzibar and beach stays. Free quote.",
     type: "website",
     images: [
       {
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Safari & Holiday Packages | Ready Set Go Tours & Travel",
-    description: "Curated safari and holiday packages for every budget and style.",
+    description: "Safari and holiday packages in Kenya and Tanzania: Masai Mara, Amboseli, Serengeti, Ngorongoro, Kilimanjaro treks, Zanzibar and beach stays. Free quote.",
     images: ["/opengraph-image"],
   },
   alternates: {

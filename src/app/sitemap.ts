@@ -3,6 +3,7 @@ import { BLOG_POSTS, SERVICES } from "@/lib/constants";
 import { GUIDE_ENHANCEMENTS } from "@/lib/articles/guide-enhancements";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { isPackageHidden } from "@/lib/hidden-packages";
+import { isDuplicateDeal } from "@/lib/deal-package-map";
 
 export const revalidate = 3600;
 
@@ -27,7 +28,9 @@ async function fetchDynamicUrls(): Promise<
 
     return [
       ...map((pkgs.data ?? []).filter((r) => !isPackageHidden(r.slug)), "holiday-packages"),
-      ...map(deals.data, "deals"),
+      // Duplicate deal slugs 308-redirect to their holiday package page, so
+      // they must not be listed as separate canonical URLs in the sitemap.
+      ...map((deals.data ?? []).filter((r) => !isDuplicateDeal(r.slug)), "deals"),
       ...map(honeymoons.data, "honeymoon-packages"),
     ];
   } catch {

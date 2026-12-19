@@ -6,6 +6,7 @@ import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
 import { DealUrgency } from "@/components/DealUrgency";
 import { USD_TO_KES, PLAN_SAFARI_ROUTE } from "@/lib/constants";
+import { dealHref } from "@/lib/deal-package-map";
 import { Tag, ArrowRight } from "lucide-react";
 
 export interface DealCard {
@@ -79,7 +80,7 @@ function DealCardView({ deal }: { deal: DealCard }) {
         <div className="flex gap-3 border-t border-border pt-4">
           <Link
             prefetch={false}
-            href={`/deals/${deal.slug}`}
+            href={dealHref(deal.slug)}
             className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-medium text-foreground transition-all duration-300 hover:border-primary/40 hover:bg-primary/5"
           >
             View Deal <ArrowRight className="size-4" />

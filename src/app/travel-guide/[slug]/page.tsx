@@ -97,6 +97,7 @@ const READING_TIME: Record<number, string> = {
   8: "7 min read",
   9: "8 min read",
   10: "6 min read",
+  11: "10 min read",
 };
 
 export default async function BlogPostPage({ params }: Props) {

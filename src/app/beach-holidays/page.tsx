@@ -216,6 +216,71 @@ export default function BeachHolidaysPage() {
         </div>
       </section>
 
+      {/* Beach guides & trip ideas */}
+      <section className="px-6 py-16">
+        <div className="mx-auto max-w-7xl">
+          <AnimatedSection>
+            <div className="mb-10 text-center">
+              <h2 className="mb-3 font-display text-3xl font-normal text-foreground sm:text-4xl">
+                Beach &amp; Safari <span className="italic text-accent">Guides</span>
+              </h2>
+              <p className="mx-auto max-w-xl text-muted-foreground">
+                Plan the coastal half of your trip with our destination guides, honeymoon ideas and
+                beach packages.
+              </p>
+            </div>
+          </AnimatedSection>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                href: "/travel-guide/zanzibar-travel-guide",
+                title: "Zanzibar Travel Guide",
+                blurb: "Best beaches, Stone Town, when to go and how to combine Zanzibar with a safari.",
+              },
+              {
+                href: "/travel-guide/diani-beach-guide",
+                title: "Diani Beach Guide",
+                blurb: "Where to stay, what to do and how to pair Diani with Amboseli and Tsavo.",
+              },
+              {
+                href: "/holiday-packages/zanzibar-island",
+                title: "Zanzibar Island Holiday",
+                blurb: "Six days on the Spice Island: Stone Town, spice tours, snorkelling and beach time.",
+              },
+              {
+                href: "/holiday-packages/diani-beach",
+                title: "Diani Beach Holiday",
+                blurb: "Kenya's best-known white-sand beach, with resorts, reefs and colobus monkeys.",
+              },
+              {
+                href: "/honeymoon-packages/zanzibar-honeymoon",
+                title: "Zanzibar Honeymoon Packages",
+                blurb: "Private villa with a pool, dhow cruise, spa treatment and candlelit dinners.",
+              },
+              {
+                href: "/honeymoon-packages",
+                title: "All Honeymoon Packages",
+                blurb: "Compare safari-and-beach, mountain retreat and beach-only honeymoons.",
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group flex h-full flex-col rounded-2xl bg-card p-6 ring-1 ring-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <h3 className="mb-2 font-semibold text-foreground transition-colors group-hover:text-accent">
+                  {item.title}
+                </h3>
+                <p className="flex-1 text-sm leading-relaxed text-muted-foreground">{item.blurb}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+                  Read more <ArrowRight className="size-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="relative overflow-hidden bg-[#06101C] px-6 py-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,166,35,0.18),transparent_60%)]" />

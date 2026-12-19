@@ -21,6 +21,7 @@ export const GUIDE_SLUGS = [
   "diani-beach-guide",
   "zanzibar-travel-guide",
   "kilimanjaro-climbing-tips",
+  "kenya-tanzania-safari-with-indian-food",
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -36,6 +37,7 @@ const GUIDE_LABELS: Record<GuideSlug, string> = {
   "diani-beach-guide": "Diani Beach Guide",
   "zanzibar-travel-guide": "Zanzibar Travel Guide",
   "kilimanjaro-climbing-tips": "Kilimanjaro Climbing Tips",
+  "kenya-tanzania-safari-with-indian-food": "Safari with Indian Food",
 };
 
 export const FOOTER_GUIDE_LINKS: { label: string; href: string }[] = GUIDE_SLUGS.map(

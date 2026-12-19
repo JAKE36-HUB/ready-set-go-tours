@@ -1,4 +1,5 @@
 import type { ArticleBlock } from "@/lib/articles/types"
+import { dealHref } from "@/lib/deal-package-map"
 import {
   BEACH_DESTINATIONS,
   BLOG_POSTS,
@@ -396,7 +397,7 @@ function buildStaticIndex(): SearchItem[] {
     add({
       id: `deal:${deal.slug}`,
       title: deal.title,
-      href: `/deals/${deal.slug}`,
+      href: dealHref(deal.slug),
       category: "Safaris",
       description: `${deal.discount} · ${deal.duration}`,
       keywords: [

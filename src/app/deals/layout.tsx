@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 
+const DEALS_TITLE = "Kenya & Tanzania Safari Deals & Special Offers";
+const DEALS_DESCRIPTION =
+  "Safari deals and special offers on Kenya and Tanzania packages, group departures, Mount Kenya treks and beach holidays. Compare current offers and get a free quote.";
+
 export const metadata: Metadata = {
-  title: "Best Safari Deals & Offers",
-  description: "Discover exclusive deals on Kenya and Tanzania safaris, Mount Kenya treks, beach holidays and group packages. Save up to 25% on your dream safari.",
+  title: {
+    absolute: DEALS_TITLE,
+  },
+  description: DEALS_DESCRIPTION,
   openGraph: {
     url: "https://www.readysetgosafaris.com/deals",
-    title: "Best Safari Deals & Special Offers | Ready Set Go Tours",
-    description: "Exclusive early bird, group, and last-minute deals on East African safaris. Save up to 25% on luxury tented camps, Mount Kenya treks, and beach holidays.",
+    title: DEALS_TITLE,
+    description: DEALS_DESCRIPTION,
     type: "website",
     images: [
       {
@@ -19,8 +25,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Safari Deals & Special Offers | Ready Set Go Tours",
-    description: "Exclusive early bird, group, and last-minute deals on East African safaris. Save up to 25% on luxury tented camps, Mount Kenya treks, and beach holidays.",
+    title: DEALS_TITLE,
+    description: DEALS_DESCRIPTION,
     images: ["/opengraph-image"],
   },
   alternates: {
