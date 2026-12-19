@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Calendar, User, Tag, Clock, ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { BLOG_POSTS, COMPANY } from "@/lib/constants";
+import { GUIDE_ENHANCEMENTS } from "@/lib/articles/guide-enhancements";
 import { GUIDE_RELATED_PACKAGES } from "@/lib/guide-related-packages";
 import { buildMetaDescription, guideMetaTitle } from "@/lib/seo";
 import {
@@ -35,7 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       excerpt.length < 130 ? "Plan your safari with us." : undefined
     );
 
-  const title = guideMetaTitle(slug, post.title, post.metaTitle);
+  const title = guideMetaTitle(
+    slug,
+    GUIDE_ENHANCEMENTS[slug]?.title ?? post.title,
+    post.metaTitle
+  );
+  const published = toIsoDate(post.date);
+  const modified = GUIDE_ENHANCEMENTS[slug]?.updated ?? published;
 
   return {
     title: { absolute: title },
@@ -46,6 +53,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: [{ url: post.image }],
       type: "article",
+      publishedTime: published,
+      modifiedTime: modified,
+      authors: [post.author],
     },
     twitter: {
       card: "summary_large_image",
@@ -62,6 +72,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function toIsoDate(value: string): string | undefined {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString().slice(0, 10);
+}
+
+function formatLongDate(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return undefined;
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 const READING_TIME: Record<number, string> = {
@@ -86,6 +108,15 @@ export default async function BlogPostPage({ params }: Props) {
     (p) => p.category === post.category && p.id !== post.id
   ).slice(0, 3);
   const relatedPackages = GUIDE_RELATED_PACKAGES[slug] ?? [];
+  const enhancement = GUIDE_ENHANCEMENTS[slug];
+  const displayTitle = enhancement?.title ?? post.title;
+  const sections = enhancement?.sections ?? post.sections;
+  const faqs = enhancement?.faqs ?? post.faqs;
+  const takeaways = enhancement?.takeaways ?? [];
+  const publishedIso = toIsoDate(post.date);
+  const modifiedIso = enhancement?.updated ?? publishedIso;
+  const publishedLabel = formatLongDate(publishedIso);
+  const modifiedLabel = formatLongDate(modifiedIso);
 
   return (
     <>
@@ -99,11 +130,11 @@ export default async function BlogPostPage({ params }: Props) {
         description={post.excerpt}
         image={post.image}
         url={`/travel-guide/${slug}`}
-        datePublished={toIsoDate(post.date)}
-        dateModified={toIsoDate(post.date)}
+        datePublished={publishedIso}
+        dateModified={modifiedIso}
         authorName={post.author}
       />
-      {post.faqs && <FaqJsonLd faqs={post.faqs} />}
+      {faqs && faqs.length > 0 && <FaqJsonLd faqs={faqs} />}
       <main className="min-h-screen">
       {/* Hero */}
       <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden">
@@ -121,7 +152,7 @@ export default async function BlogPostPage({ params }: Props) {
             {post.category}
           </span>
           <h1 className="mb-4 font-display text-3xl font-normal leading-tight text-white sm:text-4xl lg:text-5xl">
-            {post.title}
+            {displayTitle}
           </h1>
           <div className="flex items-center justify-center gap-4 text-white/60 text-sm">
             <span className="flex items-center gap-1.5">
@@ -130,13 +161,18 @@ export default async function BlogPostPage({ params }: Props) {
             </span>
             <span className="flex items-center gap-1.5">
               <Calendar className="size-3.5" />
-              {post.date}
+              {publishedLabel ?? post.date}
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="size-3.5" />
               {post.readTime || READING_TIME[post.id] || "8 min read"}
             </span>
           </div>
+          {modifiedLabel && modifiedLabel !== publishedLabel && (
+            <p className="mt-3 text-xs text-white/60">
+              Last updated {modifiedLabel}
+            </p>
+          )}
         </div>
       </section>
 
@@ -157,8 +193,35 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* Content */}
       <article className="max-w-3xl mx-auto px-6 py-12">
-        {post.sections ? (
-          <ArticleContent blocks={post.sections} faqs={post.faqs} />
+        {takeaways.length > 0 && (
+          <section
+            aria-labelledby="key-takeaways"
+            className="mb-10 rounded-2xl bg-muted/40 p-6 ring-1 ring-border sm:p-7"
+          >
+            <h2
+              id="key-takeaways"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-accent"
+            >
+              Key takeaways
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {takeaways.map((point) => (
+                <li
+                  key={point}
+                  className="flex gap-3 text-[15px] leading-relaxed text-foreground/85"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {sections ? (
+          <ArticleContent blocks={sections} faqs={faqs} />
         ) : (
           <div className="prose prose-lg dark:prose-invert max-w-none">
             {post.content.map((paragraph, i) => (

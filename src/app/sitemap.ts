@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS, SERVICES } from "@/lib/constants";
+import { GUIDE_ENHANCEMENTS } from "@/lib/articles/guide-enhancements";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { isPackageHidden } from "@/lib/hidden-packages";
 
@@ -37,12 +38,16 @@ async function fetchDynamicUrls(): Promise<
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dynamic = await fetchDynamicUrls();
 
-  const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
-    url: `${baseUrl}/travel-guide/${post.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
+  const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => {
+    const lastModified = GUIDE_ENHANCEMENTS[post.slug]?.updated ?? post.date;
+    const parsed = new Date(lastModified);
+    return {
+      url: `${baseUrl}/travel-guide/${post.slug}`,
+      lastModified: Number.isNaN(parsed.getTime()) ? new Date() : parsed,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    };
+  });
 
   const serviceEntries: MetadataRoute.Sitemap = SERVICES.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,

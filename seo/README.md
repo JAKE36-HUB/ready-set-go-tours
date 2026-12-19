@@ -34,6 +34,25 @@ Report reviewed: December 2026 (Ahrefs screenshot for https://www.readysetgosafa
 5. Disavowing is a hint, not an instant removal; Google normally ignores links
    like these algorithmically. Do not expect DR to jump from disavowing alone.
 
+## Generative AI Features (Search Console report, Dec 2026)
+
+The Search Console "Performance on Search — Generative AI Features" export
+showed 6 clicks and 201 impressions from 18 Sep to 17 Dec 2026, mostly on the
+homepage and `/travel-guide/maasai-culture-guide`. To improve AI Overviews /
+AI Mode visibility:
+
+- All 10 travel guides were refreshed (19 Dec 2026) with a "Key takeaways"
+  summary, fuller question-based H2/H3 sections, and FAQ blocks backed by
+  `FAQPage` structured data.
+- Guide pages expose `dateModified` and Open Graph `article:modified_time`.
+- `/llms.txt` gives AI crawlers a concise site index; `/llms-full.txt` contains
+  the full guide text and FAQs in Markdown.
+- Guides link to three relevant live safari packages for stronger internal
+  linking and clearer topical relevance.
+
+AI visibility is driven mainly by authority, citations and content depth, so
+the genuine link-building steps below remain the long-term fix.
+
 ## 2. Strengthen genuine profiles (quick wins)
 
 Make sure the company name, phone number, website and address are consistent on:
