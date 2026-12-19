@@ -1,0 +1,18 @@
+# Spam / auto-generated backlink domains linking to readysetgosafaris.com.
+# Reviewed 2026-12-19.
+#
+# Upload this file in Google Search Console:
+#   https://search.google.com/search-console/disavow-links
+# (choose www.readysetgosafaris.com, then upload this .txt file)
+#
+# Only confirmed spam sources belong here. Legitimate profiles such as
+# safaribookings.com, tripadvisor.com, tourhq.com and getyourguide.com must
+# NOT be disavowed.
+
+# Free-blog spam network (many auto-generated subdomains)
+domain:blognody.com
+
+# Auto-generated "New Site Listings" directory network
+domain:legit-directory.com
+domain:directoryio.com
+domain:worlds-directory.com

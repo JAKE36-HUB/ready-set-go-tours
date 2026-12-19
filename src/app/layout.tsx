@@ -12,6 +12,7 @@ import { ClientWidgets } from "@/components/ClientWidgets";
 import { NavigationSpinner } from "@/components/layout/NavigationSpinner";
 import { HolidaySnow } from "@/components/seasonal/HolidaySnow";
 import { COMPANY } from "@/lib/constants";
+import { PROFILE_CREDENTIALS } from "@/lib/trustCredentials";
 
 const NewsreaderFont = Newsreader({
   subsets: ["latin"],
@@ -159,9 +160,31 @@ export default function RootLayout({
                 availableLanguage: ["English", "Swahili"],
               },
               // The X/Twitter account in COMPANY.social no longer exists.
-              sameAs: Object.entries(COMPANY.social)
-                .filter(([network]) => network !== "twitter")
-                .map(([, href]) => href),
+              // Include verified third-party operator profiles (but not the
+              // Safarigo front page, which is not our own listing URL).
+              sameAs: [
+                ...Object.entries(COMPANY.social)
+                  .filter(([network, href]) => network !== "twitter" && Boolean(href))
+                  .map(([, href]) => href),
+                ...PROFILE_CREDENTIALS.filter(
+                  (profile) => profile.id !== "safarigo" && Boolean(profile.url)
+                ).map((profile) => profile.url as string),
+              ],
+            }),
+          }}
+        />
+        <script
+          id="website-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": "https://www.readysetgosafaris.com/#website",
+              url: "https://www.readysetgosafaris.com",
+              name: COMPANY.brandName,
+              publisher: { "@id": "https://www.readysetgosafaris.com/#organization" },
+              inLanguage: "en",
             }),
           }}
         />

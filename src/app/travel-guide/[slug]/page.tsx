@@ -2,8 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Calendar, User, Tag, Clock, ArrowLeft, ChevronRight } from "lucide-react";
+import { Calendar, User, Tag, Clock, ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { BLOG_POSTS, COMPANY } from "@/lib/constants";
+import { GUIDE_RELATED_PACKAGES } from "@/lib/guide-related-packages";
 import { buildMetaDescription, guideMetaTitle } from "@/lib/seo";
 import {
   ArticleJsonLd,
@@ -84,6 +85,7 @@ export default async function BlogPostPage({ params }: Props) {
   const related = BLOG_POSTS.filter(
     (p) => p.category === post.category && p.id !== post.id
   ).slice(0, 3);
+  const relatedPackages = GUIDE_RELATED_PACKAGES[slug] ?? [];
 
   return (
     <>
@@ -204,6 +206,42 @@ export default async function BlogPostPage({ params }: Props) {
           </Link>
         </div>
       </article>
+
+      {/* Related Safaris */}
+      {relatedPackages.length > 0 && (
+        <section className="mx-auto max-w-3xl px-6 pb-4">
+          <div className="rounded-3xl bg-muted/40 p-6 ring-1 ring-border sm:p-8">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              Safari ideas
+            </span>
+            <h2 className="mt-2 font-display text-2xl font-normal leading-tight text-foreground">
+              Safaris that pair with this guide
+            </h2>
+            <div className="mt-6 grid gap-3">
+              {relatedPackages.map((pkg) => (
+                <Link
+                  key={pkg.href}
+                  href={pkg.href}
+                  className="group flex items-start justify-between gap-4 rounded-2xl bg-card p-4 ring-1 ring-border transition-all duration-300 hover:-translate-y-0.5 hover:ring-primary/40"
+                >
+                  <span>
+                    <span className="block text-sm font-semibold text-foreground transition-colors group-hover:text-accent">
+                      {pkg.name}
+                    </span>
+                    <span className="mt-1 block text-sm text-muted-foreground">
+                      {pkg.blurb}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    className="mt-0.5 size-4 shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Related Posts */}
       {related.length > 0 && (

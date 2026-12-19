@@ -35,9 +35,22 @@ const WP_REDIRECTS: Record<string, string> = {
   "/a-guide-to-rocky-mountain-vacations": "/travel-guide",
 }
 
+// Specific old trip URLs still cited by external pages and old backlinks.
+// Send each one to the closest matching live safari instead of the generic
+// listing so visitors (and search engines) land on a relevant page.
+const LEGACY_TRIP_REDIRECTS: Record<string, string> = {
+  "/trip/8-days-maasai-mara": "/holiday-packages/mara-nakuru-naivasha-amboseli-8-days-group",
+  "/trip/7-days-kenya-safari-masai-mara-nakuru-naivasha-amboseli-tour":
+    "/holiday-packages/ultimate-kenya-safari",
+  "/trip/8-days-maasai-mara-serengeti-ngorongoro-safari":
+    "/holiday-packages/8-days-kenya-tanzania-group-safari",
+}
+
 function wpRedirect(path: string): string | null {
   if (path === "/trip" || path.startsWith("/trip/")) {
     const lower = path.toLowerCase()
+    const exact = LEGACY_TRIP_REDIRECTS[lower]
+    if (exact) return exact
     if (lower.includes("honeymoon")) return "/honeymoon-packages"
     if (lower.includes("kilimanjaro") || lower.includes("mountain")) return "/mountain-trekking"
     if (lower.includes("beach")) return "/beach-holidays"
