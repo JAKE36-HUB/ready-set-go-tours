@@ -50,6 +50,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Paid-search destinations must never compete with the organic package and
     // guide pages in Google; links are still followed for discovery.
     robots: { index: false, follow: true },
+    // The root layout sets a site-wide canonical of "/" — point it at this page
+    // instead so the landing page never declares the homepage as its canonical.
+    alternates: { canonical: `/safari-offers/${slug}` },
     openGraph: {
       title,
       description,

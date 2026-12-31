@@ -17,6 +17,19 @@ export interface LandingPackageCard {
   basePath: "/holiday-packages" | "/honeymoon-packages"
 }
 
+/**
+ * The live `tour_packages` / `honeymoon_packages` rows carry `price = 0` for
+ * every package (prices are quoted on request). Treat 0, null, blanks and
+ * non-numeric strings as "no live price" so the bundled constant is used
+ * instead of discarding the card.
+ */
+function positivePrice(value: unknown): number | null {
+  if (value === null || value === undefined) return null
+  if (typeof value === "string" && value.trim() === "") return null
+  const n = Number(value)
+  return Number.isFinite(n) && n > 0 ? n : null
+}
+
 function cleanHighlights(value: unknown): string[] {
   if (!Array.isArray(value)) return []
   return value
@@ -55,7 +68,7 @@ async function holidayCards(slugs: string[]): Promise<LandingPackageCard[]> {
     const fallback = TOUR_PACKAGES.find((p) => p.slug === slug)
     const name = displayPackageName(slug, row?.name || fallback?.name || "")
     const image = displayPackageImage(slug, row?.image || fallback?.image || "")
-    const price = Number(row?.price ?? fallback?.price ?? 0)
+    const price = positivePrice(row?.price) ?? positivePrice(fallback?.price) ?? 0
     const duration = row?.duration || fallback?.duration || ""
     const highlights = cleanHighlights(
       Array.isArray(row?.highlights) && row.highlights.length > 0
@@ -109,10 +122,12 @@ async function honeymoonCards(slugs: string[]): Promise<LandingPackageCard[]> {
       | undefined
     const name = row?.name || fallback?.name || ""
     const image = row?.image || fallback?.image || ""
-    const price = Number(row?.price ?? fallback?.price ?? 0)
+    const rowPrice = positivePrice(row?.price)
+    const price = rowPrice ?? positivePrice(fallback?.price) ?? 0
     const duration = row?.duration || fallback?.duration || ""
-    const basis: HoneymoonPriceBasis =
-      (row?.price_basis ?? fallback?.priceBasis) === "person" ? "person" : "couple"
+    // Keep the per-couple / per-person basis tied to whichever price we use.
+    const rawBasis = rowPrice !== null ? (row?.price_basis ?? fallback?.priceBasis) : fallback?.priceBasis
+    const basis: HoneymoonPriceBasis = rawBasis === "person" ? "person" : "couple"
     const highlights = cleanHighlights(
       Array.isArray(row?.highlights) && row.highlights.length > 0
         ? row.highlights
