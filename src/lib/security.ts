@@ -158,6 +158,31 @@ export function sanitizeObject<T extends Record<string, unknown>>(obj: T, allowe
   return result
 }
 
+/**
+ * Escape a value for a CSV cell. Besides quote escaping, cells that begin
+ * with = + - @ (or tab/CR) are prefixed with an apostrophe so spreadsheets do
+ * not execute them as formulas — lead fields come from public forms.
+ */
+export function csvCell(value: unknown): string {
+  let text = String(value ?? "")
+  if (/^[=+\-@\t\r]/.test(text)) text = "'" + text
+  return `"${text.replace(/"/g, '""')}"`
+}
+
+/**
+ * Serialise JSON for embedding inside a <script> tag. Escapes characters that
+ * could close the script element or break JS parsing, preventing script
+ * injection from database/admin content rendered in JSON-LD.
+ */
+export function jsonForScript(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029")
+}
+
 export function methodNotAllowed(): NextResponse {
   return NextResponse.json({ error: "Method not allowed" }, { status: 405 })
 }

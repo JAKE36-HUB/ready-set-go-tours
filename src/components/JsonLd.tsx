@@ -1,4 +1,5 @@
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
+import { jsonForScript } from "@/lib/security";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const LOGO_URL = `${SITE_URL}/icon.png`;
@@ -24,7 +25,7 @@ export function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
     <script
       id="breadcrumb-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: jsonForScript(schema) }}
     />
   );
 }
@@ -102,7 +103,7 @@ export function TourPackageJsonLd({
     <script
       id="tour-package-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: jsonForScript(schema) }}
     />
   );
 }
@@ -156,7 +157,7 @@ export function ArticleJsonLd({
     <script
       id="article-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: jsonForScript(schema) }}
     />
   );
 }
@@ -179,7 +180,7 @@ export function FaqJsonLd({ faqs }: { faqs: { q: string; a: string }[] }) {
     <script
       id="faq-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: jsonForScript(schema) }}
     />
   );
 }
@@ -235,7 +236,7 @@ export function ReviewsJsonLd({
     <script
       id="reviews-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: jsonForScript(schema) }}
     />
   );
 }
@@ -268,7 +269,7 @@ export function ServiceJsonLd({
     <script
       id="service-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: jsonForScript(schema) }}
     />
   );
 }

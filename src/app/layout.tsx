@@ -13,6 +13,7 @@ import { NavigationSpinner } from "@/components/layout/NavigationSpinner";
 import { HolidaySnow } from "@/components/seasonal/HolidaySnow";
 import { COMPANY } from "@/lib/constants";
 import { PROFILE_CREDENTIALS } from "@/lib/trustCredentials";
+import { jsonForScript } from "@/lib/security";
 
 const NewsreaderFont = Newsreader({
   subsets: ["latin"],
@@ -111,7 +112,7 @@ export default function RootLayout({
           id="schema-org"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: jsonForScript({
               "@context": "https://schema.org",
               "@type": "TravelAgency",
               "@id": "https://www.readysetgosafaris.com/#organization",
@@ -177,7 +178,7 @@ export default function RootLayout({
           id="website-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: jsonForScript({
               "@context": "https://schema.org",
               "@type": "WebSite",
               "@id": "https://www.readysetgosafaris.com/#website",

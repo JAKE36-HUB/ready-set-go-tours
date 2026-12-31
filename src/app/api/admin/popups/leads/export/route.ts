@@ -2,6 +2,7 @@ import { requireUser } from "@/lib/api-auth"
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
+import { csvCell } from "@/lib/security"
 
 export async function GET(request: NextRequest) {
   const user = await requireUser(request)
@@ -19,10 +20,7 @@ export async function GET(request: NextRequest) {
   const rows = data || []
   const headers = ["ID", "Date", "Popup", "Variant", "Name", "Phone", "Email", "Country", "Destination", "Travel Date", "Budget", "Adults", "Children", "Message", "Source", "UTM Campaign", "Page"]
 
-  const esc = (v: unknown) => {
-    const s = String(v ?? "").replace(/"/g, '""')
-    return `"${s}"`
-  }
+  const esc = csvCell
 
   const lines = [
     headers.join(","),

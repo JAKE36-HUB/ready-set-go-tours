@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
-import { rateLimit, badRequest, tooManyRequests, sanitizeString } from "@/lib/security"
+import { rateLimit, badRequest, tooManyRequests, sanitizeString, verifyOrigin } from "@/lib/security"
 
 // Match the analytics cap so an idle tab cannot record an overnight visit.
 const MAX_DURATION_SECONDS = 30 * 60
 
 export async function POST(req: NextRequest) {
   try {
+    if (!verifyOrigin(req)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+    }
+
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
     if (!rateLimit(`track:${ip}`, 60, 60_000)) {
       return tooManyRequests()

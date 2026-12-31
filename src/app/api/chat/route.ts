@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { rateLimit, badRequest, tooManyRequests, serverError } from "@/lib/security"
+import { rateLimit, badRequest, tooManyRequests, serverError, verifyOrigin } from "@/lib/security"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
 import {
   cleanChatContent,
@@ -21,6 +21,10 @@ export const maxDuration = 30
 
 export async function POST(request: Request) {
   try {
+    if (!verifyOrigin(request)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+    }
+
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
     if (!rateLimit(`chat:${ip}`, 20, 60_000)) {
       return tooManyRequests()
@@ -29,7 +33,7 @@ export async function POST(request: Request) {
     const body = await request.json()
     const { messages, session_id, visitor_name, visitor_email, visitor_phone, page } = body
 
-    if (!Array.isArray(messages) || messages.length === 0) {
+    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 40) {
       return badRequest("Invalid messages")
     }
 

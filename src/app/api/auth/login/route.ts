@@ -9,7 +9,7 @@ import {
   resetRateLimit,
   retryAfterSeconds,
 } from "@/lib/security"
-import { isAdminEmail } from "@/lib/admin-access"
+import { isAdminAllowlistConfigured, isAdminEmail } from "@/lib/admin-access"
 
 export const dynamic = "force-dynamic"
 
@@ -30,6 +30,16 @@ export async function POST(req: NextRequest) {
 
   if (!verifyOrigin(req)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
+
+  // Fail closed and say so server-side. Without an allowlist nobody can sign in,
+  // so the owner notices immediately instead of running an open admin panel.
+  if (!isAdminAllowlistConfigured()) {
+    console.error("Admin sign-in blocked: ADMIN_EMAILS is not configured.")
+    return NextResponse.json(
+      { error: "Admin sign-in is temporarily unavailable." },
+      { status: 503 }
+    )
   }
 
   const ipKey = `login:${ip}`

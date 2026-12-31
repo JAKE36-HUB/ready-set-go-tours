@@ -5,7 +5,6 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  { key: "X-XSS-Protection", value: "1; mode=block" },
   {
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
@@ -14,6 +13,10 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
       // Google Tag Manager / GA4 / Google Ads and Microsoft Clarity inject their
       // own loader scripts, so their hosts must be explicitly allowed here.
       "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://js.stripe.com https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.clarity.ms",
@@ -38,9 +41,20 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "qimtwndmuneugbnruqvc.supabase.co",
       },
+      // Only hosts actually used by package/gallery/blog images. Previously
+      // `hostname: "**"` let anyone use /_next/image as a free image proxy
+      // against our Vercel image-optimisation quota.
       {
         protocol: "https",
-        hostname: "**",
+        hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "media.istockphoto.com",
+      },
+      {
+        protocol: "https",
+        hostname: "i.pinimg.com",
       },
     ],
   },

@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
 import { requireUser } from "@/lib/api-auth"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
-import { unauthorized } from "@/lib/security"
+import { csvCell, unauthorized } from "@/lib/security"
 
 export const dynamic = "force-dynamic"
 
-const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`
+const esc = csvCell
 
 export async function GET(req: NextRequest) {
   const user = await requireUser(req)

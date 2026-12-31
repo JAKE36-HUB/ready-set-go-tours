@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
-import { rateLimit, tooManyRequests, badRequest, sanitizeString } from "@/lib/security"
+import { rateLimit, tooManyRequests, badRequest, sanitizeString, verifyOrigin } from "@/lib/security"
 
 export const dynamic = "force-dynamic"
 
@@ -8,6 +8,10 @@ const VALID_EVENTS = ["impression", "click", "dismiss", "conversion", "whatsapp"
 
 export async function POST(req: NextRequest) {
   try {
+    if (!verifyOrigin(req)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+    }
+
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
     if (!rateLimit(`popup-ev:${ip}`, 120, 60_000)) {
       return tooManyRequests()

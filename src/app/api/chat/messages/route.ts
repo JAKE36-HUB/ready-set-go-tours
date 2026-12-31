@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
-import { rateLimit, tooManyRequests, serverError } from "@/lib/security"
+import { rateLimit, tooManyRequests, serverError, sanitizeString } from "@/lib/security"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
 import { getChatSession, getSessionTranscript } from "@/lib/chat"
 
@@ -8,9 +8,13 @@ export const dynamic = "force-dynamic"
 
 export async function GET(request: NextRequest) {
   try {
-    const sessionId = request.nextUrl.searchParams.get("session_id") || ""
+    const sessionId = sanitizeString(request.nextUrl.searchParams.get("session_id") || "", 100)
     if (!sessionId) return NextResponse.json({ messages: [], takenOver: false })
 
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
+    if (!rateLimit(`chat-sync-ip:${ip}`, 180, 60_000)) {
+      return tooManyRequests()
+    }
     if (!rateLimit(`chat-sync:${sessionId}`, 60, 60_000)) {
       return tooManyRequests()
     }

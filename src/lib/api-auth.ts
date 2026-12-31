@@ -1,7 +1,19 @@
 import { createServerClient } from "@supabase/ssr"
 import { cookies } from "next/headers"
+import { isAdminEmail } from "@/lib/admin-access"
 
-export async function requireUser(request: Request) {
+/**
+ * Resolve the signed-in admin for an admin API route.
+ *
+ * Middleware already blocks unauthenticated requests, but every admin route
+ * calls this as defence in depth. Returns null unless the caller is:
+ *  - signed in with a valid Supabase user,
+ *  - on the ADMIN_EMAILS allowlist, and
+ *  - at MFA assurance level aal2 when they have a verified authenticator
+ *    enrolled (a password-only aal1 session must never reach admin data).
+ */
+export async function requireUser(_request?: Request) {
+  void _request
   const cookieStore = await cookies()
 
   const supabase = createServerClient(
@@ -28,6 +40,11 @@ export async function requireUser(request: Request) {
   const {
     data: { user },
   } = await supabase.auth.getUser()
+
+  if (!user || !isAdminEmail(user.email)) return null
+
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+  if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") return null
 
   return user
 }

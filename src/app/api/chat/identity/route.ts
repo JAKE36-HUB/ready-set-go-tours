@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { rateLimit, tooManyRequests, badRequest, serverError, sanitizeString } from "@/lib/security"
+import { rateLimit, tooManyRequests, badRequest, serverError, sanitizeString, verifyOrigin } from "@/lib/security"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
 import {
   cleanChatContent,
@@ -19,6 +19,10 @@ export const dynamic = "force-dynamic"
 
 export async function POST(request: NextRequest) {
   try {
+    if (!verifyOrigin(request)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+    }
+
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
     if (!rateLimit(`chat-identity:${ip}`, 20, 60_000)) {
       return tooManyRequests()

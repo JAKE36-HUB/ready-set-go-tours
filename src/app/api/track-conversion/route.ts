@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getSupabaseAdmin } from "@/lib/supabase-admin"
-import { rateLimit, badRequest, tooManyRequests, sanitizeString } from "@/lib/security"
+import { rateLimit, badRequest, tooManyRequests, sanitizeString, verifyOrigin } from "@/lib/security"
 
 export async function POST(req: NextRequest) {
   try {
+    if (!verifyOrigin(req)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+    }
+
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
     if (!rateLimit(`track-conversion:${ip}`, 60, 60_000)) {
       return tooManyRequests()
@@ -39,7 +43,10 @@ export async function POST(req: NextRequest) {
       created_at: new Date().toISOString(),
     })
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    if (error) {
+      console.error("POST /api/track-conversion failed:", error.message)
+      return NextResponse.json({ error: "Internal error" }, { status: 500 })
+    }
 
     return NextResponse.json({ ok: true })
   } catch {

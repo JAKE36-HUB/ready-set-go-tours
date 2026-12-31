@@ -155,6 +155,19 @@ export async function middleware(request: NextRequest) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 })
   }
 
+  // Enforce the second factor on admin APIs too. The page gate above only
+  // protects /admin UI routes; without this a password-only (aal1) session
+  // could call /api/admin/* directly even when MFA is enrolled. The
+  // mfa-factor route is exempt because the enrolment screen needs it to clean
+  // up an unverified factor; that route only allows deleting the caller's own
+  // unverified factor and never a verified one.
+  if (path.startsWith("/api/admin") && barePath !== "/api/admin/mfa-factor") {
+    const { data: aals } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+    if (aals?.nextLevel === "aal2" && aals.currentLevel !== "aal2") {
+      return NextResponse.json({ error: "MFA verification required" }, { status: 403 })
+    }
+  }
+
   // CSRF protection for mutation API routes
   if (path.startsWith("/api/admin") && ["POST", "PUT", "DELETE", "PATCH"].includes(request.method)) {
     const origin = request.headers.get("origin")

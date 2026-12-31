@@ -56,7 +56,10 @@ export async function POST(req: NextRequest) {
       .select("id")
       .single()
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    if (error) {
+      console.error("POST /api/popup/lead failed:", error.message)
+      return NextResponse.json({ error: "Internal error" }, { status: 500 })
+    }
 
     await sb.from("popup_events").insert({
       popup_id: Number(popup_id),
@@ -92,6 +95,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true })
   } catch (e) {
     console.error("POST /api/popup/lead failed:", e)
-    return NextResponse.json({ error: e instanceof Error ? e.message : "Internal error" }, { status: 500 })
+    return NextResponse.json({ error: "Internal error" }, { status: 500 })
   }
 }
