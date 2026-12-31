@@ -1,4 +1,10 @@
-import { HONEYMOON_PACKAGES, TOUR_PACKAGES, honeymoonPriceSuffix, type HoneymoonPriceBasis } from "@/lib/constants"
+import {
+  BEACH_DESTINATIONS,
+  HONEYMOON_PACKAGES,
+  TOUR_PACKAGES,
+  honeymoonPriceSuffix,
+  type HoneymoonPriceBasis,
+} from "@/lib/constants"
 import { displayPackageName } from "@/lib/package-name"
 import { displayPackageImage } from "@/lib/package-image"
 import { isPackageHidden } from "@/lib/hidden-packages"
@@ -65,7 +71,10 @@ async function holidayCards(slugs: string[]): Promise<LandingPackageCard[]> {
   return slugs.flatMap((slug) => {
     if (isPackageHidden(slug)) return []
     const row = rows.find((r) => r.slug === slug)
-    const fallback = TOUR_PACKAGES.find((p) => p.slug === slug)
+    // Beach stays (diani-beach, zanzibar-island) live in BEACH_DESTINATIONS
+    // rather than TOUR_PACKAGES; check both so their cards keep a fallback price.
+    const fallback =
+      TOUR_PACKAGES.find((p) => p.slug === slug) ?? BEACH_DESTINATIONS.find((p) => p.slug === slug)
     const name = displayPackageName(slug, row?.name || fallback?.name || "")
     const image = displayPackageImage(slug, row?.image || fallback?.image || "")
     const price = positivePrice(row?.price) ?? positivePrice(fallback?.price) ?? 0
@@ -150,12 +159,30 @@ async function honeymoonCards(slugs: string[]): Promise<LandingPackageCard[]> {
 }
 
 export async function resolveLandingPackages(page: AdLandingPage): Promise<LandingPackageCard[]> {
+  if (page.kind === "beach") {
+    // Beach holiday cards are per person while the honeymoon beach stays are
+    // per couple, so both sets are fetched and each card keeps its own basis.
+    const [holiday, honeymoon] = await Promise.all([
+      holidayCards(page.packageSlugs),
+      honeymoonCards(page.honeymoonSlugs ?? []),
+    ])
+    return [...holiday, ...honeymoon]
+  }
   if (page.kind === "holiday") return holidayCards(page.packageSlugs)
   return honeymoonCards(page.packageSlugs)
 }
 
-/** Cheapest card on the page, used for the "From $X" hero line. */
+/**
+ * Cheapest card on the page, used for the "From $X" hero line.
+ *
+ * When a page mixes per-person holiday cards with per-couple honeymoon cards
+ * (the beach page), the headline figure comes from the per-person cards only —
+ * comparing a per-couple price with a per-person price would mislead. Pages
+ * with no "/ person" cards (pure honeymoon pages) use all of their cards.
+ */
 export function cheapestLandingCard(cards: LandingPackageCard[]): LandingPackageCard | null {
   if (cards.length === 0) return null
-  return cards.reduce((min, card) => (card.price < min.price ? card : min), cards[0])
+  const perPerson = cards.filter((card) => card.priceSuffix === "/ person")
+  const pool = perPerson.length > 0 ? perPerson : cards
+  return pool.reduce((min, card) => (card.price < min.price ? card : min), pool[0])
 }

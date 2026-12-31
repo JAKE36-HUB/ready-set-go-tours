@@ -10,7 +10,7 @@
  * Prices are never hard-coded in this file — the page shows the live from-price
  * of its package cards, so the hero figure can never drift from the cards.
  */
-export type AdLandingKind = "holiday" | "honeymoon"
+export type AdLandingKind = "holiday" | "honeymoon" | "beach"
 
 export interface AdLandingFaq {
   q: string
@@ -36,6 +36,11 @@ export interface AdLandingPage {
   /** Id from TESTIMONIALS shown as social proof lower on the page. */
   testimonialId: number
   packageSlugs: string[]
+  /**
+   * Extra beach-honeymoon package slugs shown alongside `packageSlugs` when
+   * `kind` is "beach" (prices on those cards are per couple, not per person).
+   */
+  honeymoonSlugs?: string[]
   packagesEyebrow: string
   packagesHeading: string
   packagesIntro: string
@@ -251,6 +256,61 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
       {
         q: "Can you arrange honeymoon extras and dietary needs?",
         a: "Tell us what matters — a private dinner on the beach, champagne on arrival, spa treatments, vegetarian or Jain meals, or anything else. We confirm exactly what each property can provide in your written quote.",
+      },
+    ],
+  },
+  {
+    slug: "beach-holidays",
+    metaTitle: "Beach Holidays Kenya & Zanzibar | Diani & Zanzibar Stays | Free Quote",
+    metaDescription:
+      "Beach holidays in Kenya and Zanzibar: Diani Beach, Zanzibar Island and beachfront honeymoon stays. Resorts, transfers and activities arranged, with a free tailored quote in 24 hours.",
+    eyebrow: "Beach holidays · Kenya & Zanzibar",
+    h1: "Kenya & Zanzibar Beach Holidays",
+    h1Accent: "White sand. No rush.",
+    subhead:
+      "Diani, Zanzibar and Kenya's coast — beachfront resorts, snorkelling and dhow sunsets, planned around your dates and budget.",
+    heroImage: "/images/local/pin_d6386bfb23f6e51f7d020e0e4546def5.jpg",
+    heroImageAlt: "White sand and turquoise water along Diani Beach on Kenya's coast",
+    formTitle: "Get your free beach quote",
+    formSubtitle:
+      "Tell us your travel month and which coast you fancy — we'll send a personal plan and realistic price within 24 hours.",
+    destinationLabel: "Beach holiday",
+    whatsappMessage:
+      "Hello Ready Set Go Safaris, I'd like a quote for a beach holiday in Kenya or Zanzibar.",
+    bullets: [
+      "Diani, Zanzibar and the Kenyan coast — resorts for every budget",
+      "Beachfront stays, airport transfers and activities arranged",
+      "Snorkelling, dhow cruises, dolphins and water sports",
+      "Add a Masai Mara or Amboseli safari to your beach stay",
+    ],
+    kind: "beach",
+    testimonialId: 9,
+    packageSlugs: ["diani-beach", "zanzibar-island"],
+    honeymoonSlugs: ["zanzibar-honeymoon", "diani-beach-honeymoon"],
+    packagesEyebrow: "Choose your coast",
+    packagesHeading: "Beach holiday packages",
+    packagesIntro:
+      "Kenya's South Coast, Zanzibar Island and two beachfront honeymoon stays. Beach-holiday cards are priced per person and honeymoon cards per couple — every trip is tailored to your dates.",
+    faqs: [
+      {
+        q: "When is the best time for a beach holiday in Kenya or Zanzibar?",
+        a: "December to March and July to October are the driest, sunniest months on the Kenyan coast and in Zanzibar. April to June is the long-rains low season, when rates are lower and some resorts close for maintenance. November is a short, wetter shoulder month.",
+      },
+      {
+        q: "How much does a beach holiday cost?",
+        a: "The from-prices shown on each package card on this page are indicative: beach-holiday cards are per person and honeymoon cards are per couple. Your final price depends on the resort and room type, season, transfers and activities, and is confirmed in your written quote before you pay anything.",
+      },
+      {
+        q: "Can we combine a beach holiday with a safari?",
+        a: "Yes. A Masai Mara or Amboseli safari followed by Diani Beach, Watamu or Zanzibar is one of our most popular trips. We arrange internal flights or road transfers, hotels, park fees and game drives as one itinerary.",
+      },
+      {
+        q: "What is included in a beach package?",
+        a: "Listed beach packages typically include accommodation, meals as stated in the itinerary, airport or hotel transfers and the activities shown. International flights, visa fees, drinks, tips and optional excursions are not included unless your written quote says otherwise.",
+      },
+      {
+        q: "Can you arrange family rooms, dietary meals or extras?",
+        a: "Tell us what matters — connecting or family rooms, vegetarian or Jain meals, a private dhow sunset, spa treatments or a birthday dinner on the beach — and we'll confirm exactly what the resort can provide in your written quote.",
       },
     ],
   },
