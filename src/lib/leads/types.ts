@@ -17,6 +17,7 @@ export type LeadSource =
   | "package_inquiry"
   | "exit_intent"
   | "chat"
+  | "ad_landing"
 
 export interface Lead {
   id: number
@@ -134,6 +135,7 @@ export const LEAD_SOURCES: { value: LeadSource | string; label: string }[] = [
   { value: "package_inquiry", label: "Package Inquiry" },
   { value: "exit_intent", label: "Exit Intent" },
   { value: "chat", label: "Live Chat" },
+  { value: "ad_landing", label: "Ad Landing Page" },
 ]
 
 export const NOTIFICATION_TYPES: Record<string, { label: string; cls: string }> = {

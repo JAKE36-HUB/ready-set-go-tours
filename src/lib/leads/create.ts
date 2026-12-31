@@ -34,6 +34,7 @@ const NOTIFY_TYPE: Record<string, string> = {
   whatsapp: "whatsapp_request",
   popup_lead: "popup_lead",
   package_inquiry: "package_inquiry",
+  ad_landing: "package_inquiry",
 }
 
 export function notifyTypeForSource(source: string): string {

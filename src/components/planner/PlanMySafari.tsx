@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { COMPANY, PLAN_SAFARI_ROUTE, whatsappLink } from "@/lib/constants"
 import { getClientSessionId } from "@/lib/session"
+import { captureAttribution, getAttribution } from "@/lib/attribution"
 import { trackConversion } from "@/lib/conversions"
 import { cn } from "@/lib/utils"
 
@@ -180,13 +181,12 @@ const initial: PlannerState = {
   packageName: "",
 }
 
+// Three short steps: trip basics, optional preferences, then contact details.
+// (Was six screens; cold ad traffic dropped at every extra step.)
 const STEPS = [
-  { title: "When are you thinking of travelling?", subtitle: "Pick a month, or tell us you're flexible.", icon: CalendarDays, key: "when" },
-  { title: "Who's going on this adventure?", subtitle: "We plan around your group, however big or small.", icon: Users, key: "who" },
-  { title: "What kind of trip do you have in mind?", subtitle: "Choose the closest match – we'll refine the details together.", icon: Compass, key: "type" },
-  { title: "What do you most want to experience?", subtitle: "Pick everything that excites you.", icon: Binoculars, key: "experiences" },
-  { title: "What's your budget range?", subtitle: "Rough is fine – it's personal, and we respect it.", icon: PartyPopper, key: "budget" },
-  { title: "Where should we send your safari plan?", subtitle: "Our team will design a trip and reach out personally.", icon: Mail, key: "contact" },
+  { title: "Tell us about your trip", subtitle: "When, who and what kind of safari – takes about 30 seconds.", icon: Compass, key: "trip" },
+  { title: "Budget & must-haves", subtitle: "Both optional – skip anything you're not sure about.", icon: PartyPopper, key: "preferences" },
+  { title: "Where should we send your safari plan?", subtitle: "Our team will design a trip and reach out personally within 24 hours.", icon: Mail, key: "contact" },
 ] as const
 
 export function PlanMySafari() {
@@ -217,8 +217,10 @@ export function PlanMySafari() {
             ? restored.experiences.filter((e) => typeof e === "string")
             : []
         }
-        if (typeof parsed?.step === "number" && parsed.step >= 0 && parsed.step < STEPS.length) {
-          restoredStep = parsed.step
+        if (typeof parsed?.step === "number" && parsed.step >= 0) {
+          // Older drafts were saved against six steps: clamp to the last step
+          // so returning visitors land on contact details, not out of bounds.
+          restoredStep = Math.min(Math.floor(parsed.step), STEPS.length - 1)
         }
       }
     } catch {
@@ -229,6 +231,12 @@ export function PlanMySafari() {
     if (restored.whenMonth && !allowedMonths.has(restored.whenMonth)) {
       restored.whenMonth = ""
     }
+
+    // A draft saved against the old six-step flow may be missing the basics
+    // (when/who/type) now collected on step 1 — send those visitors back there.
+    const basicsComplete =
+      (restored.flexible || restored.whenMonth !== "") && restored.who !== "" && restored.type !== ""
+    if (restoredStep > 0 && !basicsComplete) restoredStep = 0
 
     // Package context from links such as /plan-my-safari?package=slug&trip=Name
     try {
@@ -242,6 +250,9 @@ export function PlanMySafari() {
     } catch {
       // Ignore malformed URLs.
     }
+
+    // Keep Google Ads / UTM attribution for the session so the lead carries it.
+    captureAttribution()
 
     /* eslint-disable react-hooks/set-state-in-effect */
     setForm(restored)
@@ -288,12 +299,12 @@ export function PlanMySafari() {
 
   const canContinue = useMemo(() => {
     switch (step) {
-      case 0: return form.flexible || form.whenMonth !== ""
-      case 1: return form.who !== ""
-      case 2: return form.type !== ""
-      case 3: return true
-      case 4: return form.budget !== ""
-      case 5:
+      case 0:
+        return (form.flexible || form.whenMonth !== "") && form.who !== "" && form.type !== ""
+      case 1:
+        // Budget and experiences are optional — never block a lead on them.
+        return true
+      case 2:
         return (
           (form.name.trim() !== "" || form.email.trim() !== "" || form.phone.trim() !== "") &&
           emailValid &&
@@ -396,8 +407,12 @@ export function PlanMySafari() {
     try {
       let crmOk = false
       try {
+        const attribution = getAttribution()
         const payload = {
           source: "planner",
+          utm_source: attribution.utm_source,
+          utm_medium: attribution.utm_medium,
+          utm_campaign: attribution.utm_campaign,
           name: form.name.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
@@ -604,13 +619,18 @@ export function PlanMySafari() {
                   {STEPS[step].title}
                 </h1>
                 <p className="text-muted-foreground">{STEPS[step].subtitle}</p>
+                {step === 0 && !canContinue && (
+                  <p className="mt-3 rounded-xl bg-muted/70 px-4 py-2.5 text-xs text-muted-foreground">
+                    Pick a month (or &ldquo;flexible&rdquo;), who&apos;s travelling and a kind of trip to continue.
+                  </p>
+                )}
               </div>
 
               {step === 0 && (
-                <div className="space-y-6">
+                <div className="space-y-7">
                   <div>
-                    <p className="text-sm font-medium text-foreground mb-3" id="planner-month-label">
-                      Pick a month
+                    <p className="text-sm font-medium text-foreground mb-2.5" id="planner-month-label">
+                      When are you thinking of travelling?
                     </p>
                     <div
                       className="grid grid-cols-3 sm:grid-cols-4 gap-2"
@@ -624,7 +644,7 @@ export function PlanMySafari() {
                           aria-pressed={form.whenMonth === m.value}
                           onClick={() => { set("whenMonth", m.value); set("flexible", false) }}
                           className={cn(
-                            "h-11 rounded-xl text-sm font-medium border transition-all",
+                            "h-10 rounded-xl text-sm font-medium border transition-all",
                             form.whenMonth === m.value
                               ? "border-primary bg-primary/10 text-primary"
                               : "border-border bg-card text-foreground hover:border-primary/40"
@@ -634,9 +654,84 @@ export function PlanMySafari() {
                         </button>
                       ))}
                     </div>
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      Showing the next 12 months. Past dates can&apos;t be booked.
+                    <button
+                      type="button"
+                      aria-pressed={form.flexible}
+                      onClick={() => set("flexible", !form.flexible)}
+                      className={cn(
+                        "mt-3 flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all",
+                        form.flexible
+                          ? "border-primary bg-primary/10"
+                          : "border-border bg-card hover:border-primary/40"
+                      )}
+                    >
+                      <span className={cn(
+                        "flex items-center justify-center w-5 h-5 shrink-0 rounded-md border",
+                        form.flexible ? "bg-primary border-primary" : "border-muted-foreground/50"
+                      )}>
+                        {form.flexible && <CheckCircle2 className="w-4 h-4 text-primary-foreground" aria-hidden="true" />}
+                      </span>
+                      <span>
+                        <span className="block text-sm font-medium text-foreground">Dates not decided – I&apos;m flexible</span>
+                        <span className="block text-xs text-muted-foreground">We&apos;ll suggest the best window for what you want to see.</span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <div>
+                    <p className="mb-2.5 text-sm font-medium text-foreground" id="planner-who-label">
+                      Who&apos;s going? <span className="font-normal text-muted-foreground">(pick one)</span>
                     </p>
+                    <div className="flex flex-wrap gap-2" role="group" aria-labelledby="planner-who-label">
+                      {WHO_OPTIONS.map((opt) => {
+                        const active = form.who === opt.value
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => set("who", opt.value)}
+                            className={cn(
+                              "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-all",
+                              active
+                                ? "border-primary bg-primary/10 text-primary"
+                                : "border-border bg-card text-foreground hover:border-primary/40"
+                            )}
+                          >
+                            <opt.icon className={cn("h-4 w-4", active ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
+                            {opt.label}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="mb-2.5 text-sm font-medium text-foreground" id="planner-type-label">
+                      What kind of trip? <span className="font-normal text-muted-foreground">(pick one)</span>
+                    </p>
+                    <div className="flex flex-wrap gap-2" role="group" aria-labelledby="planner-type-label">
+                      {TYPE_OPTIONS.map((opt) => {
+                        const active = form.type === opt.value
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => set("type", opt.value)}
+                            className={cn(
+                              "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-all",
+                              active
+                                ? "border-primary bg-primary/10 text-primary"
+                                : "border-border bg-card text-foreground hover:border-primary/40"
+                            )}
+                          >
+                            <opt.icon className={cn("h-4 w-4 shrink-0", active ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
+                            {opt.label}
+                          </button>
+                        )
+                      })}
+                    </div>
                   </div>
 
                   <div className="max-w-xs">
@@ -661,58 +756,67 @@ export function PlanMySafari() {
                         : `Please enter between 1 and ${MAX_DAYS} days.`}
                     </p>
                   </div>
-
-                  <button
-                    type="button"
-                    aria-pressed={form.flexible}
-                    onClick={() => set("flexible", !form.flexible)}
-                    className={cn(
-                      "flex items-center gap-3 w-full rounded-xl border p-4 text-left transition-all",
-                      form.flexible
-                        ? "border-primary bg-primary/10"
-                        : "border-border bg-card hover:border-primary/40"
-                    )}
-                  >
-                    <span className={cn(
-                      "flex items-center justify-center w-5 h-5 shrink-0 rounded-md border",
-                      form.flexible ? "bg-primary border-primary" : "border-muted-foreground/50"
-                    )}>
-                      {form.flexible && <CheckCircle2 className="w-4 h-4 text-primary-foreground" aria-hidden="true" />}
-                    </span>
-                    <span>
-                      <span className="block text-sm font-medium text-foreground">Dates not decided – I&apos;m flexible</span>
-                      <span className="block text-xs text-muted-foreground">We&apos;ll suggest the best window for what you want to see.</span>
-                    </span>
-                  </button>
                 </div>
               )}
 
               {step === 1 && (
-                <div className="space-y-6">
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" role="group" aria-label="Who is travelling">
-                    {WHO_OPTIONS.map((opt) => {
-                      const active = form.who === opt.value
-                      return (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => set("who", opt.value)}
-                          className={cn(
-                            "flex flex-col items-center gap-3 rounded-2xl border p-6 transition-all",
-                            active
-                              ? "border-primary bg-primary/10"
-                              : "border-border bg-card hover:border-primary/40"
-                          )}
-                        >
-                          <opt.icon className={cn("w-6 h-6", active ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
-                          <span className={cn("text-sm font-medium", active ? "text-primary" : "text-foreground")}>
+                <div className="space-y-7">
+                  <div>
+                    <p className="mb-2.5 text-sm font-medium text-foreground" id="planner-experiences-label">
+                      What do you most want to experience? <span className="font-normal text-muted-foreground">(pick any)</span>
+                    </p>
+                    <div className="flex flex-wrap gap-2" role="group" aria-labelledby="planner-experiences-label">
+                      {EXPERIENCE_OPTIONS.map((opt) => {
+                        const active = form.experiences.includes(opt.value)
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => toggleExperience(opt.value)}
+                            className={cn(
+                              "inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-all",
+                              active
+                                ? "border-primary bg-primary/10 text-primary"
+                                : "border-border bg-card text-foreground hover:border-primary/40"
+                            )}
+                          >
+                            <opt.icon className={cn("h-4 w-4 shrink-0", active ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
                             {opt.label}
-                          </span>
-                        </button>
-                      )
-                    })}
+                          </button>
+                        )
+                      })}
+                    </div>
                   </div>
+
+                  <div>
+                    <p className="mb-2.5 text-sm font-medium text-foreground" id="planner-budget-label">
+                      Rough budget per person <span className="font-normal text-muted-foreground">(optional)</span>
+                    </p>
+                    <div className="space-y-2.5" role="group" aria-labelledby="planner-budget-label">
+                      {BUDGET_OPTIONS.map((opt) => {
+                        const active = form.budget === opt.value
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => set("budget", active ? "" : opt.value)}
+                            className={cn(
+                              "flex w-full items-center justify-between gap-4 rounded-xl border px-4 py-3 text-left transition-all",
+                              active
+                                ? "border-primary bg-primary/10"
+                                : "border-border bg-card hover:border-primary/40"
+                            )}
+                          >
+                            <span className={cn("text-sm font-medium", active ? "text-primary" : "text-foreground")}>{opt.label}</span>
+                            <span className="text-xs text-muted-foreground">{opt.sub}</span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+
                   <div className="max-w-xs">
                     <label htmlFor="p-travellers" className="mb-1.5 block text-sm font-medium text-foreground">
                       How many travellers? <span className="font-normal text-muted-foreground">(optional)</span>
@@ -729,85 +833,6 @@ export function PlanMySafari() {
               )}
 
               {step === 2 && (
-                <div className="grid grid-cols-2 gap-3" role="group" aria-label="Trip type">
-                  {TYPE_OPTIONS.map((opt) => {
-                    const active = form.type === opt.value
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => set("type", opt.value)}
-                        className={cn(
-                          "flex items-center gap-3 rounded-2xl border p-4 transition-all",
-                          active
-                            ? "border-primary bg-primary/10"
-                            : "border-border bg-card hover:border-primary/40"
-                        )}
-                      >
-                        <opt.icon className={cn("w-5 h-5 shrink-0", active ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
-                        <span className={cn("text-sm font-medium", active ? "text-primary" : "text-foreground")}>
-                          {opt.label}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-
-              {step === 3 && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" role="group" aria-label="Safari experiences">
-                  {EXPERIENCE_OPTIONS.map((opt) => {
-                    const active = form.experiences.includes(opt.value)
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => toggleExperience(opt.value)}
-                        className={cn(
-                          "flex items-center gap-2.5 rounded-2xl border p-4 transition-all",
-                          active
-                            ? "border-primary bg-primary/10"
-                            : "border-border bg-card hover:border-primary/40"
-                        )}
-                      >
-                        <opt.icon className={cn("w-5 h-5 shrink-0", active ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
-                        <span className={cn("text-sm font-medium leading-tight", active ? "text-primary" : "text-foreground")}>
-                          {opt.label}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-
-              {step === 4 && (
-                <div className="space-y-3" role="group" aria-label="Budget range">
-                  {BUDGET_OPTIONS.map((opt) => {
-                    const active = form.budget === opt.value
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => set("budget", opt.value)}
-                        className={cn(
-                          "flex items-center justify-between gap-4 w-full rounded-2xl border p-5 transition-all",
-                          active
-                            ? "border-primary bg-primary/10"
-                            : "border-border bg-card hover:border-primary/40"
-                        )}
-                      >
-                        <span className="text-sm font-medium text-foreground">{opt.label}</span>
-                        <span className="text-xs text-muted-foreground">{opt.sub}</span>
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-
-              {step === 5 && (
                 <div className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
@@ -875,7 +900,7 @@ export function PlanMySafari() {
               )}
             </div>
 
-            {estimate && step >= 2 && (
+            {estimate && step >= 1 && (
               <div className="mt-8 rounded-2xl border border-accent/35 bg-gradient-to-br from-accent/[0.14] via-card to-card p-5">
                 <div className="flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/20 text-primary">

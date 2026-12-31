@@ -26,6 +26,9 @@ export function ExitIntentModal() {
 
   useEffect(() => {
     if (!isEnabledDevice()) return
+    // Paid landing pages have their own quote form above the fold — an
+    // exit-intent popup with a second form would compete with it.
+    if (window.location.pathname.startsWith("/safari-offers/")) return
     let shown = false
     try {
       shown = localStorage.getItem(STORAGE_KEY) === "1"

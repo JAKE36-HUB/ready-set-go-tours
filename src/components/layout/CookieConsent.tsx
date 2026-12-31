@@ -5,14 +5,13 @@ import { X, Cookie } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { useCookieNoticeFlag } from "@/lib/use-floating-dock"
-
-const COOKIE_CONSENT_KEY = "readysetgo-cookie-consent"
+import { getStoredConsent, loadAnalyticsTags, storeConsent } from "@/lib/consent"
 
 export function CookieConsent() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const consent = localStorage.getItem(COOKIE_CONSENT_KEY)
+    const consent = getStoredConsent()
     if (!consent) {
       const timer = setTimeout(() => setVisible(true), 500)
       return () => clearTimeout(timer)
@@ -22,12 +21,14 @@ export function CookieConsent() {
   useCookieNoticeFlag(visible)
 
   const accept = () => {
-    localStorage.setItem(COOKIE_CONSENT_KEY, "accepted")
+    storeConsent("accepted")
+    // Load Google Ads / GA4 / Clarity now, without waiting for a reload.
+    loadAnalyticsTags()
     setVisible(false)
   }
 
   const decline = () => {
-    localStorage.setItem(COOKIE_CONSENT_KEY, "declined")
+    storeConsent("declined")
     setVisible(false)
   }
 
@@ -37,52 +38,48 @@ export function CookieConsent() {
       aria-label="Cookie notice"
       aria-hidden={!visible}
       inert={!visible}
-      className={`floating-cookie fixed bottom-0 left-0 right-0 z-[70] px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 transition-all duration-300 ease-out ${
+      className={`floating-cookie fixed bottom-0 left-0 right-0 z-[70] px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6 transition-all duration-300 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none"
       }`}
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="relative rounded-2xl bg-card shadow-2xl ring-1 ring-border p-5 sm:p-6">
+      <div className="mx-auto max-w-5xl">
+        {/* Compact on mobile (~110px tall) so the hero CTAs stay visible on a
+            first visit; roomier two-row treatment on desktop. */}
+        <div className="relative rounded-2xl bg-card p-3.5 pr-10 shadow-2xl ring-1 ring-border sm:p-5 sm:pr-12">
           <button
             onClick={decline}
-            className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="Close"
+            className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:top-3 sm:right-3"
+            aria-label="Close and decline optional cookies"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
 
-          <div className="flex flex-col sm:flex-row items-start gap-4 pr-8">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-accent/10 text-accent shrink-0">
-              <Cookie className="w-5 h-5" />
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-4">
+            <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent sm:flex">
+              <Cookie className="h-5 w-5" />
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground mb-1">
-                Cookie Notice
-              </p>
-              <p className="text-sm text-muted-foreground">
-                We use cookies to enhance your browsing experience, analyze site traffic, and
-                personalize content. By clicking &ldquo;Accept All&rdquo;, you consent to our use of
-                cookies. See our{" "}
-                <Link
-                  href="/privacy-policy"
-                  className="font-medium text-accent hover:underline"
-                >
-                  Privacy Policy
-                </Link>{" "}
-                for more details.
-              </p>
-            </div>
-            <div className="flex items-center gap-2 sm:shrink-0">
+            <p className="min-w-0 flex-1 text-[13px] leading-snug text-muted-foreground sm:text-sm">
+              <span className="font-semibold text-foreground">Cookies: </span>
+              we use analytics cookies to improve your experience. See our{" "}
+              <Link
+                href="/privacy-policy"
+                className="font-medium text-accent underline underline-offset-2 hover:no-underline"
+              >
+                Privacy Policy
+              </Link>
+              .
+            </p>
+            <div className="flex shrink-0 items-center justify-end gap-2">
               <Button
                 variant="outline"
                 onClick={decline}
-                className="text-sm h-9 px-4"
+                className="h-8 px-3.5 text-xs sm:h-9 sm:px-4 sm:text-sm"
               >
                 Decline
               </Button>
               <Button
                 onClick={accept}
-                className="text-sm h-9 px-5 bg-primary text-primary-foreground border-0 hover:bg-primary/90 hover:shadow-lg transition-all"
+                className="h-8 border-0 bg-primary px-4 text-xs text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg sm:h-9 sm:px-5 sm:text-sm"
               >
                 Accept All
               </Button>

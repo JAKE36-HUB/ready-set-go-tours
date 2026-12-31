@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@vercel/analytics/react";
-import Script from "next/script";
+import { ConsentAnalytics } from "@/components/ConsentAnalytics";
 import { Suspense } from "react";
 import { ClientWidgets } from "@/components/ClientWidgets";
 import { NavigationSpinner } from "@/components/layout/NavigationSpinner";
@@ -190,48 +190,9 @@ export default function RootLayout({
           }}
         />
         <Analytics />
-        {/* Define the gtag queue immediately so conversions are never lost,
-            but load the heavy Google loader only after the page has settled. */}
-        <script
-          id="gtag-init"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-18369134468');
-              ${process.env.NEXT_PUBLIC_GA4_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GA4_ID}');` : ""}
-              (function(){
-                var load = function(){
-                  if (document.getElementById('gtag-loader')) return;
-                  var s = document.createElement('script');
-                  s.id = 'gtag-loader';
-                  s.async = true;
-                  s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18369134468';
-                  document.head.appendChild(s);
-                };
-                // Load only once the browser is idle after full page load. A click
-                // on a link never competes with the Google loader on mobile.
-                var schedule = function(){
-                  if (window.requestIdleCallback) {
-                    window.requestIdleCallback(load, { timeout: 15000 });
-                  } else {
-                    setTimeout(load, 8000);
-                  }
-                };
-                if (document.readyState === 'complete') schedule();
-                else window.addEventListener('load', schedule, { once: true });
-              })();
-            `,
-          }}
-        />
-        {process.env.NEXT_PUBLIC_CLARITY_ID && (
-          <Script id="microsoft-clarity" strategy="lazyOnload">
-            {`
-              (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${process.env.NEXT_PUBLIC_CLARITY_ID}");
-            `}
-          </Script>
-        )}
+        {/* Google Ads / GA4 and Clarity are injected only after the visitor
+            accepts cookies (see src/lib/consent.ts and CookieConsent). */}
+        <ConsentAnalytics />
         <ThemeProvider>
           <a href="#main-content" className="skip-link">
             Skip to main content

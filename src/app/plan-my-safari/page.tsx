@@ -17,15 +17,15 @@ export default function PlanMySafariPage() {
     <main className="min-h-screen bg-background">
       <section className="border-b border-border px-6 pt-12 pb-4">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             Tailor-made safari planner
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Tell us your travel dates, who is coming and the kind of experience you
-            are looking for. The short form below takes about two minutes. We use
-            your answers to shortlist suitable Kenya and Tanzania itineraries,
-            match you with the right camps and lodges, and send a personal,
-            no-obligation quote with a suggested route and realistic budget.
+            Tell us when you want to travel, who is coming and what kind of trip you
+            have in mind. The short form below takes about a minute. We use your
+            answers to shortlist suitable Kenya and Tanzania itineraries, match you
+            with the right camps and lodges, and send a personal, no-obligation quote
+            with a suggested route and realistic budget.
           </p>
         </div>
       </section>

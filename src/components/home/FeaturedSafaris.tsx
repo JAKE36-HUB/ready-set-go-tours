@@ -102,7 +102,7 @@ export function FeaturedSafaris() {
                     View Safari <ArrowRight className="size-4" />
                   </Link>
                   <Link
-                    href={PLAN_SAFARI_ROUTE}
+                    href={`${PLAN_SAFARI_ROUTE}?package=${encodeURIComponent(pkg.slug)}&trip=${encodeURIComponent(pkg.name)}`}
                     className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
                   >
                     Plan This Safari
