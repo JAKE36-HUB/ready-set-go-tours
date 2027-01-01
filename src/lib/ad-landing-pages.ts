@@ -5,10 +5,10 @@
  * package and guide pages) and are not linked from the site navigation — they
  * exist purely as tightly message-matched destinations for Google Ads ad groups.
  *
- * Copy rules kept from the rest of the site: no ranked "best lodge" claims,
- * named camps are examples, and every cost figure is labelled indicative.
- * Prices are never hard-coded in this file — the page shows the live from-price
- * of its package cards, so the hero figure can never drift from the cards.
+ * Copy rules kept from the rest of the site: no ranked "best lodge" claims and
+ * named camps are examples. These pages deliberately show no prices at all —
+ * pricing is prepared per enquiry and confirmed in the written quote, so no
+ * figure here can go stale or be read as a binding rate.
  */
 export type AdLandingKind = "holiday" | "honeymoon" | "beach"
 
@@ -38,7 +38,7 @@ export interface AdLandingPage {
   packageSlugs: string[]
   /**
    * Extra beach-honeymoon package slugs shown alongside `packageSlugs` when
-   * `kind` is "beach" (prices on those cards are per couple, not per person).
+   * `kind` is "beach".
    */
   honeymoonSlugs?: string[]
   packagesEyebrow: string
@@ -89,7 +89,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
       },
       {
         q: "How much does a Masai Mara safari cost?",
-        a: "The from-prices shown on each package card on this page are indicative, per person, and depend on season, camp availability, park fees and the exact route. Your written quote confirms the final price before you pay anything.",
+        a: "Every safari is priced for your travel dates, group size, camp choice and season. Tell us your month and who is travelling and we'll send a detailed written quote with what's included — there is no obligation and no payment until you're happy with it.",
       },
       {
         q: "Are park fees and game drives included?",
@@ -139,7 +139,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
       },
       {
         q: "How much does a Kenya and Tanzania combo safari cost?",
-        a: "The from-prices shown on each package card on this page are indicative and depend on season, park fees, lodges and camp availability. Final costs are confirmed in your written quote before any payment.",
+        a: "Pricing depends on your travel dates, season, park fees, lodges and camp availability, and whether you travel privately or in a group. We prepare a written quote for your exact dates and group, and nothing is paid until you approve it.",
       },
       {
         q: "Do I need visas for Kenya and Tanzania?",
@@ -192,7 +192,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
       },
       {
         q: "How much does a luxury safari cost?",
-        a: "The from-prices shown on each package card on this page are indicative, per person. Peak season, specific camps and internal flights change the final figure, which is always confirmed in writing before you pay anything.",
+        a: "It depends on your travel dates, the camps and lodges you choose, internal flights and how many days you have. Share your month and what matters most, and we'll send a written quote for your exact trip — final costs are always confirmed in writing before you pay anything.",
       },
       {
         q: "Can I pay in instalments?",
@@ -239,7 +239,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
     packagesEyebrow: "Honeymoon ideas",
     packagesHeading: "Safari & beach honeymoon packages",
     packagesIntro:
-      "Beach-first escapes, classic safari-and-beach combinations, or a two-country journey from the Serengeti to Zanzibar. Each package card shows whether the price is per couple or per person sharing.",
+      "Beach-first escapes, classic safari-and-beach combinations, or a two-country journey from the Serengeti to Zanzibar. Every itinerary is tailor-made, and your written quote confirms exactly what is included.",
     faqs: [
       {
         q: "Can we combine a safari with a beach honeymoon?",
@@ -247,7 +247,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
       },
       {
         q: "How much does a safari honeymoon cost?",
-        a: "The from-prices on each package card on this page are indicative. Each card shows whether the price is per couple or per person sharing, and your written quote confirms the final cost for your dates, room type and chosen properties.",
+        a: "It depends on your dates, the camps, villa category and room type you choose, and whether you fly or drive between parks. Tell us your travel month and what you'd love to do, and we'll send a written quote for your exact trip before you pay anything.",
       },
       {
         q: "When is the best time for a honeymoon in Kenya and Tanzania?",
@@ -290,7 +290,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
     packagesEyebrow: "Choose your coast",
     packagesHeading: "Beach holiday packages",
     packagesIntro:
-      "Kenya's South Coast, Zanzibar Island and two beachfront honeymoon stays. Beach-holiday cards are priced per person and honeymoon cards per couple — every trip is tailored to your dates.",
+      "Kenya's South Coast, Zanzibar Island and two beachfront honeymoon stays. Pick a starting point and we'll tailor the resort, room type and dates around you.",
     faqs: [
       {
         q: "When is the best time for a beach holiday in Kenya or Zanzibar?",
@@ -298,7 +298,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
       },
       {
         q: "How much does a beach holiday cost?",
-        a: "The from-prices shown on each package card on this page are indicative: beach-holiday cards are per person and honeymoon cards are per couple. Your final price depends on the resort and room type, season, transfers and activities, and is confirmed in your written quote before you pay anything.",
+        a: "It depends on the resort and room type, the season, transfers and the activities you add. Tell us your travel month and which coast you fancy, and we'll send a personal plan with a written quote for your exact dates — nothing is paid until you approve it.",
       },
       {
         q: "Can we combine a beach holiday with a safari?",
@@ -318,14 +318,4 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
 
 export function getAdLandingPage(slug: string): AdLandingPage | undefined {
   return AD_LANDING_PAGES.find((page) => page.slug === slug)
-}
-
-export function formatLandingPrice(price: number): string {
-  return `$${Math.round(price).toLocaleString("en-US")}`
-}
-
-/** "/ person" -> "per person", "/ couple" -> "per couple". */
-export function priceBasisWords(suffix: string): string {
-  const clean = suffix.replace(/^\s*\/\s*/, "").trim()
-  return clean ? `per ${clean}` : "per person"
 }

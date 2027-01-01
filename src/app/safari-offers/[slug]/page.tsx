@@ -11,17 +11,11 @@ import {
   MessageCircle,
   Quote,
   Star,
-  Wallet,
 } from "lucide-react"
 
 import { LandingQuoteForm } from "@/components/landing/LandingQuoteForm"
-import {
-  AD_LANDING_PAGES,
-  formatLandingPrice,
-  getAdLandingPage,
-  priceBasisWords,
-} from "@/lib/ad-landing-pages"
-import { cheapestLandingCard, resolveLandingPackages } from "@/lib/ad-landing-data"
+import { AD_LANDING_PAGES, getAdLandingPage } from "@/lib/ad-landing-pages"
+import { resolveLandingPackages } from "@/lib/ad-landing-data"
 import { COMPANY, PLAN_SAFARI_ROUTE, TESTIMONIALS, whatsappLink } from "@/lib/constants"
 import { LOGO_CREDENTIALS } from "@/lib/trustCredentials"
 import { cn } from "@/lib/utils"
@@ -89,13 +83,12 @@ export default async function SafariOfferPage({ params }: Props) {
   if (!page) notFound()
 
   const cards = await resolveLandingPackages(page)
-  const cheapest = cheapestLandingCard(cards)
   const testimonial = TESTIMONIALS.find((t) => t.id === page.testimonialId) ?? TESTIMONIALS[0]
   const whatsappUrl = whatsappLink(page.whatsappMessage)
 
   return (
     <main className="min-h-screen bg-background">
-      {/* HERO — ad-matched headline, live from-price, and the quote form above the fold */}
+      {/* HERO — ad-matched headline and the quote form above the fold; no prices shown */}
       <section className="relative overflow-hidden bg-[#06101C] text-white">
         <Image
           src={page.heroImage}
@@ -120,22 +113,7 @@ export default async function SafariOfferPage({ params }: Props) {
               <span className="block text-[#F8D79A]">{page.h1Accent}</span>
             </h1>
 
-            {cheapest && (
-              <div className="mt-3 sm:mt-5">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F8D79A] px-3.5 py-1.5 text-sm font-semibold text-[#0B2A4A]">
-                    <Wallet className="h-4 w-4" aria-hidden="true" />
-                    From {formatLandingPrice(cheapest.price)} {priceBasisWords(cheapest.priceSuffix)}
-                  </span>
-                  <span className="text-xs text-white/75">{cheapest.duration}</span>
-                </div>
-                <p className="mt-1.5 text-[11px] text-white/65">
-                  Indicative from-price — your written quote confirms the final cost.
-                </p>
-              </div>
-            )}
-
-            <p className="mt-2.5 max-w-xl text-[13px] leading-snug text-white/85 sm:mt-4 sm:text-base sm:leading-relaxed">
+            <p className="mt-3 max-w-xl text-[13px] leading-snug text-white/85 sm:mt-4 sm:text-base sm:leading-relaxed">
               {page.subhead}
             </p>
 
@@ -255,11 +233,7 @@ export default async function SafariOfferPage({ params }: Props) {
                     </span>
                   </Link>
                   <div className="flex flex-1 flex-col p-4">
-                    <p className="text-sm font-semibold text-primary">
-                      From {formatLandingPrice(card.price)}{" "}
-                      <span className="text-xs font-normal text-muted-foreground">{card.priceSuffix}</span>
-                    </p>
-                    <h3 className="mt-1 font-display text-lg font-normal leading-snug text-foreground">
+                    <h3 className="font-display text-lg font-normal leading-snug text-foreground">
                       {card.name}
                     </h3>
                     {card.highlights.length > 0 && (
@@ -293,9 +267,9 @@ export default async function SafariOfferPage({ params }: Props) {
           </div>
 
           <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-            From-prices are indicative, per person unless marked per couple or per person sharing.
-            Final pricing depends on season, park fees, lodges and camp availability and is
-            confirmed in your written quote before any payment.
+            Every itinerary is quoted individually around your dates, group size and chosen camps
+            or resorts. Your written quote confirms exactly what is included and the final cost
+            before any payment.
           </p>
         </div>
       </section>
