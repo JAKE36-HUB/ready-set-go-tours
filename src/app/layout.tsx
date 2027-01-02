@@ -10,7 +10,6 @@ import { ConsentAnalytics } from "@/components/ConsentAnalytics";
 import { Suspense } from "react";
 import { ClientWidgets } from "@/components/ClientWidgets";
 import { NavigationSpinner } from "@/components/layout/NavigationSpinner";
-import { HolidaySnow } from "@/components/seasonal/HolidaySnow";
 import { COMPANY } from "@/lib/constants";
 import { PROFILE_CREDENTIALS } from "@/lib/trustCredentials";
 import { jsonForScript } from "@/lib/security";
@@ -197,7 +196,6 @@ export default function RootLayout({
           <a href="#main-content" className="skip-link">
             Skip to main content
           </a>
-          <HolidaySnow />
           <Header />
           <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
             {children}

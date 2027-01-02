@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetClose } from "@/components/ui/sheet"
 import { COMPANY, PLAN_SAFARI_ROUTE, whatsappLink } from "@/lib/constants"
 import { SITE_NAV_ITEMS } from "@/lib/nav-items"
-import { HOLIDAY_THEME_ENABLED } from "@/lib/holiday"
 import { cn } from "@/lib/utils"
 
 const SearchModal = dynamic(
@@ -146,21 +145,8 @@ export function Header() {
               : "border-b border-transparent bg-background/70 backdrop-blur-xl"
         )}
       >
-        {HOLIDAY_THEME_ENABLED && (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
-            style={{
-              backgroundImage:
-                "linear-gradient(90deg,#B3261E,#0F5132 32%,#F5A623 66%,#B3261E)",
-            }}
-          />
-        )}
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
           <Link href="/" className="relative flex items-center gap-2.5 group shrink-0">
-            {HOLIDAY_THEME_ENABLED && (
-              <FestiveHat className="pointer-events-none absolute -right-3 -top-1.5 h-4 w-5 rotate-[14deg] drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)] sm:-right-4 sm:-top-2 sm:h-5 sm:w-6" />
-            )}
             <Image
               src="/logo.png"
               alt="Ready Set Go Safaris"
@@ -711,21 +697,5 @@ function MobileNavContent({
         </a>
       </div>
     </div>
-  )
-}
-
-function FestiveHat({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 48" aria-hidden="true" className={className} fill="none">
-      <path
-        d="M12 33C15 20 26 11 39 10c8-.6 15 2.4 19 8-7-1.6-12 .2-15 5-3-1.6-6-1.4-8 .6-5-2-10 .6-12 9.4Z"
-        fill="#B3261E"
-        stroke="#7F1D1A"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <rect x="6" y="31" width="48" height="10" rx="5" fill="#FFF7F2" />
-      <circle cx="58" cy="18" r="6" fill="#FFF7F2" />
-    </svg>
   )
 }

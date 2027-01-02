@@ -2,7 +2,6 @@ import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 
 import { DestinationMarquee } from "@/components/home/DestinationMarquee";
-import { FestiveBanner } from "@/components/seasonal/FestiveBanner";
 
 const HeroSection = dynamic(() => import("@/components/home/HeroSection").then((m) => m.HeroSection));
 const TripFinder = dynamic(() => import("@/components/home/TripFinder").then((m) => m.TripFinder));
@@ -27,7 +26,6 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <FestiveBanner />
       <DestinationMarquee />
       <TripFinder />
       <LazySection><PackageOfTheDay /></LazySection>
